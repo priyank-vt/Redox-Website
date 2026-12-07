@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1F2329;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F;text-decoration:underline}
+*{box-sizing:border-box}
+input,select,textarea{min-width:0;max-width:100%;text-overflow:ellipsis}
+label{min-width:0}
+input::placeholder,textarea::placeholder{color:#9A9EA6}
+input,select,button,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#fff">
+
+  <header data-screen-label="Coach header" style="position:relative;height:380px;background:#2A63C1;overflow:hidden">
+    <canvas ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:240px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.8) 60%,#fff 100%);pointer-events:none"></div>
+    <div style="position:relative;z-index:30"><dc-import name="Site Header" active="coach" hint-size="100%,84px"></dc-import></div>
+  </header>
+
+  <section style="position:relative;z-index:2;margin-top:-170px;text-align:center;padding:0 24px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">{{ eyebrow }}</div>
+    <h1 style="margin:14px auto 0;max-width:960px;font-size:clamp(40px,6vw,68px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;text-wrap:balance">{{ title }}</h1>
+    <p style="margin:14px auto 0;max-width:640px;font-size:19px;line-height:1.5;color:#3A3F48;text-wrap:pretty">{{ sub }}</p>
+  </section>
+
+  <main style="max-width:1200px;margin:0 auto;padding:40px 32px 96px;display:grid;gap:20px">
+
+    <sc-if value="{{ onboarding }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }};font-size:14px;font-weight:500"><span style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:'Geist Mono',monospace;background:{{ s.dotBg }};color:{{ s.dotFg }}">{{ s.n }}</span>{{ s.label }}</div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isRace }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="1 Race" style="max-width:820px;width:100%;margin:0 auto;border:1px solid #E9E4E1;border-radius:24px;padding:32px;display:grid;gap:20px">
+        <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Which start line are you training for?</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ cats }}" as="c" hint-placeholder-count="9">
+            <button onClick="{{ c.onClick }}" style="font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Race
+          <select value="{{ entry.raceId }}" onChange="{{ onRace }}" style="height:52px;padding:0 16px;border-radius:14px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:17px;color:#1F2329">
+            <sc-for list="{{ raceOpts }}" as="o" hint-placeholder-count="1"><option value="{{ o.id }}">{{ o.label }}</option></sc-for>
+          </select>
+        </label>
+        <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+            <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Race name<input value="{{ entry.name }}" onChange="{{ on.name }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+            <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Distance (km)<input type="number" value="{{ entry.km }}" onChange="{{ on.km }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+          </div>
+        </sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Race date<input type="date" value="{{ entry.date }}" onChange="{{ on.date }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Goal time (h:mm:ss, optional)<input value="{{ entry.goal }}" onChange="{{ on.goal }}" placeholder="3:59:00" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Bib number (optional)<input value="{{ entry.bib }}" onChange="{{ on.bib }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+        </div>
+        <div style="display:flex;justify-content:flex-end"><button onClick="{{ toVerify }}" style="height:52px;padding:0 32px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">Verify my race →</button></div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isVerify }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="2 Verify" style="max-width:820px;width:100%;margin:0 auto;border:1px solid #E9E4E1;border-radius:24px;overflow:hidden">
+        <div style="padding:28px 32px;background:linear-gradient(160deg,#3470CF 0%,#1B428F 100%);color:#fff">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Race check</div>
+          <div style="margin-top:8px;font-size:30px;font-weight:600;letter-spacing:-0.02em">{{ race.name }}</div>
+          <div style="margin-top:6px;font-size:16px;color:#E4EDFC">{{ race.line }}</div>
+        </div>
+        <sc-for list="{{ checks }}" as="k" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:18px 32px;border-top:1px solid #F1ECE9;align-items:start">
+            <div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;background:{{ k.bg }};color:{{ k.fg }}">{{ k.icon }}</div>
+            <div><div style="font-size:17px;font-weight:600">{{ k.t }}</div><div style="margin-top:3px;font-size:14px;color:#5B606B;line-height:1.5">{{ k.d }}</div></div>
+          </div>
+        </sc-for>
+        <div style="padding:20px 32px;border-top:1px solid #E9E4E1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:#FBF8F6">
+          <button onClick="{{ backRace }}" style="height:48px;padding:0 22px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px;color:#1F2329">← Edit race</button>
+          <div style="font-size:14px;color:#B23F24">{{ blockMsg }}</div>
+          <button onClick="{{ confirmRace }}" style="height:52px;padding:0 32px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-weight:600;color:#fff;background:{{ confirmBg }}">Confirm and continue →</button>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isAthlete }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="3 Athlete" style="max-width:920px;width:100%;margin:0 auto;border:1px solid #E9E4E1;border-radius:24px;padding:32px;display:grid;gap:24px">
+        <div>
+          <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Bring your stats</div>
+          <div style="margin-top:6px;font-size:15px;color:#5B606B">Connect a device to pull your runs and time trials, or enter a few numbers.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ providers }}" as="p" hint-placeholder-count="6">
+            <button onClick="{{ p.onClick }}" style="height:44px;padding:0 18px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px;color:#1F2329">{{ p.label }}</button>
+          </sc-for>
+        </div>
+        <div style="font-size:14px;color:#8E3A1C;display:{{ connectMsgDisp }}">{{ connectMsg }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Age<input type="number" value="{{ p.age }}" onChange="{{ on.age }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Weight (kg)<input type="number" value="{{ p.weight }}" onChange="{{ on.weight }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Running per week (km)<input type="number" value="{{ p.weeklyKm }}" onChange="{{ on.weeklyKm }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Training days per week<input type="number" min="3" max="7" value="{{ p.sessions }}" onChange="{{ on.sessions }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Best recent timed effort
+            <select value="{{ p.bestDist }}" onChange="{{ on.bestDist }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"><option>5K</option><option>10K</option><option>Half marathon</option><option>Marathon</option></select>
+          </label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Time (h:mm:ss)<input value="{{ p.bestTime }}" onChange="{{ on.bestTime }}" placeholder="25:00" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Long-session day
+            <select value="{{ p.longDay }}" onChange="{{ on.longDay }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"><option>Sat</option><option>Sun</option></select>
+          </label>
+        </div>
+        <div style="display:grid;gap:16px">
+          <sc-for list="{{ chipRows }}" as="row" hint-placeholder-count="3">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="min-width:120px;font-size:14px;color:#5B606B">{{ row.label }}</span>
+              <sc-for list="{{ row.opts }}" as="o" hint-placeholder-count="3">
+                <button onClick="{{ o.onClick }}" style="font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+        <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Injuries, niggles or anything your coach should know<textarea value="{{ p.notes }}" onChange="{{ on.notes }}" rows="3" style="padding:12px 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329;resize:vertical"></textarea></label>
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <button onClick="{{ backVerify }}" style="height:48px;padding:0 22px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px;color:#1F2329">← Back</button>
+          <button onClick="{{ generate }}" style="height:52px;padding:0 32px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">Build my plan →</button>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isGen }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="4 Building" style="max-width:820px;width:100%;margin:0 auto;border-radius:28px;padding:64px 40px;text-align:center;background:linear-gradient(160deg,#3470CF 0%,#1B428F 100%);color:#fff">
+        <div ref="{{ pulseRef }}" style="width:56px;height:56px;margin:0 auto;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><div style="width:22px;height:22px;background:#E9603A;transform:rotate(45deg);border-radius:4px"></div></div>
+        <div style="margin-top:28px;font-size:26px;font-weight:600;letter-spacing:-0.02em">Your coach is building the plan</div>
+        <div style="margin-top:8px;font-size:16px;color:#E4EDFC">Reading your stats, the course and the weeks you have.</div>
+        <div style="margin:36px auto 0;max-width:560px;font-size:24px;line-height:1.35;font-weight:500;text-wrap:balance">“{{ quote.q }}”</div>
+        <div style="margin-top:10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">{{ quote.a }}</div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isDash }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="Dashboard hero" style="border-radius:28px;padding:36px;background:linear-gradient(160deg,#3470CF 0%,#173C86 100%);color:#fff;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end">
+        <div style="flex:1 1 420px">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">{{ dash.phaseLine }}</div>
+          <div style="margin-top:10px;font-size:clamp(56px,9vw,112px);font-weight:700;letter-spacing:-0.05em;line-height:0.9">{{ dash.days }}</div>
+          <div style="margin-top:8px;font-size:22px;font-weight:500">{{ dash.daysLabel }}</div>
+          <div style="margin-top:14px;font-size:16px;color:#E4EDFC;max-width:520px;line-height:1.5">{{ dash.summary }}</div>
+        </div>
+        <div style="flex:0 1 380px;display:grid;gap:12px">
+          <div style="border-radius:20px;padding:20px 22px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25)">
+            <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase">{{ dash.projLabel }}</div>
+            <div style="margin-top:6px;font-size:44px;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">{{ dash.proj }}</div>
+            <div style="margin-top:4px;font-size:14px;color:#E4EDFC">{{ dash.projNote }}</div>
+          </div>
+          <div style="border-radius:20px;padding:18px 22px;background:#fff;color:#1F2329">
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span>Race readiness</span><span style="font-weight:600">{{ dash.ready }}</span></div>
+            <div style="margin-top:10px;height:10px;border-radius:5px;background:#F1ECE9;overflow:hidden"><div style="height:100%;border-radius:5px;background:linear-gradient(90deg,#E9603A,#2A63C1);width:{{ dash.ready }};transition:width .6s"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+        <section data-screen-label="Today" style="flex:2 1 560px;max-width:100%;min-width:0;border:1px solid #E9E4E1;border-radius:24px;overflow:hidden">
+          <div style="padding:22px 26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #E9E4E1">
+            <div>
+              <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">{{ sess.when }}</div>
+              <div style="margin-top:6px;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{ sess.title }}</div>
+              <div style="margin-top:4px;font-size:15px;color:#5B606B">{{ sess.meta }}</div>
+            </div>
+            <div style="display:flex;gap:4px;background:#F4EFEC;padding:4px;border-radius:999px">
+              <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+                <button onClick="{{ m.onClick }}" style="font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;border:none;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }}">{{ m.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="padding:22px 26px;display:grid;gap:14px">
+            <div style="font-size:16px;line-height:1.5;color:#3A3F48">{{ sess.desc }}</div>
+            <sc-for list="{{ sess.ex }}" as="x" hint-placeholder-count="4">
+              <div style="display:flex;gap:12px;align-items:baseline;font-size:16px;line-height:1.45"><span style="width:8px;height:8px;flex:0 0 8px;background:#E9603A;transform:rotate(45deg);margin-top:6px"></span><span>{{ x }}</span></div>
+            </sc-for>
+            <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <button onClick="{{ sess.complete }}" style="height:52px;padding:0 28px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-weight:600;color:#fff;background:{{ sess.btnBg }}">{{ sess.btn }}</button>
+              <div style="font-size:14px;color:#5B606B">{{ sess.hint }}</div>
+            </div>
+          </div>
+        </section>
+
+        <section data-screen-label="Streak" style="flex:1 1 320px;max-width:100%;border-radius:24px;padding:26px;background:#1F2329;color:#fff;display:grid;gap:16px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">Streak</span><span style="font-size:14px;color:#C9CDD4">{{ st.best }}</span></div>
+          <div style="display:flex;align-items:baseline;gap:10px"><span ref="{{ streakRef }}" style="display:inline-block;font-size:84px;font-weight:700;letter-spacing:-0.05em;line-height:0.9">{{ st.streak }}</span><span style="font-size:18px">{{ st.unit }}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">
+            <sc-for list="{{ st.dots }}" as="d" hint-placeholder-count="7">
+              <div style="display:grid;justify-items:center;gap:6px"><div style="width:100%;aspect-ratio:1;border-radius:10px;background:{{ d.bg }};border:1px solid {{ d.bd }}"></div><span style="font-size:11px;color:#C9CDD4">{{ d.l }}</span></div>
+            </sc-for>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.15);padding-top:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+            <div><div style="font-size:13px;color:#C9CDD4">Points</div><div style="font-size:36px;font-weight:700;letter-spacing:-0.03em;color:#FFB89C">{{ st.points }}</div></div>
+            <div style="text-align:right"><div style="font-size:13px;color:#C9CDD4">Level</div><div style="font-size:20px;font-weight:600">{{ st.level }}</div></div>
+          </div>
+          <div style="height:8px;border-radius:4px;background:rgba(255,255,255,0.15);overflow:hidden"><div style="height:100%;border-radius:4px;background:#E9603A;width:{{ st.lvlPct }};transition:width .6s"></div></div>
+          <div style="font-size:13px;color:#C9CDD4">{{ st.next }}</div>
+        </section>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+        <section data-screen-label="Quote" style="flex:1 1 320px;max-width:100%;border-radius:24px;padding:30px;background:linear-gradient(160deg,#D4532F 0%,#A83B22 100%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Today's fuel</div>
+          <div style="font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-0.01em;text-wrap:balance">“{{ quote.q }}”</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:15px">{{ quote.a }}</span><button onClick="{{ nextQuote }}" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.5);background:transparent;color:#fff;cursor:pointer;font-size:14px">Another</button></div>
+        </section>
+        <section data-screen-label="Week" style="flex:2 1 560px;max-width:100%;min-width:0;border:1px solid #E9E4E1;border-radius:24px;padding:24px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><div style="font-size:20px;font-weight:600">This week</div><div style="font-size:14px;color:#5B606B">{{ weekLine }}</div></div>
+          <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px">
+            <sc-for list="{{ week }}" as="w" hint-placeholder-count="7">
+              <button onClick="{{ w.onClick }}" style="text-align:left;padding:14px;border-radius:16px;cursor:pointer;border:1.5px solid {{ w.bd }};background:{{ w.bg }};display:grid;gap:6px;min-height:120px;align-content:start">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ w.dayFg }}">{{ w.day }}</span><span style="width:18px;height:18px;border-radius:50%;background:{{ w.dot }};color:#fff;font-size:11px;line-height:18px;text-align:center">{{ w.mark }}</span></div>
+                <div style="font-size:14px;font-weight:600;line-height:1.3;color:#1F2329">{{ w.title }}</div>
+                <div style="font-size:12px;color:#5B606B">{{ w.min }}</div>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;align-items:start">
+        <section data-screen-label="Phases" style="border:1px solid #E9E4E1;border-radius:24px;padding:24px">
+          <div style="font-size:20px;font-weight:600">The road to race day</div>
+          <div style="margin-top:16px;display:grid;gap:10px">
+            <sc-for list="{{ phaseList }}" as="ph" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px;border-radius:16px;background:{{ ph.bg }};border:1px solid {{ ph.bd }}">
+                <div style="width:44px;height:44px;border-radius:12px;background:{{ ph.badge }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">{{ ph.weeks }}</div>
+                <div><div style="font-size:16px;font-weight:600">{{ ph.name }} <span style="font-weight:400;font-size:13px;color:#5B606B">{{ ph.tag }}</span></div><div style="margin-top:3px;font-size:14px;color:#5B606B;line-height:1.45">{{ ph.focus }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+        <section data-screen-label="Race day" style="border-radius:24px;padding:24px;background:#FBEFEA">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">Race-day focus</div>
+          <div style="margin-top:8px;font-size:20px;font-weight:600">{{ race.name }}</div>
+          <div style="margin-top:14px;display:grid;gap:10px">
+            <sc-for list="{{ raceDay }}" as="t" hint-placeholder-count="4">
+              <div style="display:flex;gap:12px;font-size:15px;line-height:1.45"><span style="font-family:'Geist Mono',monospace;font-size:13px;color:#B23F24">{{ t.n }}</span><span>{{ t.t }}</span></div>
+            </sc-for>
+          </div>
+          <div style="margin-top:14px;display:grid;gap:6px;font-size:14px;color:#5B4038">
+            <sc-for list="{{ splits }}" as="s" hint-placeholder-count="4">
+              <div style="display:flex;justify-content:space-between;border-top:1px solid #EED6CC;padding-top:6px"><span>{{ s.k }}</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{ s.v }}</span></div>
+            </sc-for>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="{{ kitUrl }}" style="height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;background:#1F2329;color:#fff;font-size:15px;font-weight:600;text-decoration:none">Pack my race kit →</a>
+            <a href="Race Hub.dc.html" style="height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1px solid #D9B9AC;color:#1F2329;font-size:15px;text-decoration:none">Race Hub</a>
+          </div>
+        </section>
+      </div>
+
+      <section data-screen-label="Ask coach" style="border:1px solid #E9E4E1;border-radius:24px;overflow:hidden">
+        <div style="padding:20px 26px;border-bottom:1px solid #E9E4E1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><div style="font-size:20px;font-weight:600">Ask your coach</div><div style="font-size:13px;color:#5B606B">{{ planSource }}</div></div>
+        <div style="padding:20px 26px;display:grid;gap:12px;max-height:420px;overflow:auto">
+          <sc-for list="{{ chat }}" as="m" hint-placeholder-count="1">
+            <div style="display:flex;justify-content:{{ m.align }}"><div style="max-width:78%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.5;white-space:pre-wrap;background:{{ m.bg }};color:{{ m.fg }}">{{ m.text }}</div></div>
+          </sc-for>
+        </div>
+        <div style="padding:14px 18px;border-top:1px solid #E9E4E1;display:flex;gap:10px;flex-wrap:wrap">
+          <sc-for list="{{ prompts }}" as="q" hint-placeholder-count="3">
+            <button onClick="{{ q.onClick }}" style="padding:8px 14px;border-radius:999px;border:1px solid #E2DCD8;background:#FBF8F6;cursor:pointer;font-size:13px;color:#3A3F48">{{ q.label }}</button>
+          </sc-for>
+        </div>
+        <div style="padding:0 18px 18px;display:flex;gap:10px">
+          <input value="{{ chatIn }}" onChange="{{ onChatIn }}" onKeyDown="{{ onChatKey }}" placeholder="What should I do if I miss a long run?" style="flex:1;min-width:0;height:50px;padding:0 18px;border-radius:999px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329;outline:none">
+          <button onClick="{{ send }}" style="height:50px;padding:0 24px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">{{ sendLabel }}</button>
+        </div>
+      </section>
+
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#5B606B">
+        <span>Projections are estimates from your best effort and training volume, not a guarantee. Check with a doctor before starting a new plan.</span>
+        <button onClick="{{ reset }}" style="border:none;background:none;color:#1F5FC9;cursor:pointer;font-size:14px;padding:0">Start a new plan</button>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  heroRef = React.createRef(); pulseRef = React.createRef(); streakRef = React.createRef();
+  KEY = 'ridgeline.coach.v1';
+  state = { d: null, E: null, step: 'race', catF: 'Marathon', entry: { raceId: 'R001', name: '', km: '', date: '', goal: '', bib: '' },
+    p: { age: '34', sex: 'Male', weight: '72', weeklyKm: '30', sessions: '5', bestDist: '5K', bestTime: '25:00', longDay: 'Sun', where: 'Both', level: 'Intermediate', notes: '' },
+    plan: null, planStart: null, done: {}, mode: 'outdoor', selDay: null, chat: [], chatIn: '', busy: false, qi: Math.floor(Date.now() / 864e5), connectMsg: '' };
+
+  componentDidMount() {
+    const base = document.baseURI;
+    let s = null; try { s = JSON.parse(localStorage.getItem(this.KEY) || 'null'); } catch (e) {}
+    Promise.all([import(new URL('./race-data.js', base).href), import(new URL('./coach-engine.js', base).href), import(new URL('./scenes.js', base).href)]).then(([d, E, sc]) => {
+      const qp = new URLSearchParams(location.search).get('race');
+      const patch = { d, E };
+      if (s) Object.assign(patch, s, { step: s.plan ? 'dash' : (s.step === 'gen' ? 'athlete' : s.step || 'race') });
+      if (qp && d.RACES.find(r => r.id === qp) && !(s && s.plan)) { const r = d.RACES.find(x => x.id === qp); patch.entry = { ...(patch.entry || this.state.entry), raceId: qp, date: r.date || '' }; patch.catF = r.cat; patch.step = 'race'; }
+      if (!s && !qp) { const r = d.RACES.find(x => x.id === 'R001'); patch.entry = { ...this.state.entry, date: r.date }; }
+      this.setState(patch);
+      if (this.heroRef.current) this.stop = sc.mountHero(this.heroRef.current);
+    }).catch(e => console.error('coach', e));
+  }
+  componentWillUnmount() { this.stop && this.stop(); }
+  componentDidUpdate(pp, ps) {
+    if (this.state.step === 'gen' && ps.step !== 'gen' && this.pulseRef.current) this.pulseRef.current.animate([{ transform: 'scale(1) rotate(0deg)' }, { transform: 'scale(1.15) rotate(180deg)' }, { transform: 'scale(1) rotate(360deg)' }], { duration: 1600, iterations: Infinity, easing: 'ease-in-out' });
+  }
+  save(extra) { const s = { ...this.state, ...(extra || {}) }; try { localStorage.setItem(this.KEY, JSON.stringify({ step: s.step, catF: s.catF, entry: s.entry, p: s.p, plan: s.plan, planStart: s.planStart, done: s.done, mode: s.mode, chat: s.chat.slice(-20) })); } catch (e) {} }
+  set(patch) { this.setState(patch, () => this.save()); }
+
+  iso(d) { const x = d || new Date(); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+  today() { const t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+  cat(id) { return this.state.d && this.state.d.RACES.find(r => r.id === id); }
+  race() {
+    const S = this.state, e = S.entry, c = e.raceId !== 'custom' ? this.cat(e.raceId) : null;
+    if (c) return { ...c, date: e.date, goal: e.goal, bib: e.bib, custom: false };
+    return { id: 'custom', name: e.name || 'My race', cat: S.catF, km: parseFloat(e.km) || null, date: e.date, goal: e.goal, bib: e.bib, city: '', country: '', custom: true };
+  }
+  daysLeft() { const r = this.race(); return r.date ? Math.round((new Date(r.date + 'T00:00:00') - this.today()) / 864e5) : 0; }
+  streak() { const D = this.state.done; let d = this.today(); if (!D[this.iso(d)]) d = new Date(d.getTime() - 864e5); let n = 0; while (D[this.iso(d)]) { n++; d = new Date(d.getTime() - 864e5); } return n; }
+  bestStreak() { const keys = Object.keys(this.state.done).sort(); let best = 0, run = 0, prev = null; keys.forEach(k => { const t = new Date(k + 'T00:00:00').getTime(); run = prev && t - prev === 864e5 ? run + 1 : 1; best = Math.max(best, run); prev = t; }); return best; }
+
+  async generate() {
+    const S = this.state, E = S.E, r = this.race(), days = Math.max(1, this.daysLeft());
+    this.setState({ step: 'gen' });
+    const t0 = Date.now(); let plan = null;
+    try {
+      if (window.claude && window.claude.complete) {
+        const txt = await window.claude.complete({ max_tokens: 4000, system: 'You are an elite, warm and motivating endurance coach (running, triathlon, HYROX). You write safe, progressive, specific plans. Output strict JSON only.', messages: [{ role: 'user', content: E.prompt(S.p, r, days) }] });
+        plan = E.parsePlan(txt);
+      }
+    } catch (e) { console.warn('plan via Claude failed', e); }
+    if (!plan) plan = E.fallbackPlan(S.p, r, days);
+    const wait = Math.max(0, 1800 - (Date.now() - t0));
+    setTimeout(() => this.set({ plan, planStart: this.iso(), step: 'dash', mode: S.p.where === 'Gym' ? 'indoor' : 'outdoor', chat: [{ role: 'coach', text: plan.coachNote + '\n\nAsk me anything about the plan: swaps, missed sessions, fuelling, race-day pacing.' }] }), wait);
+  }
+
+  complete(dateIso, s) {
+    const D = { ...this.state.done };
+    if (D[dateIso]) { delete D[dateIso]; this.set({ done: D }); return; }
+    const E = this.state.E, base = E.POINTS[s.type] || 10;
+    D[dateIso] = { type: s.type, pts: base };
+    this.setState({ done: D }, () => {
+      const st = this.streak(), bonus = Math.min(st * 2, 20) + ([7, 14, 30, 60, 100].includes(st) ? 100 : 0);
+      const D2 = { ...this.state.done }; D2[dateIso] = { type: s.type, pts: base + bonus };
+      this.set({ done: D2 });
+      if (this.streakRef.current) this.streakRef.current.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
+  }
+
+  async ask(text) {
+    const S = this.state; text = (text || S.chatIn).trim(); if (!text || S.busy) return;
+    const chat = S.chat.concat({ role: 'you', text });
+    this.set({ chat, chatIn: '', busy: true });
+    const r = this.race(), dayIdx = (new Date().getDay() + 6) % 7, today = S.plan && S.plan.week[dayIdx];
+    const ctx = `Race: ${r.name} (${r.cat}, ${r.km || '?'} km) on ${r.date}, ${this.daysLeft()} days away. Goal ${r.goal || 'none'}. Athlete: ${JSON.stringify(S.p)}. Plan summary: ${S.plan && S.plan.summary}. Today: ${today ? today.title + ' (' + today.minutes + ' min)' : 'n/a'}. Current streak ${this.streak()} days.`;
+    let reply = '';
+    try {
+      if (!window.claude || !window.claude.complete) throw new Error('no api');
+      reply = await window.claude.complete({ max_tokens: 700, system: 'You are the athlete\u2019s personal endurance coach. Be specific, encouraging and brief (under 120 words). Use their paces and plan. Flag anything that needs a doctor. Context: ' + ctx, messages: chat.slice(-8).map(m => ({ role: m.role === 'you' ? 'user' : 'assistant', content: m.text })).filter((m, i, a) => !(i === 0 && m.role === 'assistant')) });
+    } catch (e) { reply = 'I can\u2019t reach the coaching service right now. Your plan is saved, so keep going with today\u2019s session and ask me again in a moment.'; }
+    this.set({ chat: this.state.chat.concat({ role: 'coach', text: reply }), busy: false });
+  }
+
+  renderVals() {
+    const S = this.state, d = S.d, E = S.E;
+    const q = E ? E.QUOTES[S.qi % E.QUOTES.length] : { q: 'No human is limited.', a: 'Eliud Kipchoge' };
+    const base = { heroRef: this.heroRef, pulseRef: this.pulseRef, streakRef: this.streakRef, quote: q, eyebrow: 'Your coach', title: 'Every finish line starts with today.', sub: '', onboarding: true, steps: [], isRace: false, isVerify: false, isAthlete: false, isGen: false, isDash: false };
+    if (!d || !E) return base;
+    const r = this.race(), on = {};
+    ['name', 'km', 'date', 'goal', 'bib'].forEach(k => { on[k] = ev => this.set({ entry: { ...S.entry, [k]: ev.target.value } }); });
+    ['age', 'weight', 'weeklyKm', 'sessions', 'bestDist', 'bestTime', 'longDay', 'notes'].forEach(k => { on[k] = ev => this.set({ p: { ...S.p, [k]: ev.target.value } }); });
+    const STEPS = [['race', 'Your race'], ['verify', 'Verify'], ['athlete', 'Your stats'], ['gen', 'Your plan']];
+    const si = STEPS.findIndex(x => x[0] === S.step);
+    const steps = STEPS.map(([k, l], i) => ({ n: i < si ? '✓' : i + 1, label: l, bg: i === si ? '#2A63C1' : '#F4EFEC', fg: i === si ? '#fff' : '#3A3F48', dotBg: i === si ? '#fff' : i < si ? '#2A63C1' : '#fff', dotFg: i === si ? '#2A63C1' : i < si ? '#fff' : '#5B606B' }));
+    const CATL = { 'Half Marathon': 'Half', 'IRONMAN 70.3': '70.3 / Half Ironman', 'IRONMAN 140.6': 'Ironman 140.6', 'Backyard Ultra': 'Backyard' };
+    const cats = ['5K', '10K', 'Half Marathon', 'Marathon', 'Ultra', 'Backyard Ultra', 'IRONMAN 70.3', 'IRONMAN 140.6', 'HYROX'].map(c => { const o = S.catF === c; return { label: CATL[c] || c, bg: o ? '#2A63C1' : '#fff', fg: o ? '#fff' : '#1F2329', bd: o ? '#2A63C1' : '#E2DCD8', onClick: () => { const f = d.RACES.filter(x => x.cat === c).sort((a, b) => (b.date ? 1 : 0) - (a.date ? 1 : 0) || a.name.localeCompare(b.name))[0]; this.set({ catF: c, entry: { ...S.entry, raceId: f ? f.id : 'custom', date: f && f.date ? f.date : '' } }); } }; });
+    const raceOpts = d.RACES.filter(x => x.cat === S.catF).sort((a, b) => a.name.localeCompare(b.name)).map(x => ({ id: x.id, label: x.name + ' — ' + [x.city, x.country].filter(Boolean).join(', ') })).concat({ id: 'custom', label: 'My race isn\u2019t listed' });
+    const checks = E.verify({ ...S.entry, cat: r.cat }, r.custom ? null : r, this.today());
+    const blocked = checks.some(c => c.s === 'err');
+    const IC = { ok: ['✓', '#E7F5EC', '#1C7F52'], warn: ['!', '#FDF1E3', '#9A5B12'], err: ['×', '#FBE3DA', '#B23F24'] };
+    const chk = checks.map(c => ({ t: c.t, d: c.d, icon: IC[c.s][0], bg: IC[c.s][1], fg: IC[c.s][2] }));
+    const chipRow = (label, key, opts) => ({ label, opts: opts.map(o => { const a = S.p[key] === o; return { label: o, bg: a ? '#2A63C1' : '#fff', fg: a ? '#fff' : '#1F2329', bd: a ? '#2A63C1' : '#E2DCD8', onClick: () => this.set({ p: { ...S.p, [key]: o } }) }; }) });
+    const providers = ['Garmin', 'Apple Health', 'Health Connect', 'COROS', 'WHOOP', 'Strava (view only)'].map(l => ({ label: 'Connect ' + l, onClick: () => { location.href = 'Connect.dc.html?return=coach'; } }));
+    const days = this.daysLeft();
+    const head = { race: ['Step 1 of 4', 'Pick your start line.', 'Choose your race and the date you\u2019ll toe the line. We\u2019ll check it against the official calendar.'], verify: ['Step 2 of 4', 'Let\u2019s make sure it\u2019s real.', 'Date, distance, cutoff and the weeks you have, checked against our race database.'], athlete: ['Step 3 of 4', 'Now tell us where you are.', 'Your plan starts from today\u2019s fitness, not someone else\u2019s.'], gen: ['Step 4 of 4', 'Building your road to ' + r.name + '.', ''] }[S.step] || ['Your coach · ' + r.name, days > 0 ? 'You\u2019re ' + days + ' days from the start line.' : 'It\u2019s race day.', 'Show up today. Tomorrow-you will thank you.'];
+    const out = { ...base, eyebrow: head[0], title: head[1], sub: head[2], onboarding: S.step !== 'dash', steps, isRace: S.step === 'race', isVerify: S.step === 'verify', isAthlete: S.step === 'athlete', isGen: S.step === 'gen', isDash: S.step === 'dash' && !!S.plan,
+      cats, raceOpts, entry: S.entry, isCustom: S.entry.raceId === 'custom', on, p: S.p,
+      onRace: ev => { const c = this.cat(ev.target.value); this.set({ entry: { ...S.entry, raceId: ev.target.value, date: c && c.date ? c.date : S.entry.date } }); },
+      toVerify: () => this.set({ step: 'verify' }), backRace: () => this.set({ step: 'race' }), backVerify: () => this.set({ step: 'verify' }),
+      race: { name: r.name, line: [r.cat, r.km ? r.km + ' km' : null, r.date, [r.city, r.country].filter(Boolean).join(', ')].filter(Boolean).join(' · ') },
+      checks: chk, blockMsg: blocked ? 'Fix the red items to continue.' : '', confirmBg: blocked ? '#B9C3D3' : 'linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)',
+      confirmRace: () => { if (!blocked) this.set({ step: 'athlete' }); },
+      providers, connectMsg: S.connectMsg, connectMsgDisp: S.connectMsg ? 'block' : 'none',
+      chipRows: [chipRow('Gender', 'sex', ['Female', 'Male', 'Non-binary']), chipRow('Experience', 'level', ['New', 'Intermediate', 'Advanced']), chipRow('Train where', 'where', ['Outdoor', 'Gym', 'Both'])],
+      generate: () => this.generate(), nextQuote: () => this.setState({ qi: S.qi + 1 }) };
+    if (!out.isDash) return out;
+
+    const P = S.plan, start = new Date(S.planStart + 'T00:00:00'), wkNo = Math.floor((this.today() - start) / (7 * 864e5)) + 1;
+    let acc = 0, curPhase = P.phases[P.phases.length - 1];
+    const phaseList = P.phases.map((ph, i) => { const from = acc + 1; acc += ph.weeks; const cur = wkNo >= from && wkNo <= acc; if (cur) curPhase = ph; const past = wkNo > acc; return { name: ph.name, weeks: ph.weeks + 'w', focus: ph.focus, tag: 'Weeks ' + from + '–' + acc + (cur ? ' · you are here' : ''), bg: cur ? '#F3F7FE' : '#fff', bd: cur ? '#2A63C1' : '#F1ECE9', badge: past ? '#8A8F99' : cur ? '#2A63C1' : '#E9603A' }; });
+    const totalW = acc, dayIdx = (new Date().getDay() + 6) % 7, sel = S.selDay == null ? dayIdx : S.selDay;
+    const monday = new Date(this.today().getTime() - dayIdx * 864e5);
+    const week = P.week.map((w, i) => { const dt = this.iso(new Date(monday.getTime() + i * 864e5)), dn = !!S.done[dt], isT = i === dayIdx, isS = i === sel; return { day: w.day + (isT ? ' · today' : ''), title: w.title, min: w.minutes + ' min · ' + w.type, mark: dn ? '✓' : '', dot: dn ? '#1C7F52' : isT ? '#E9603A' : '#E2DCD8', bd: isS ? '#2A63C1' : '#E9E4E1', bg: isS ? '#F3F7FE' : '#fff', dayFg: isT ? '#B23F24' : '#5B606B', onClick: () => this.setState({ selDay: i }) }; });
+    const s = P.week[sel], selDate = this.iso(new Date(monday.getTime() + sel * 864e5)), isDone = !!S.done[selDate], future = selDate > this.iso();
+    const v = (S.mode === 'indoor' ? s.indoor : s.outdoor) || s.outdoor || s.indoor || { desc: '', ex: [] };
+    const pts = E.POINTS[s.type] || 10;
+    const sess = { when: (sel === dayIdx ? 'Today' : s.day) + ' · ' + (S.mode === 'indoor' ? 'Gym / indoor' : 'Outdoor'), title: s.title, meta: s.minutes + ' min · ' + s.type + ' · Week ' + Math.min(wkNo, totalW) + ' of ' + totalW, desc: v.desc, ex: v.ex || [],
+      btn: isDone ? 'Done · +' + S.done[selDate].pts + ' pts' : future ? 'Coming up' : 'Mark complete · +' + pts + ' pts', btnBg: isDone ? '#1C7F52' : future ? '#B9C3D3' : 'linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)',
+      hint: isDone ? 'Tap again to undo.' : future ? 'Unlocks on the day.' : (s.type === 'rest' ? 'Rest counts. Recovery is training.' : 'Streak bonus adds up to +20 pts a day.'),
+      complete: () => { if (!future) this.complete(selDate, s); } };
+    const modes = [['outdoor', 'Outdoor'], ['indoor', 'Gym / indoor']].map(([k, l]) => ({ label: l, bg: S.mode === k ? '#fff' : 'transparent', fg: S.mode === k ? '#1F2329' : '#5B606B', onClick: () => this.set({ mode: k }) }));
+
+    const streak = this.streak(), points = Object.values(S.done).reduce((a, x) => a + (x.pts || 0), 0);
+    let li = 0; E.LEVELS.forEach((l, i) => { if (points >= l[0]) li = i; });
+    const nx = E.LEVELS[li + 1], lvlPct = nx ? Math.round((points - E.LEVELS[li][0]) / (nx[0] - E.LEVELS[li][0]) * 100) + '%' : '100%';
+    const nextMile = [7, 14, 30, 60, 100].find(m => m > streak);
+    const dots = [6, 5, 4, 3, 2, 1, 0].map(k => { const dt = new Date(this.today().getTime() - k * 864e5), dn = !!S.done[this.iso(dt)]; return { l: ['S', 'M', 'T', 'W', 'T', 'F', 'S'][dt.getDay()], bg: dn ? '#E9603A' : 'rgba(255,255,255,0.06)', bd: dn ? '#E9603A' : 'rgba(255,255,255,0.18)' }; });
+    const st = { streak, unit: streak === 1 ? 'day' : 'days', best: 'Best ' + Math.max(streak, this.bestStreak()), dots, points: points.toLocaleString(), level: E.LEVELS[li][1], lvlPct, next: (nx ? (nx[0] - points) + ' pts to ' + nx[1] + '. ' : 'Top level reached. ') + (nextMile ? (nextMile - streak) + ' more days for the ' + nextMile + '-day bonus (+100).' : '') };
+
+    const quality = Object.values(S.done).filter(x => ['hard', 'steady', 'long', 'race-sim'].includes(x.type)).length;
+    const pr = E.project(S.p, r, quality), goal = E.parseT(r.goal);
+    let proj = '—', projNote = 'Log a timed effort to unlock a projection.', projLabel = 'Projected finish';
+    if (pr) { proj = E.fmtT(pr.now); const imp = pr.start - pr.now; projNote = goal ? (pr.now <= goal ? E.fmtT(goal - pr.now) + ' under your ' + r.goal + ' goal. Keep stacking days.' : E.fmtT(pr.now - goal) + ' to find for ' + r.goal + '. Every session closes the gap.') : 'Set a goal and we\u2019ll track the gap.'; if (imp > 1) projNote += ' Training has taken ' + E.fmtT(imp) + ' off so far.'; }
+    else if (goal) { proj = r.goal; projLabel = 'Goal finish'; projNote = 'Projection for ' + r.cat + ' improves as you log time trials.'; }
+    const planned = Math.max(1, totalW * 7), ready = Math.min(100, Math.round(Object.keys(S.done).length / planned * 100)) + '%';
+    const dash = { days: days > 0 ? days : 'GO', daysLabel: days > 0 ? 'days to ' + r.name : 'Race day. Trust the work.', phaseLine: curPhase.name + ' phase · week ' + Math.min(wkNo, totalW) + ' of ' + totalW, summary: P.summary, proj, projNote, projLabel, ready };
+    const tp = goal && r.km ? goal / r.km : (pr ? pr.now / r.km : null);
+    const splits = tp && r.km && E.isRun(r.cat) ? [['Goal pace', E.fmtT(tp) + '/km'], ['First 5 km (hold back)', E.fmtT(tp * 1.03 * 5)], ['Halfway', E.fmtT(tp * r.km / 2)], ['Finish', E.fmtT(tp * r.km)]].map(([k, v]) => ({ k, v })) : [];
+    const lastCoach = S.chat;
+    return { ...out, dash, sess, modes, st, week, weekLine: Object.keys(S.done).filter(k => k >= this.iso(monday)).length + ' of 7 done this week', phaseList,
+      raceDay: (P.raceDay || []).map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t })), splits, kitUrl: r.custom ? 'Race Kit.dc.html' : 'Race Kit.dc.html?race=' + r.id,
+      planSource: P.source === 'claude' ? 'Plan written by Claude for you' : 'Built-in plan (Claude unavailable when it was created)',
+      chat: lastCoach.map(m => ({ text: m.text, align: m.role === 'you' ? 'flex-end' : 'flex-start', bg: m.role === 'you' ? '#2A63C1' : '#F4EFEC', fg: m.role === 'you' ? '#fff' : '#1F2329' })).concat(S.busy ? [{ text: 'Coach is typing…', align: 'flex-start', bg: '#F4EFEC', fg: '#5B606B' }] : []),
+      prompts: ['Swap today for a gym session', 'I missed my long run', 'What should I eat the night before?'].map(l => ({ label: l, onClick: () => this.ask(l) })),
+      chatIn: S.chatIn, onChatIn: ev => this.setState({ chatIn: ev.target.value }), onChatKey: ev => { if (ev.key === 'Enter') this.ask(); }, send: () => this.ask(), sendLabel: S.busy ? '…' : 'Send',
+      reset: () => { if (confirm('Start a new plan? Your streak and points stay.')) this.set({ step: 'race', plan: null }); } };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1F2329;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F;text-decoration:underline}
+*{box-sizing:border-box}
+input,select,textarea{min-width:0;max-width:100%;text-overflow:ellipsis}
+label{min-width:0}
+input::placeholder,textarea::placeholder{color:#9A9EA6}
+input,select,button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#fff">
+
+  <header data-screen-label="Kit header" style="position:relative;height:440px;background:#2A63C1;overflow:hidden">
+    <canvas ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.8) 60%,#fff 100%);pointer-events:none"></div>
+    <div style="position:relative;z-index:30"><dc-import name="Site Header" active="kit" hint-size="100%,84px"></dc-import></div>
+  </header>
+
+  <section style="position:relative;z-index:2;margin-top:-190px;text-align:center;padding:0 24px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">Race kit · {{ hdr.tag }}</div>
+    <h1 style="margin:14px auto 0;max-width:960px;font-size:clamp(40px,6vw,68px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;text-wrap:balance">{{ hdr.name }}</h1>
+    <p style="margin:16px auto 0;max-width:640px;font-size:19px;line-height:1.5;color:#3A3F48;text-wrap:pretty">{{ hdr.sub }}</p>
+    <div style="margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{ hdr.strip }}" as="s" hint-placeholder-count="4">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.05em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:#FBEFEA;color:#8E3A1C">{{ s }}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <main style="max-width:1200px;margin:0 auto;padding:48px 32px 96px;display:grid;gap:20px">
+
+    <section data-screen-label="Race picker" style="border:1px solid #E9E4E1;border-radius:24px;padding:28px;display:grid;gap:22px;background:#fff">
+      <div style="display:grid;gap:10px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Your race</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ cats }}" as="c" hint-placeholder-count="9">
+            <button onClick="{{ c.onClick }}" style="font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <select value="{{ raceId }}" onChange="{{ onRace }}" style="margin-top:4px;height:52px;padding:0 18px;border-radius:14px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:17px;color:#1F2329;max-width:640px;width:100%">
+          <sc-for list="{{ raceOpts }}" as="o" hint-placeholder-count="1">
+            <option value="{{ o.id }}">{{ o.label }}</option>
+          </sc-for>
+        </select>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Race-day conditions · auto-set from the course, tap to change</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ conds }}" as="c" hint-placeholder-count="7">
+            <button onClick="{{ c.onClick }}" style="font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};display:flex;gap:8px;align-items:center">{{ c.label }}<span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:0.85">{{ c.auto }}</span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end">
+        <label style="display:grid;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Hours on course
+          <input type="number" min="0.2" max="200" step="0.25" value="{{ hours }}" onChange="{{ onHours }}" style="width:120px;height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:18px;color:#1F2329;font-family:'Geist',sans-serif;letter-spacing:0;text-transform:none">
+        </label>
+        <button onClick="{{ toggleEss }}" style="height:48px;display:flex;align-items:center;gap:10px;padding:0 18px;border-radius:12px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px;color:#1F2329">
+          <span style="width:22px;height:22px;border-radius:6px;border:1.5px solid {{ essBd }};background:{{ essBg }};color:#fff;font-size:14px;line-height:19px;text-align:center">{{ essMark }}</span>Essentials only
+        </button>
+        <label style="display:grid;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Shopping in
+          <select value="{{ market }}" onChange="{{ onMarket }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329;font-family:'Geist',sans-serif;letter-spacing:0;text-transform:none">
+            <sc-for list="{{ marketOpts }}" as="m" hint-placeholder-count="1">
+              <option value="{{ m.k }}">{{ m.name }}</option>
+            </sc-for>
+          </select>
+        </label>
+        <button onClick="{{ clearTicks }}" style="height:48px;padding:0 18px;border-radius:12px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px;color:#5B606B">Clear ticks for this race</button>
+      </div>
+    </section>
+
+    <section data-screen-label="Summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+      <div style="border-radius:20px;padding:22px;background:linear-gradient(160deg,#3470CF 0%,#1B428F 100%);color:#fff">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Items for this race</div>
+        <div style="margin-top:8px;font-size:52px;font-weight:700;letter-spacing:-0.04em;line-height:1">{{ sum.total }}</div>
+      </div>
+      <div style="border:1px solid #E9E4E1;border-radius:20px;padding:22px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Essentials</div>
+        <div style="margin-top:8px;font-size:52px;font-weight:700;letter-spacing:-0.04em;line-height:1;color:#B23F24">{{ sum.ess }}</div>
+      </div>
+      <div style="border:1px solid #E9E4E1;border-radius:20px;padding:22px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Owned</div>
+        <div style="margin-top:8px;font-size:52px;font-weight:700;letter-spacing:-0.04em;line-height:1">{{ sum.own }}</div>
+        <div style="margin-top:12px;height:8px;border-radius:4px;background:#F1ECE9;overflow:hidden"><div style="height:100%;border-radius:4px;background:#2A63C1;width:{{ sum.own }};transition:width .4s"></div></div>
+      </div>
+      <div style="border:1px solid #E9E4E1;border-radius:20px;padding:22px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Packed / done</div>
+        <div style="margin-top:8px;font-size:52px;font-weight:700;letter-spacing:-0.04em;line-height:1">{{ sum.pack }}</div>
+        <div style="margin-top:12px;height:8px;border-radius:4px;background:#F1ECE9;overflow:hidden"><div style="height:100%;border-radius:4px;background:#E9603A;width:{{ sum.pack }};transition:width .4s"></div></div>
+      </div>
+    </section>
+
+    <section data-screen-label="Fuel" style="border-radius:20px;padding:20px 24px;background:#FBEFEA;display:flex;flex-wrap:wrap;gap:12px 36px;align-items:baseline">
+      <sc-for list="{{ fuel.rows }}" as="f" hint-placeholder-count="4">
+        <div style="display:grid;gap:4px"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">{{ f.k }}</span><span style="font-size:22px;font-weight:600;letter-spacing:-0.01em">{{ f.v }}</span></div>
+      </sc-for>
+      <div style="flex:1 1 280px;font-size:14px;line-height:1.5;color:#5B4038">{{ fuel.note }}</div>
+    </section>
+
+    <section data-screen-label="List" style="display:grid;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <div style="display:flex;gap:4px;background:#F4EFEC;padding:5px;border-radius:999px;flex-wrap:wrap">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+            <button onClick="{{ t.onClick }}" style="font-size:15px;font-weight:500;padding:10px 20px;border-radius:999px;border:none;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};display:flex;gap:8px;align-items:center">{{ t.label }}<span style="font-family:'Geist Mono',monospace;font-size:12px;opacity:0.7">{{ t.n }}</span></button>
+          </sc-for>
+        </div>
+        <button onClick="{{ copy }}" style="height:46px;padding:0 24px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">{{ copyLabel }}</button>
+      </div>
+      <div style="font-size:15px;color:#5B606B">{{ viewNote }}</div>
+
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+        <div style="border:1px solid #E9E4E1;border-radius:22px;overflow:hidden;background:#fff">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 24px;background:#FBF8F6;border-bottom:1px solid #E9E4E1">
+            <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">{{ g.name }}</div>
+            <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#5B606B">{{ g.count }}</div>
+          </div>
+          <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px 16px;align-items:start;padding:16px 24px;border-top:1px solid #F1ECE9">
+              <button onClick="{{ it.onOwn }}" style="visibility:{{ it.ownVis }};display:grid;justify-items:center;gap:4px;background:none;border:none;padding:0;cursor:pointer;min-width:40px">
+                <span style="width:26px;height:26px;border-radius:8px;border:1.5px solid {{ it.ownBd }};background:{{ it.ownBg }};color:#fff;font-size:15px;line-height:23px;text-align:center">{{ it.ownMark }}</span>
+                <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#5B606B">Own</span>
+              </button>
+              <button onClick="{{ it.onPack }}" style="display:grid;justify-items:center;gap:4px;background:none;border:none;padding:0;cursor:pointer;min-width:40px">
+                <span style="width:26px;height:26px;border-radius:8px;border:1.5px solid {{ it.packBd }};background:{{ it.packBg }};color:#fff;font-size:15px;line-height:23px;text-align:center">{{ it.packMark }}</span>
+                <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#5B606B">{{ it.packLbl }}</span>
+              </button>
+              <div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline"><span style="font-size:16px;font-weight:600;color:{{ it.nameFg }};text-decoration:{{ it.deco }}">{{ it.name }}</span><span style="font-family:'Geist Mono',monospace;font-size:12px;padding:2px 8px;border-radius:6px;background:#EEF3FC;color:#1F4F9F;display:{{ it.qtyDisp }}">{{ it.qty }}</span></div>
+                <div style="margin-top:4px;font-size:14px;line-height:1.5;color:#5B606B;max-width:68ch;display:{{ it.whyDisp }}">{{ it.why }}</div>
+                <div style="margin-top:10px;display:{{ it.brandDisp }};flex-wrap:wrap;gap:6px;align-items:center">
+                  <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#8E3A1C">Most trusted</span>
+                  <sc-for list="{{ it.brands }}" as="b" hint-placeholder-count="3">
+                    <a href="{{ b.href }}" style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid #EED6CC;background:#FFF8F5;font-size:13px;color:#1F2329;text-decoration:none">{{ b.brand }}<span style="color:#E9603A;font-size:12px">★</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{ b.score }}</span></a>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:240px">
+                <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;padding:4px 8px;border-radius:6px;border:1px solid {{ it.priBd }};color:{{ it.priFg }};white-space:nowrap">{{ it.pri }}</span>
+                <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#F4EFEC;color:#3A3F48;white-space:nowrap">{{ it.when }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px dashed #E2DCD8;border-radius:22px;padding:48px;text-align:center;font-size:17px;color:#5B606B">{{ emptyMsg }}</div>
+      </sc-if>
+    </section>
+
+    <div style="font-size:14px;line-height:1.6;color:#5B606B;max-width:80ch">Tick Own when you have the item and Pack when it's in your bag. Ticks are saved in this browser, separately for each race. Fuel numbers are general sports-nutrition ranges (about 25 g carbs per gel), not personal advice, so test them in training. Rules on mandatory kit, wetsuits, headphones and gloves differ between races, so check your race's athlete guide.</div>
+  </main>
+
+  <footer style="background:#173C86;color:#fff">
+    <div style="max-width:1280px;margin:0 auto;padding:40px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+      <div style="display:flex;align-items:center;gap:8px"><svg width="30" height="30" viewBox="0 0 36 36" style="display:block"><rect width="36" height="36" rx="11" fill="#fff"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#2A63C1"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#2A63C1"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg><span style="font-size:24px;font-weight:700;letter-spacing:-0.045em;transform:skewX(-8deg);display:inline-block">Riged</span></div>
+      <a href="Race Atlas.dc.html#atlas" style="color:#fff;font-size:15px">← Back to the Race Atlas</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  heroRef = React.createRef();
+  state = { d: null, k: null, raceId: null, cat: null, cond: [], auto: [], hours: 4.5, ess: false, view: 'all', ticks: {}, copied: '' };
+  KEY = 'ridgeline.raceKit.v1';
+
+  componentDidMount() {
+    const base = document.baseURI;
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(this.KEY) || '{}') || {}; } catch (e) {}
+    import(new URL('./brands-data.js', base).href).then(B => {
+      let m = null; try { m = localStorage.getItem('ridgeline.market'); } catch (e) {}
+      this.setState({ B, market: (m && B.MARKETS[m]) ? m : B.marketFromLocale() });
+    }).catch(e => console.error('brands', e));
+    Promise.all([import(new URL('./race-data.js', base).href), import(new URL('./kit-data.js', base).href), import(new URL('./scenes.js', base).href)]).then(([d, k, sc]) => {
+      const qp = new URLSearchParams(location.search).get('race');
+      const id = (qp && d.RACES.find(r => r.id === qp)) ? qp : (saved.raceId && d.RACES.find(r => r.id === saved.raceId) ? saved.raceId : 'R001');
+      this.setState({ d, k, ticks: saved.ticks || {}, ess: !!saved.ess }, () => this.selectRace(id));
+      if (this.heroRef.current) this.stopHero = sc.mountHero(this.heroRef.current);
+    }).catch(e => console.error('kit load', e));
+  }
+  componentWillUnmount() { this.stopHero && this.stopHero(); }
+
+  save(p) { const s = { ...this.state, ...p }; try { localStorage.setItem(this.KEY, JSON.stringify({ raceId: s.raceId, ticks: s.ticks, ess: s.ess })); } catch (e) {} }
+
+  arch(r) {
+    const t = r.terrain || '';
+    return ({ '5K': 'k5', '10K': 'k10', 'Half Marathon': 'half', 'Marathon': /trail/i.test(t) ? 'trail' : 'mar', 'Ultra': /road/i.test(t) && !/trail/i.test(t) ? 'ultra' : 'trail', 'Backyard Ultra': 'byu', 'IRONMAN 70.3': 't70', 'IRONMAN 140.6': 't140', 'HYROX': 'hyrox' })[r.cat] || 'mar';
+  }
+  estHours(r, a, K) {
+    if (a === 'trail' && r.km && r.km > 45) return Math.round(r.km / 5.5 * 2) / 2;
+    if (a === 'ultra' && r.km) return Math.round(r.km / 8 * 2) / 2;
+    return K.RACES[a].hours;
+  }
+  autoConds(r, a) {
+    const out = [], c = (r.cond || ''), m = (r.temp || '').match(/(-?\d+)\D+?(-?\d+)/);
+    const lo = m ? +m[1] : null, hi = m ? +m[2] : null, indoor = a === 'hyrox';
+    if (!indoor && ((hi != null && hi >= 26) || /hot|heat|humid/i.test(c))) out.push('hot');
+    if (!indoor && ((lo != null && lo <= 5) || /cold|freez|snow/i.test(c))) out.push('cold');
+    if (!indoor && /rain|shower|monsoon|wet|storm/i.test(c)) out.push('rain');
+    if (!indoor && /night|evening|pre-dawn|\b0[0-5]:/i.test(r.start || '')) out.push('night');
+    if (/altitude/i.test((r.elev || '') + ' ' + c + ' ' + (r.series || ''))) out.push('alt');
+    if (/aqi/i.test(c)) out.push('aqi');
+    return out;
+  }
+  selectRace(id) {
+    const { d, k } = this.state; const r = d.RACES.find(x => x.id === id); if (!r) return;
+    const a = this.arch(r), auto = this.autoConds(r, a);
+    this.setState({ raceId: id, cat: r.cat, auto, cond: auto.slice(), hours: this.estHours(r, a, k), view: this.state.view });
+    this.save({ raceId: id });
+  }
+  tick(itemId, key) {
+    const t = { ...this.state.ticks }, rt = { ...(t[this.state.raceId] || {}) };
+    rt[itemId] = { ...(rt[itemId] || {}), [key]: !(rt[itemId] && rt[itemId][key]) };
+    t[this.state.raceId] = rt; this.setState({ ticks: t }); this.save({ ticks: t });
+  }
+  daysTo(s) { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(s + 'T00:00:00') - t) / 864e5); }
+  fmtDate(s) { return new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+  renderVals() {
+    const S = this.state, d = S.d, K = S.k;
+    const blank = { heroRef: this.heroRef, hdr: { tag: '', name: 'Loading your race…', sub: '', strip: [] }, cats: [], raceOpts: [], conds: [], tabs: [], groups: [], sum: { total: '—', ess: '—', own: '0%', pack: '0%' }, fuel: { rows: [], note: '' }, isEmpty: false };
+    if (!d || !K || !S.raceId) return blank;
+    const r = d.RACES.find(x => x.id === S.raceId), a = this.arch(r), A = K.RACES[a];
+    K.setCtx(a, S.cond);
+    const CATL = { 'Half Marathon': 'Half', 'IRONMAN 70.3': '70.3 / Half Ironman', 'IRONMAN 140.6': 'Ironman 140.6', 'Backyard Ultra': 'Backyard' };
+    const CATS = ['5K', '10K', 'Half Marathon', 'Marathon', 'Ultra', 'Backyard Ultra', 'IRONMAN 70.3', 'IRONMAN 140.6', 'HYROX'];
+    const cats = CATS.map(c => { const on = S.cat === c; return { label: CATL[c] || c, bg: on ? '#2A63C1' : '#fff', fg: on ? '#fff' : '#1F2329', bd: on ? '#2A63C1' : '#E2DCD8', onClick: () => { const first = d.RACES.filter(x => x.cat === c).sort((p, q) => p.name.localeCompare(q.name))[0]; if (first) this.selectRace(first.id); } }; });
+    const raceOpts = d.RACES.filter(x => x.cat === S.cat).sort((p, q) => p.name.localeCompare(q.name)).map(x => ({ id: x.id, label: x.name + ' — ' + [x.city, x.country].filter(Boolean).join(', ') }));
+    const conds = Object.entries(K.CONDS).map(([key, c]) => { const on = S.cond.includes(key); return { label: c.name, auto: S.auto.includes(key) ? 'AUTO' : '', bg: on ? '#E9603A' : '#fff', fg: on ? '#fff' : '#1F2329', bd: on ? '#E9603A' : '#E2DCD8', onClick: () => this.setState({ cond: on ? S.cond.filter(x => x !== key) : S.cond.concat(key) }) }; });
+
+    const dd = r.date ? this.daysTo(r.date) : null;
+    const strip = [r.date ? this.fmtDate(r.date) : r.window, dd != null && dd >= 0 ? dd + ' days to go' : null, [r.city, r.country].filter(Boolean).join(', '), r.start ? 'Start ' + r.start : null].concat(A.strip).filter(Boolean);
+    const hdr = { tag: A.name, name: r.name, sub: A.sub, strip };
+
+    const tk = S.ticks[S.raceId] || {};
+    const all = K.ITEMS.filter(it => it.r.includes(a) && (!it.cond || S.cond.includes(it.cond)) && (!S.ess || it.p === 'E'));
+    const gear = all.filter(i => i.t === 'g');
+    const owned = gear.filter(i => tk[i.id] && tk[i.id].own).length, packed = all.filter(i => tk[i.id] && tk[i.id].pack).length;
+    const pct = (n, t) => (t ? Math.round(n / t * 100) : 0) + '%';
+    const sum = { total: all.length, ess: all.filter(i => i.p === 'E').length, own: pct(owned, gear.length), pack: pct(packed, all.length) };
+
+    const h = S.hours, carbs = K.carbsPerHour(h), hot = S.cond.includes('hot'), tri = K.TRI_KEYS.includes(a);
+    const fuel = { rows: [{ k: 'Carbs', v: carbs ? carbs + ' g/h' : 'None needed' }, { k: tri ? 'Gel-equivalents' : 'Gels to carry', v: String(K.gelCount(h) || '0–1') }, { k: 'Fluid', v: (hot ? '600–900' : '400–700') + ' ml/h' }, { k: 'Sodium', v: (hot ? '500–1,000' : '300–600') + ' mg/h' }], note: 'Based on ' + h + ' h on course' + (hot ? ' in heat' : '') + '. Bars, drinks and real food count toward the same carb total.' };
+
+    const shop = gear.filter(i => !(tk[i.id] && tk[i.id].own));
+    const list = S.view === 'buy' ? shop : all;
+    const rawGroups = S.view === 'pack' ? ['B', 'N', 'M', 'P'].map(w => [K.WHEN[w], list.filter(i => i.w === w)]) : K.CATS.map(c => [c, list.filter(i => i.c === c)]);
+    const PRIC = { E: ['#E9603A', '#B23F24'], R: ['#B9CBEE', '#1F4F9F'], O: ['#E2DCD8', '#5B606B'] };
+    const groups = rawGroups.filter(g => g[1].length).map(([name, items]) => ({
+      name, count: items.length + (items.length > 1 ? ' items' : ' item'),
+      items: items.map(it => {
+        const t = tk[it.id] || {}, done = S.view === 'buy' ? t.own : t.pack, q = it.q ? it.q(h) : '';
+        let brands = [];
+        if (S.B && S.market && it.t === 'g') {
+          const cs = S.B.catsForItem(it.n), seen = new Set();
+          cs.forEach(c => S.B.topBrands(c, S.market, 3).forEach(b => { if (!seen.has(b.brand) && brands.length < 3) { seen.add(b.brand); brands.push({ brand: b.brand, score: b.score.toFixed(1), href: 'Trusted Brands.dc.html#cat-' + c }); } }));
+        }
+        return {
+          brands, brandDisp: brands.length ? 'flex' : 'none',
+          name: it.n, qty: q, qtyDisp: q ? 'inline-block' : 'none', why: it.why, whyDisp: it.why ? 'block' : 'none',
+          nameFg: done ? '#8A8F99' : '#1F2329', deco: done ? 'line-through' : 'none',
+          ownVis: it.t === 'g' ? 'visible' : 'hidden', ownMark: t.own ? '✓' : '', ownBg: t.own ? '#2A63C1' : '#fff', ownBd: t.own ? '#2A63C1' : '#CFC8C3', onOwn: () => this.tick(it.id, 'own'),
+          packLbl: it.t === 'g' ? 'Pack' : 'Done', packMark: t.pack ? '✓' : '', packBg: t.pack ? '#E9603A' : '#fff', packBd: t.pack ? '#E9603A' : '#CFC8C3', onPack: () => this.tick(it.id, 'pack'),
+          pri: K.PRI[it.p], priBd: PRIC[it.p][0], priFg: PRIC[it.p][1], when: (it.t === 't' ? 'Task · ' : '') + K.WHEN[it.w]
+        };
+      })
+    }));
+    const TABS = [['all', 'All gear', all.length], ['buy', 'Shopping list', shop.length], ['pack', 'Race-day checklist', all.length - packed]];
+    const tabs = TABS.map(([key, label, n]) => ({ label, n, bg: S.view === key ? '#fff' : 'transparent', fg: S.view === key ? '#1F2329' : '#5B606B', onClick: () => this.setState({ view: key }) }));
+    const viewNote = S.view === 'buy' ? "Gear you haven't ticked as owned. Tick Own and it leaves this list." : S.view === 'pack' ? 'Grouped by when you need it. Tick Pack or Done as you go.' : 'Every item and task for ' + r.name + ', by category.';
+
+    const copy = async () => {
+      const lines = [(S.view === 'buy' ? 'Shopping list' : S.view === 'pack' ? 'Race-day checklist' : 'Race kit') + ' — ' + r.name + (S.cond.length ? ' (' + S.cond.map(c => K.CONDS[c].name).join(', ') + ')' : '')];
+      rawGroups.filter(g => g[1].length).forEach(([n, items]) => { lines.push('', n.toUpperCase()); items.forEach(i => { const t = tk[i.id] || {}; const dn = S.view === 'buy' ? t.own : t.pack; lines.push((dn ? '[x] ' : '[ ] ') + i.n + (i.q ? ' — ' + i.q(h) : '') + (i.p === 'E' ? ' *' : '')); }); });
+      lines.push('', '* = essential');
+      let msg = 'Copied';
+      try { await navigator.clipboard.writeText(lines.join('\n')); } catch (e) { msg = 'Copy blocked'; }
+      this.setState({ copied: msg }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: '' }), 1800);
+    };
+
+    return {
+      heroRef: this.heroRef, hdr, cats, raceOpts, raceId: S.raceId, onRace: e => this.selectRace(e.target.value), conds,
+      hours: S.hours, onHours: e => { const v = parseFloat(e.target.value); if (v > 0) this.setState({ hours: v }); },
+      essMark: S.ess ? '✓' : '', essBg: S.ess ? '#2A63C1' : '#fff', essBd: S.ess ? '#2A63C1' : '#CFC8C3', toggleEss: () => { this.setState({ ess: !S.ess }); this.save({ ess: !S.ess }); },
+      clearTicks: () => { const t = { ...S.ticks, [S.raceId]: {} }; this.setState({ ticks: t }); this.save({ ticks: t }); },
+      market: S.market || 'US', marketOpts: S.B ? Object.entries(S.B.MARKETS).map(([k, v]) => ({ k, name: v.name })) : [],
+      onMarket: e => { this.setState({ market: e.target.value }); try { localStorage.setItem('ridgeline.market', e.target.value); } catch (er) {} },
+      sum, fuel, tabs, viewNote, groups, copy, copyLabel: S.copied || 'Copy this list',
+      isEmpty: groups.length === 0, emptyMsg: S.view === 'buy' ? 'Nothing left to buy for this race.' : 'Nothing to show.'
+    };
+  }
+}
+</script>
+</body>
+</html>

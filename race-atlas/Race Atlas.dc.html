@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1F2329;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F;text-decoration:underline}
+*{box-sizing:border-box}
+input,select,textarea{min-width:0;max-width:100%;text-overflow:ellipsis}
+label{min-width:0}
+input::placeholder,textarea::placeholder{color:#9A9EA6}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#fff">
+
+  <header data-screen-label="Hero" style="position:relative;height:640px;background:#2A63C1;overflow:hidden">
+    <canvas ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+    <div style="position:absolute;inset:0;pointer-events:none;z-index:1">
+      <div data-float="4200" style="position:absolute;left:7%;top:190px;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(12px);color:#fff;font-size:14px;font-weight:500;white-space:nowrap"><span style="width:8px;height:8px;background:#FFB89C;transform:rotate(45deg)"></span>Kona · 33 °C on the Queen K</div>
+      <div data-float="5000" style="position:absolute;right:7%;top:170px;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(12px);color:#fff;font-size:14px;font-weight:500;white-space:nowrap"><span style="width:8px;height:8px;background:#FFB89C;transform:rotate(45deg)"></span>Leadville · 3,850 m at Hope Pass</div>
+      <div data-float="4600" style="position:absolute;left:40%;top:300px;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(12px);color:#fff;font-size:14px;font-weight:500;white-space:nowrap"><span style="width:8px;height:8px;background:#FFB89C;transform:rotate(45deg)"></span>Big's Backyard · 6.706 km, every hour</div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.75) 60%,#fff 100%);pointer-events:none"></div>
+    <div style="position:relative;z-index:30"><dc-import name="Site Header" active="atlas" hint-size="100%,84px"></dc-import></div>
+  </header>
+
+  <section style="position:relative;margin-top:-150px;z-index:2;text-align:center;padding:0 24px 96px">
+    <div style="display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#3A3F48"><span>139 flagship races</span><span style="width:4px;height:4px;border-radius:50%;background:#D9603A"></span><span>9 formats</span><span style="width:4px;height:4px;border-radius:50%;background:#D9603A"></span><span>6 continents</span></div>
+    <h1 data-reveal="0" style="margin:18px auto 0;max-width:900px;font-size:clamp(40px,6vw,72px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;color:#1F2329;text-wrap:balance">Train for the start line you'll actually face.</h1>
+    <p data-reveal="150" style="margin:22px auto 0;max-width:680px;font-size:20px;line-height:1.5;color:#3A3F48;text-wrap:pretty">Every course, cutoff and race-morning forecast from 5K to Backyard Ultra, IRONMAN 70.3 and HYROX — matched to your pace, age and weight class, built from the runs you've already logged.</p>
+    <div data-reveal="300" style="margin-top:36px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+      <a href="#atlas" style="color:#fff;font-size:19px;font-weight:600;padding:18px 56px;border-radius:999px;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%);box-shadow:0 8px 24px rgba(15,102,233,0.28)">Find your race</a>
+    </div>
+  </section>
+
+  <div style="border-top:1px solid #EFE9E5;border-bottom:1px solid #EFE9E5;overflow:hidden;background:#fff">
+    <div ref="{{ tickerRef }}" style="display:flex;width:max-content">
+      <sc-for list="{{ ticker }}" as="t" hint-placeholder-count="12">
+        <div style="display:flex;align-items:center;gap:12px;padding:18px 28px;font-family:'Geist Mono',monospace;font-size:14px;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap;color:#1F2329"><span style="width:8px;height:8px;background:#E9603A;transform:rotate(45deg)"></span>{{ t.name }}<span style="color:#1F5FC9">{{ t.d }}</span></div>
+      </sc-for>
+    </div>
+  </div>
+
+  <section data-screen-label="Globe" style="background:linear-gradient(180deg,#2A63C1 0%,#173C86 100%);color:#fff;overflow:hidden">
+    <div style="max-width:1280px;margin:0 auto;padding:110px 32px 80px">
+      <div data-reveal="0" style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">Every start line</div>
+      <h2 data-reveal="80" style="margin:10px 0 0;max-width:900px;font-size:clamp(36px,5vw,60px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;color:#fff;text-wrap:balance">139 start lines. Six continents. Pick one and we'll get you there.</h2>
+      <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+        <div data-reveal="0" style="flex:1 1 480px;max-width:680px">
+          <canvas ref="{{ globeRef }}" style="width:100%;aspect-ratio:1/1;display:block;cursor:grab;touch-action:none"></canvas>
+        </div>
+        <div style="flex:1 1 340px;max-width:100%">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">Now pointing at</div>
+          <div style="margin-top:12px;font-size:44px;font-weight:600;line-height:1.05;letter-spacing:-0.03em;text-wrap:balance">{{ feat.name }}</div>
+          <div style="margin-top:10px;font-size:18px;color:#E4EDFC">{{ feat.place }}</div>
+          <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px">
+            <sc-for list="{{ feat.facts }}" as="f" hint-placeholder-count="4">
+              <div style="border-top:1px solid rgba(255,255,255,0.25);padding-top:10px"><div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#E4EDFC">{{ f.k }}</div><div style="margin-top:6px;font-size:17px;line-height:1.35">{{ f.v }}</div></div>
+            </sc-for>
+          </div>
+          <button onClick="{{ feat.open }}" style="margin-top:32px;font-family:inherit;font-size:17px;font-weight:600;padding:16px 36px;border-radius:999px;border:none;background:#fff;color:#1F2329;cursor:pointer;transition:transform .2s" style-hover="transform:translateY(-2px)">Open in Race Atlas</button>
+          <div style="margin-top:16px;font-size:14px;color:#E4EDFC">Drag to spin · click any dot</div>
+        </div>
+      </div>
+      <div style="margin-top:56px;display:flex;flex-wrap:wrap;gap:12px 32px;border-top:1px solid rgba(255,255,255,0.2);padding-top:24px">
+        <sc-for list="{{ regionCounts }}" as="g" hint-placeholder-count="9">
+          <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:28px;font-weight:600;letter-spacing:-0.02em">{{ g.n }}</span><span style="font-size:14px;color:#E4EDFC">{{ g.k }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Feed" style="padding:110px 0 40px;overflow:hidden">
+    <div style="max-width:1280px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#B84A25">The feed</div>
+        <h2 data-reveal="80" style="margin:10px 0 0;max-width:820px;font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">The hardest miles on the planet. Every one of them trainable.</h2>
+      </div>
+      <div style="font-size:15px;color:#5B606B">Swipe →</div>
+    </div>
+    <div style="margin-top:40px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 32px 32px max(32px, calc((100vw - 1280px) / 2 + 32px));scroll-padding-left:max(32px, calc((100vw - 1280px) / 2 + 32px))">
+      <div data-reveal="0" onClick="{{ go.R074 }}" style="flex:0 0 340px;height:460px;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;cursor:pointer;background:linear-gradient(160deg,#3470CF 0%,#1B428F 100%);color:#fff">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Leadville 100 · Colorado</div>
+        <div><div style="font-size:72px;font-weight:700;letter-spacing:-0.045em;line-height:0.95">3,850 m</div><div style="margin-top:16px;font-size:18px;line-height:1.4">Hope Pass, crossed twice. The whole course sits between 2,800 and 3,850 m.</div></div>
+        <div style="font-size:15px;font-weight:600">Train for it →</div>
+      </div>
+      <div data-reveal="100" onClick="{{ go.R094 }}" style="flex:0 0 340px;height:460px;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;cursor:pointer;background:linear-gradient(160deg,#D4532F 0%,#A83B22 100%);color:#fff">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">IRONMAN World Championship · Kona</div>
+        <div><div style="font-size:72px;font-weight:700;letter-spacing:-0.045em;line-height:0.95">33 °C</div><div style="margin-top:16px;font-size:18px;line-height:1.4">Lava fields on the Queen K, crosswinds at Hawi, 17 hours to finish.</div></div>
+        <div style="font-size:15px;font-weight:600">Train for it →</div>
+      </div>
+      <div data-reveal="200" onClick="{{ go.R088 }}" style="flex:0 0 340px;height:460px;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;cursor:pointer;background:#1F2329;color:#fff">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Big's Backyard Ultra · Tennessee</div>
+        <div><div style="font-size:72px;font-weight:700;letter-spacing:-0.045em;line-height:0.95">Every hour</div><div style="margin-top:16px;font-size:18px;line-height:1.4">6.706 km, on the hour, until one runner is left standing.</div></div>
+        <div style="font-size:15px;font-weight:600">Train for it →</div>
+      </div>
+      <div data-reveal="300" onClick="{{ go.R139 }}" style="flex:0 0 340px;height:460px;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;cursor:pointer;background:#FBE3DA;color:#1F2329">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">HYROX World Championships · Hong Kong</div>
+        <div><div style="font-size:72px;font-weight:700;letter-spacing:-0.045em;line-height:0.95;color:#B23F24">100 reps</div><div style="margin-top:16px;font-size:18px;line-height:1.4">Wall balls, after 8 km of running and seven stations.</div></div>
+        <div style="font-size:15px;font-weight:600">Train for it →</div>
+      </div>
+      <div data-reveal="0" onClick="{{ go.R086 }}" style="flex:0 0 340px;height:460px;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;cursor:pointer;background:linear-gradient(160deg,#3470CF 0%,#1B428F 100%);color:#fff">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Khardung La Challenge · Ladakh</div>
+        <div><div style="font-size:72px;font-weight:700;letter-spacing:-0.045em;line-height:0.95">5,370 m</div><div style="margin-top:16px;font-size:18px;line-height:1.4">72 km over one of the highest motorable passes on Earth.</div></div>
+        <div style="font-size:15px;font-weight:600">Train for it →</div>
+      </div>
+      <div data-reveal="100" onClick="{{ go.R069 }}" style="flex:0 0 340px;height:460px;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;cursor:pointer;background:linear-gradient(160deg,#D4532F 0%,#A83B22 100%);color:#fff">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Badwater 135 · Death Valley</div>
+        <div><div style="font-size:72px;font-weight:700;letter-spacing:-0.045em;line-height:0.95">217 km</div><div style="margin-top:16px;font-size:18px;line-height:1.4">From 86 m below sea level to Whitney Portal at 2,530 m, in 50 °C heat.</div></div>
+        <div style="font-size:15px;font-weight:600">Train for it →</div>
+      </div>
+      <div data-reveal="200" onClick="{{ go.R002 }}" style="flex:0 0 340px;height:460px;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;cursor:pointer;background:#1F2329;color:#fff">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Boston Marathon</div>
+        <div><div style="font-size:72px;font-weight:700;letter-spacing:-0.045em;line-height:0.95">Mile 16</div><div style="margin-top:16px;font-size:18px;line-height:1.4">The Newton Hills start here and don't let up until mile 21.</div></div>
+        <div style="font-size:15px;font-weight:600">Train for it →</div>
+      </div>
+      <div data-reveal="300" onClick="{{ go.R042 }}" style="flex:0 0 340px;height:460px;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;cursor:pointer;background:#FBE3DA;color:#1F2329">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">Everest Marathon · Nepal</div>
+        <div><div style="font-size:72px;font-weight:700;letter-spacing:-0.045em;line-height:0.95;color:#B23F24">5,364 m</div><div style="margin-top:16px;font-size:18px;line-height:1.4">The start line is Everest Base Camp.</div></div>
+        <div style="font-size:15px;font-weight:600">Train for it →</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Manifesto" style="padding:100px 0 120px;overflow:hidden">
+    <div style="max-width:1280px;margin:0 auto;padding:0 32px;display:grid;gap:4px">
+      <div data-reveal="0" style="font-size:clamp(40px,7vw,96px);font-weight:600;letter-spacing:-0.045em;line-height:1.02;color:#1F2329">Your first parkrun.</div>
+      <div data-reveal="120" style="font-size:clamp(40px,7vw,96px);font-weight:600;letter-spacing:-0.045em;line-height:1.02;color:#1F2329">Your first sub-four.</div>
+      <div data-reveal="240" style="font-size:clamp(40px,7vw,96px);font-weight:600;letter-spacing:-0.045em;line-height:1.02;color:#2A63C1">Hour 30 at Western States.</div>
+      <div data-reveal="360" style="font-size:clamp(40px,7vw,96px);font-weight:600;letter-spacing:-0.045em;line-height:1.02;color:#D4532F">Wall ball 100 in Hong Kong.</div>
+      <div data-reveal="480" style="margin-top:28px;font-size:22px;max-width:640px;color:#3A3F48;line-height:1.5;text-wrap:pretty">One plan engine for all of it. It starts with the runs you've already logged and ends on the start line you picked.</div>
+    </div>
+    <div data-scrollx="50" style="margin-top:80px;white-space:nowrap;font-size:clamp(80px,14vw,220px);font-weight:700;letter-spacing:-0.05em;line-height:1;color:transparent;-webkit-text-stroke:2px #E9603A">Anything is trainable · Anything is trainable</div>
+  </section>
+
+  <section id="atlas" data-screen-label="Race Atlas" style="max-width:1280px;margin:0 auto;padding:40px 32px 96px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#B84A25">Race Atlas</div>
+        <h2 data-reveal="80" style="margin:10px 0 0;font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">Every course, with today's weather on it.</h2>
+      </div>
+      <input placeholder="Search race, city or country" value="{{ q }}" onChange="{{ onQ }}" style="flex:0 1 340px;min-width:240px;height:48px;padding:0 20px;border-radius:999px;border:1px solid #E2DCD8;font-size:16px;color:#1F2329;background:#FBF8F6;outline:none">
+    </div>
+
+    <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="10">
+        <button onClick="{{ c.onClick }}" style="font-family:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};display:flex;gap:8px;align-items:center">{{ c.label }}<span style="font-family:'Geist Mono',monospace;font-size:12px;opacity:0.7">{{ c.n }}</span></button>
+      </sc-for>
+    </div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">
+      <sc-for list="{{ regions }}" as="g" hint-placeholder-count="10">
+        <button onClick="{{ g.onClick }}" style="font-family:inherit;font-size:14px;padding:6px 12px;border-radius:8px;cursor:pointer;border:none;background:{{ g.bg }};color:{{ g.fg }}">{{ g.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <div style="flex:1 1 340px;max-width:100%;border:1px solid #E9E4E1;border-radius:20px;overflow:hidden">
+        <div style="padding:14px 20px;border-bottom:1px solid #E9E4E1;font-size:14px;color:#5B606B;background:#FBF8F6">{{ countLabel }}</div>
+        <div style="max-height:880px;overflow:auto">
+          <sc-for list="{{ list }}" as="r" hint-placeholder-count="8">
+            <div onClick="{{ r.onClick }}" style="padding:16px 20px;border-bottom:1px solid #F1ECE9;cursor:pointer;background:{{ r.bg }};border-left:3px solid {{ r.bar }};display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px">
+              <div style="font-size:16px;font-weight:600;line-height:1.3">{{ r.name }}</div>
+              <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#5B606B;text-align:right;white-space:nowrap">{{ r.cat }}</div>
+              <div style="font-size:14px;color:#5B606B">{{ r.place }}</div>
+              <div style="font-size:13px;color:{{ r.whenFg }};text-align:right">{{ r.when }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex:2 1 560px;max-width:100%;border:1px solid #E9E4E1;border-radius:24px;padding:36px;background:#fff">
+        <sc-if value="{{ hasDet }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#B84A25">{{ det.eyebrow }}</div>
+          <h3 style="margin:10px 0 0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-0.03em;text-wrap:balance">{{ det.name }}</h3>
+          <div style="margin-top:8px;font-size:18px;color:#3A3F48">{{ det.place }}</div>
+
+          <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;padding-bottom:28px;border-bottom:1px solid #E9E4E1">
+            <div>
+              <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#5B606B">Next race day</div>
+              <div style="margin-top:6px;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{ det.when }}</div>
+            </div>
+            <div>
+              <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#5B606B">Countdown</div>
+              <div style="margin-top:6px;font-size:28px;font-weight:600;letter-spacing:-0.02em;color:#2A63C1">{{ det.countdown }}</div>
+            </div>
+            <div style="padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;background:{{ det.statusBg }};color:{{ det.statusFg }}">{{ det.status }}</div>
+          </div>
+
+          <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px 28px">
+            <sc-for list="{{ det.facts }}" as="f" hint-placeholder-count="9">
+              <div>
+                <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#5B606B">{{ f.k }}</div>
+                <div style="margin-top:6px;font-size:16px;line-height:1.4;text-wrap:pretty">{{ f.v }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+            <div style="border-radius:20px;padding:24px;background:linear-gradient(180deg,#2A63C1 0%,#3C78D6 100%);color:#fff">
+              <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Today at the start line</div>
+              <div style="margin-top:14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+                <div style="font-size:52px;font-weight:600;letter-spacing:-0.03em;line-height:1">{{ wx.temp }}</div>
+                <div style="font-size:17px">{{ wx.cond }}</div>
+              </div>
+              <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:15px">
+                <sc-for list="{{ wx.rows }}" as="w" hint-placeholder-count="6">
+                  <div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,0.25);padding-top:8px"><span>{{ w.k }}</span><span style="font-weight:600">{{ w.v }}</span></div>
+                </sc-for>
+              </div>
+              <div style="margin-top:14px;font-size:13px">{{ wx.note }}</div>
+            </div>
+            <div style="border-radius:20px;padding:24px;background:#FBEFEA;color:#1F2329">
+              <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#8E3A1C">{{ rd.title }}</div>
+              <div style="margin-top:14px;font-size:52px;font-weight:600;letter-spacing:-0.03em;line-height:1">{{ rd.big }}</div>
+              <div style="margin-top:18px;display:grid;gap:10px;font-size:15px">
+                <sc-for list="{{ rd.rows }}" as="w" hint-placeholder-count="3">
+                  <div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid #EED6CC;padding-top:8px"><span>{{ w.k }}</span><span style="font-weight:600">{{ w.v }}</span></div>
+                </sc-for>
+              </div>
+              <div style="margin-top:14px;font-size:13px;color:#5B4038">{{ rd.note }}</div>
+            </div>
+          </div>
+          <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between">
+            <div style="font-size:15px;color:#5B606B">Official site: <a href="{{ det.siteUrl }}" target="_blank">{{ det.site }}</a></div>
+            <a href="{{ det.coachUrl }}" style="color:#1F2329;font-size:16px;font-weight:600;padding:14px 28px;border-radius:999px;border:1px solid #E2DCD8;text-decoration:none">Train for this race</a>
+            <a href="{{ det.kitUrl }}" style="color:#fff;font-size:16px;font-weight:600;padding:14px 28px;border-radius:999px;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%);text-decoration:none">Build my race kit →</a>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Triathlon" style="background:#FBF8F6;border-top:1px solid #F0EAE6;border-bottom:1px solid #F0EAE6">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 32px">
+      <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#B84A25">IRONMAN 70.3 · Half Ironman · 140.6</div>
+      <h2 data-reveal="80" style="margin:10px 0 0;max-width:820px;font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">70.3 and Half Ironman are the same race. Here is what the plan engine holds it to.</h2>
+      <div style="margin-top:40px;border:1px solid #E9E4E1;border-radius:20px;background:#fff;overflow:auto">
+        <div style="min-width:760px">
+          <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr 1.8fr;padding:16px 24px;background:#2A63C1;color:#fff;font-size:14px;font-weight:600">
+            <div>Item</div><div>70.3 (Half)</div><div>140.6 (Full)</div><div>How we use it</div>
+          </div>
+          <sc-for list="{{ tri }}" as="t" hint-placeholder-count="12">
+            <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr 1.8fr;padding:14px 24px;border-top:1px solid #F1ECE9;font-size:15px;line-height:1.4;gap:12px">
+              <div style="font-weight:600">{{ t.k }}</div><div>{{ t.h }}</div><div>{{ t.f }}</div><div style="color:#5B606B">{{ t.u }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:14px;color:#5B606B">IRONMAN standards. Individual races differ (non-wetsuit swims, altered cutoffs) — always checked against the race guide.</div>
+    </div>
+  </section>
+
+  <section data-screen-label="HYROX" style="max-width:1280px;margin:0 auto;padding:96px 32px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#B84A25">HYROX · indoor</div>
+        <h2 data-reveal="80" style="margin:10px 0 0;max-width:760px;font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">8 × 1 km runs, 8 stations, your division's weights.</h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;background:#F4EFEC;padding:5px;border-radius:999px">
+        <sc-for list="{{ divs }}" as="v" hint-placeholder-count="4">
+          <button onClick="{{ v.onClick }}" style="font-family:inherit;font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;border:none;cursor:pointer;background:{{ v.bg }};color:{{ v.fg }}">{{ v.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <div style="flex:3 1 560px;max-width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">
+        <sc-for list="{{ stations }}" as="s" hint-placeholder-count="8">
+          <div style="border:1px solid #E9E4E1;border-radius:18px;padding:20px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:13px;color:#5B606B">Station {{ s.n }}</span><span style="font-size:13px;color:#5B606B">{{ s.dist }}</span></div>
+            <div style="margin-top:10px;font-size:18px;font-weight:600">{{ s.name }}</div>
+            <div style="margin-top:4px;font-size:22px;font-weight:600;color:#2A63C1">{{ s.w }}</div>
+            <div style="margin-top:8px;font-size:14px;color:#5B606B;line-height:1.4">{{ s.focus }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:1 1 300px;max-width:100%;border:1px solid #E9E4E1;border-radius:20px;overflow:hidden">
+        <div style="padding:16px 20px;background:#FBF8F6;border-bottom:1px solid #E9E4E1;font-size:15px;font-weight:600">Next HYROX weekends</div>
+        <sc-for list="{{ hyEvents }}" as="e" hint-placeholder-count="10">
+          <div style="padding:12px 20px;border-bottom:1px solid #F1ECE9;display:flex;justify-content:space-between;gap:12px;font-size:15px">
+            <div><div style="font-weight:500">{{ e.city }}</div><div style="font-size:13px;color:#5B606B">{{ e.country }}</div></div>
+            <div style="text-align:right"><div>{{ e.dates }}</div><div style="font-size:12px;color:{{ e.fg }};font-weight:600">{{ e.status }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin-top:14px;font-size:14px;color:#5B606B">Weights from the 2026/27 rulebook — re-verified each season. Divisions: Singles Open/Pro, Doubles, Relay, Adaptive. Qualification for Hong Kong 2027 closes 16 May 2027.</div>
+  </section>
+
+  <section id="classes" data-screen-label="Athlete classes" style="background:#FBF8F6;border-top:1px solid #F0EAE6;border-bottom:1px solid #F0EAE6">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 32px">
+      <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#B84A25">Your classes</div>
+      <h2 data-reveal="80" style="margin:10px 0 0;max-width:820px;font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">One 5K tells us your pace class. Weight and age set the rest.</h2>
+      <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+        <div style="flex:1 1 300px;max-width:100%;background:#fff;border:1px solid #E9E4E1;border-radius:20px;padding:28px;display:grid;gap:18px;align-content:start">
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">5K time (mm:ss)<input value="{{ t5 }}" onChange="{{ onT5 }}" style="height:48px;padding:0 16px;border-radius:12px;border:1px solid #E2DCD8;font-size:18px;color:#1F2329;background:#FBF8F6;outline:none"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Body weight (kg)<input value="{{ kg }}" onChange="{{ onKg }}" style="height:48px;padding:0 16px;border-radius:12px;border:1px solid #E2DCD8;font-size:18px;color:#1F2329;background:#FBF8F6;outline:none"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#5B606B">Age on race day<input value="{{ age }}" onChange="{{ onAge }}" style="height:48px;padding:0 16px;border-radius:12px;border:1px solid #E2DCD8;font-size:18px;color:#1F2329;background:#FBF8F6;outline:none"></label>
+          <div style="display:grid;gap:8px;font-size:14px;color:#5B606B">Sex
+            <div style="display:flex;gap:6px">
+              <sc-for list="{{ sexes }}" as="x" hint-placeholder-count="2">
+                <button onClick="{{ x.onClick }}" style="flex:1;font-family:inherit;height:44px;border-radius:12px;font-size:16px;cursor:pointer;border:1px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }}">{{ x.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="flex:2 1 560px;max-width:100%;display:grid;gap:16px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+            <sc-for list="{{ classes }}" as="k" hint-placeholder-count="4">
+              <div style="background:#fff;border:1px solid #E9E4E1;border-radius:18px;padding:20px">
+                <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#5B606B">{{ k.k }}</div>
+                <div style="margin-top:8px;font-size:22px;font-weight:600;letter-spacing:-0.01em;color:#2A63C1">{{ k.v }}</div>
+                <div style="margin-top:4px;font-size:13px;color:#5B606B">{{ k.s }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid #E9E4E1;border-radius:20px;overflow:hidden">
+            <div style="padding:16px 24px;border-bottom:1px solid #E9E4E1;font-size:15px;font-weight:600">Predicted times (Riegel, exponent 1.06)</div>
+            <sc-for list="{{ preds }}" as="p" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:12px 24px;border-bottom:1px solid #F1ECE9;font-size:16px">
+                <div>{{ p.d }}</div><div style="font-weight:600;font-variant-numeric:tabular-nums">{{ p.t }}</div><div style="color:#5B606B;font-variant-numeric:tabular-nums">{{ p.p }}</div>
+              </div>
+            </sc-for>
+            <div style="padding:14px 24px;font-size:14px;color:#5B606B;line-height:1.5">Riegel holds best from 5K to half. For marathon and ultra, the plan engine adds a volume penalty from your logged weekly mileage.</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E9E4E1;border-radius:20px;padding:20px 24px">
+            <div style="font-size:15px;font-weight:600">Age group by race system</div>
+            <div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+              <sc-for list="{{ ages }}" as="a" hint-placeholder-count="4">
+                <div><div style="font-size:13px;color:#5B606B">{{ a.k }}</div><div style="margin-top:4px;font-size:18px;font-weight:600">{{ a.v }}</div></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect" data-screen-label="Connect" style="max-width:1280px;margin:0 auto;padding:96px 32px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#B84A25">Connect</div>
+    <h2 data-reveal="80" style="margin:10px 0 0;max-width:820px;font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">Bring your history. We read every run, ride, swim and time trial.</h2>
+    <div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px">
+      <div data-reveal="60" style="border:1px solid #E9E4E1;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:18px;font-weight:600">Garmin Connect</span><span style="font-size:12px;font-weight:600;color:#1F5FC9">Partner API</span></div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#5B606B">Activity files, daily summaries, sleep, HRV. Push-based once approved.</div></div>
+      <div data-reveal="60" style="border:1px solid #E9E4E1;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:18px;font-weight:600">Apple Health</span><span style="font-size:12px;font-weight:600;color:#1F5FC9">On-device</span></div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#5B606B">Workouts, routes, HR samples, VO₂max estimate. Consent per data type, iOS app only.</div></div>
+      <div data-reveal="60" style="border:1px solid #E9E4E1;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:18px;font-weight:600">Health Connect</span><span style="font-size:12px;font-weight:600;color:#1F5FC9">On-device</span></div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#5B606B">Exercise sessions, HR and steps from any Android app that writes to it.</div></div>
+      <div data-reveal="60" style="border:1px solid #E9E4E1;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:18px;font-weight:600">WHOOP</span><span style="font-size:12px;font-weight:600;color:#1F5FC9">Developer API</span></div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#5B606B">Recovery, HRV, sleep and strain — feeds the daily readiness adjustment.</div></div>
+      <div data-reveal="60" style="border:1px solid #E9E4E1;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:18px;font-weight:600">COROS · Polar · Suunto · Wahoo</span><span style="font-size:12px;font-weight:600;color:#1F5FC9">Partner APIs</span></div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#5B606B">Activity files and laps. Each partner's AI-use clause reviewed before launch.</div></div>
+      <div data-reveal="60" style="border:1px solid #E9E4E1;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:18px;font-weight:600">Nike Run Club</span><span style="font-size:12px;font-weight:600;color:#B84A25">Via health sync</span></div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#5B606B">No public developer API. Runs arrive through Apple Health or Health Connect.</div></div>
+      <div data-reveal="60" style="border:1px solid #E9E4E1;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:18px;font-weight:600">Strava</span><span style="font-size:12px;font-weight:600;color:#B84A25">View only</span></div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#5B606B">API terms bar AI-model use and showing data to others. Linked for your own view; the coach doesn't train on it.</div></div>
+      <div data-reveal="60" style="border:1px solid #E9E4E1;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:18px;font-weight:600">FIT · GPX · TCX upload</span><span style="font-size:12px;font-weight:600;color:#1F5FC9">Any watch</span></div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#5B606B">Full streams, laps and device data with no third-party dependency.</div></div>
+      <div data-reveal="60" style="border:1px solid #E9E4E1;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:18px;font-weight:600">Time trials</span><span style="font-size:12px;font-weight:600;color:#1F5FC9">In app</span></div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#5B606B">5K TT, 30-min TT, CSS swim, FTP and HYROX station tests. Re-tested every 4–6 weeks.</div></div>
+    </div>
+
+    <div style="margin-top:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px;border-top:1px solid #E9E4E1;padding-top:40px">
+      <div><div style="font-size:16px;font-weight:600">From every activity</div><div style="margin-top:10px;font-size:14px;line-height:1.7;color:#5B606B">Sport and surface · distance, moving and elapsed time · elevation gain · HR, cadence, power · splits and laps · race flag linked to the race edition</div></div>
+      <div><div style="font-size:16px;font-weight:600">From the streams</div><div style="margin-top:10px;font-size:14px;line-height:1.7;color:#5B606B">Grade-adjusted pace · aerobic decoupling · heat response against the weather snapshot · interval detection</div></div>
+      <div><div style="font-size:16px;font-weight:600">Best efforts</div><div style="margin-top:10px;font-size:14px;line-height:1.7;color:#5B606B">400 m, 1 K, mile, 5K, 10K, half, marathon — raw and normalised for course and weather</div></div>
+      <div><div style="font-size:16px;font-weight:600">About you</div><div style="margin-top:10px;font-size:14px;line-height:1.7;color:#5B606B">Date of birth, sex, weight history, resting and max HR, HRV, VO₂max, FTP, CSS, threshold pace, experience level</div></div>
+    </div>
+  </section>
+
+  <section data-screen-label="CTA" style="background:linear-gradient(180deg,#2A63C1 0%,#173C86 100%);color:#fff;text-align:center;padding:130px 32px;overflow:hidden">
+    <div data-float="3600" style="width:72px;height:72px;margin:0 auto"><svg width="72" height="72" viewBox="0 0 36 36" style="display:block"><rect width="36" height="36" rx="11" fill="#fff"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#2A63C1"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#2A63C1"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg></div>
+    <h2 data-reveal="0" style="margin:36px auto 0;max-width:900px;font-size:clamp(44px,7vw,88px);line-height:1;font-weight:600;letter-spacing:-0.045em;text-wrap:balance">Pick a start line. We'll build the road to it.</h2>
+    <div data-reveal="150" style="margin-top:44px;display:flex;justify-content:center"><a href="Account.dc.html?mode=signup" style="color:#1F2329;background:#fff;font-size:19px;font-weight:600;padding:18px 56px;border-radius:999px">Sign up free</a></div>
+  </section>
+
+  <footer style="background:#173C86;color:#fff;border-top:1px solid rgba(255,255,255,0.15)">
+    <div style="max-width:1280px;margin:0 auto;padding:48px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+      <div style="display:flex;align-items:center;gap:8px"><svg width="30" height="30" viewBox="0 0 36 36" style="display:block"><rect width="36" height="36" rx="11" fill="#fff"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#2A63C1"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#2A63C1"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg><span style="font-size:24px;font-weight:700;letter-spacing:-0.045em;transform:skewX(-8deg);display:inline-block">Riged</span></div>
+      <div style="font-size:14px">Race data: World Athletics, AIMS, Abbott WMM, IRONMAN, HYROX, UTMB, Backyard Ultra network. Weather: Open-Meteo.</div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;units&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;metric&quot;,&quot;imperial&quot;],&quot;default&quot;:&quot;metric&quot;,&quot;tsType&quot;:&quot;'metric'|'imperial'&quot;},&quot;defaultCategory&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;All&quot;,&quot;5K&quot;,&quot;10K&quot;,&quot;Half Marathon&quot;,&quot;Marathon&quot;,&quot;Ultra&quot;,&quot;Backyard Ultra&quot;,&quot;IRONMAN 70.3&quot;,&quot;IRONMAN 140.6&quot;,&quot;HYROX&quot;],&quot;default&quot;:&quot;All&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { d: null, cat: this.props.defaultCategory ?? 'All', region: 'All', q: '', sel: 'R001', wx: {}, div: 'mo', t5: '25:00', kg: '72', age: '34', sex: 'M', feat: null };
+
+  heroRef = React.createRef(); globeRef = React.createRef(); tickerRef = React.createRef();
+
+  componentDidMount() {
+    this.cleanups = [];
+    const base = document.baseURI;
+    this.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.style.opacity = '1'; el.style.transform = 'none'; this.io.unobserve(el); setTimeout(() => { el.style.transition = 'none'; }, (+el.dataset.reveal || 0) + 1100); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    let tick = false;
+    const onScroll = () => {
+      if (tick) return; tick = true;
+      requestAnimationFrame(() => { tick = false; const vh = innerHeight; document.querySelectorAll('[data-scrollx]').forEach(el => { const b = el.getBoundingClientRect(); const p = (vh - b.top) / (vh + b.height); el.style.transform = `translateX(${(0.5 - p) * (+el.dataset.scrollx || 40)}%)`; }); });
+    };
+    const revealAll = () => document.querySelectorAll('[data-reveal]').forEach(el => { el.style.transition = 'none'; el.style.opacity = '1'; el.style.transform = 'none'; this.io.unobserve(el); });
+    this.revealAll = revealAll;
+    const checkRects = () => { const vh = innerHeight; document.querySelectorAll('[data-fx][data-reveal]').forEach(el => { if (el.style.opacity !== '0') return; const b = el.getBoundingClientRect(); if (b.top < vh * 0.95 && b.bottom > 0) { el.style.opacity = '1'; el.style.transform = 'none'; setTimeout(() => { el.style.transition = 'none'; }, (+el.dataset.reveal || 0) + 1100); } }); };
+    const onScroll2 = () => { onScroll(); checkRects(); };
+    addEventListener('scroll', onScroll2, { passive: true }); onScroll();
+    addEventListener('beforeprint', revealAll);
+    const vis = () => { if (document.visibilityState === 'hidden') revealAll(); };
+    vis(); document.addEventListener('visibilitychange', vis);
+    const fb = setTimeout(() => { if (!document.querySelector('[data-reveal][style*="opacity: 1"]') || document.visibilityState === 'hidden') revealAll(); else checkRects(); }, 2500);
+    this.cleanups.push(() => { this.io.disconnect(); removeEventListener('scroll', onScroll2); removeEventListener('beforeprint', revealAll); document.removeEventListener('visibilitychange', vis); clearTimeout(fb); });
+    this.scanFx(); setTimeout(() => this.scanFx(), 800);
+    if (this.tickerRef.current) this.tickerRef.current.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 90000, iterations: Infinity });
+    Promise.all([import(new URL('./race-data.js', base).href), import(new URL('./scenes.js', base).href)]).then(([m, sc]) => {
+      this.setState({ d: m }); this.loadWx(this.state.sel); this.scanFx();
+      if (this.heroRef.current) this.cleanups.push(sc.mountHero(this.heroRef.current));
+      if (this.globeRef.current) sc.mountGlobe(this.globeRef.current, m.RACES, { onFeature: id => this.setState({ feat: id }), onPick: id => this.pick(id) }).then(c => this.cleanups.push(c)).catch(e => console.error('globe', e));
+    }).catch(e => console.error('load', e));
+  }
+  componentWillUnmount() { (this.cleanups || []).forEach(f => f && f()); }
+
+  scanFx() {
+    const hidden = document.visibilityState === 'hidden', vh = innerHeight;
+    document.querySelectorAll('[data-reveal]:not([data-fx])').forEach(el => {
+      el.setAttribute('data-fx', '1'); const dl = +el.dataset.reveal || 0;
+      if (hidden) return;
+      const b = el.getBoundingClientRect(); const inView = b.top < vh && b.bottom > 0;
+      el.style.opacity = '0'; el.style.transform = 'translateY(48px)';
+      el.style.transition = `opacity .9s cubic-bezier(.2,.7,.2,1) ${dl}ms, transform .9s cubic-bezier(.2,.7,.2,1) ${dl}ms`;
+      if (inView) requestAnimationFrame(() => requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'none'; }));
+      this.io.observe(el);
+    });
+    document.querySelectorAll('[data-float]:not([data-fx])').forEach((el, i) => {
+      el.setAttribute('data-fx', '1');
+      el.animate([{ transform: 'translateY(0px)' }, { transform: 'translateY(-14px)' }], { duration: +el.dataset.float || 4000, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out', delay: i * 350 });
+    });
+  }
+
+  pick(id) {
+    this.setState({ sel: id, cat: 'All', region: 'All', q: '' }); this.loadWx(id);
+    const el = document.getElementById('atlas'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: 'smooth' });
+  }
+  tempStr(r) { return r.temp && /\d/.test(r.temp) && !/°/.test(r.temp) ? r.temp + ' °C' : (r.temp || '—'); }
+
+  imp() { return (this.props.units ?? 'metric') === 'imperial'; }
+  T(c) { if (c == null || isNaN(c)) return '—'; return this.imp() ? Math.round(c * 9 / 5 + 32) + '°F' : Math.round(c) + '°C'; }
+  W(k) { if (k == null) return '—'; return this.imp() ? Math.round(k * 0.621) + ' mph' : Math.round(k) + ' km/h'; }
+  code(c) {
+    if (c == null) return '';
+    if (c === 0) return 'Clear'; if (c <= 2) return 'Partly cloudy'; if (c === 3) return 'Overcast';
+    if (c <= 48) return 'Fog'; if (c <= 57) return 'Drizzle'; if (c <= 67) return 'Rain'; if (c <= 77) return 'Snow';
+    if (c <= 82) return 'Showers'; if (c <= 86) return 'Snow showers'; return 'Thunderstorm';
+  }
+  aqiLabel(a) { if (a == null) return '—'; const l = a <= 50 ? 'Good' : a <= 100 ? 'Moderate' : a <= 150 ? 'Sensitive' : a <= 200 ? 'Unhealthy' : 'Very unhealthy'; return Math.round(a) + ' · ' + l; }
+  fmtDate(s, opt) { return new Date(s + 'T12:00:00').toLocaleDateString('en-GB', opt || { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
+  hms(s) { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); }
+  daysTo(s) { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(s + 'T00:00:00') - t) / 864e5); }
+
+  async loadWx(id) {
+    const r = this.state.d && this.state.d.RACES.find(x => x.id === id);
+    if (!r || r.lat == null || this.state.wx[id]) return;
+    const set = p => this.setState(s => ({ wx: { ...s.wx, [id]: { ...(s.wx[id] || {}), ...p } } }));
+    set({ loading: true });
+    const ll = `latitude=${r.lat}&longitude=${r.lon}`;
+    const j = u => fetch(u).then(x => x.ok ? x.json() : null).catch(() => null);
+    const tri = /IRONMAN/.test(r.cat);
+    let ly = null;
+    if (r.date) { const l = new Date(new Date(r.date + 'T12:00:00').getTime() - 364 * 864e5); if (l < Date.now() - 6 * 864e5) ly = l.toISOString().slice(0, 10); }
+    const [f, a, m, h] = await Promise.all([
+      j(`https://api.open-meteo.com/v1/forecast?${ll}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,precipitation,weather_code,uv_index&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,weather_code&forecast_days=16&timezone=auto`),
+      j(`https://air-quality-api.open-meteo.com/v1/air-quality?${ll}&current=us_aqi,pm2_5`),
+      tri ? j(`https://marine-api.open-meteo.com/v1/marine?${ll}&current=sea_surface_temperature`) : null,
+      ly ? j(`https://archive-api.open-meteo.com/v1/archive?${ll}&start_date=${ly}&end_date=${ly}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&timezone=auto`) : null
+    ]);
+    let fc = null;
+    if (f && f.daily && r.date) { const i = f.daily.time.indexOf(r.date); if (i >= 0) { const D = f.daily; fc = { max: D.temperature_2m_max[i], min: D.temperature_2m_min[i], pp: D.precipitation_probability_max[i], wind: D.wind_speed_10m_max[i], code: D.weather_code[i] }; } }
+    let hist = null;
+    if (h && h.daily && h.daily.time && h.daily.time.length) { const D = h.daily; hist = { max: D.temperature_2m_max[0], min: D.temperature_2m_min[0], rain: D.precipitation_sum[0], wind: D.wind_speed_10m_max[0], code: D.weather_code[0] }; }
+    set({ loading: false, err: !f, cur: f ? f.current : null, aqi: a && a.current ? a.current : null, sst: m && m.current ? m.current.sea_surface_temperature : null, tri, fc, ly, hist });
+  }
+
+  catLabel(c) { return { 'Half Marathon': 'Half', 'IRONMAN 70.3': '70.3 / Half Ironman', 'IRONMAN 140.6': 'Ironman 140.6', 'Backyard Ultra': 'Backyard' }[c] || c; }
+
+  renderVals() {
+    const S = this.state, d = S.d, races = d ? d.RACES : [];
+    const CATS = ['All', '5K', '10K', 'Half Marathon', 'Marathon', 'Ultra', 'Backyard Ultra', 'IRONMAN 70.3', 'IRONMAN 140.6', 'HYROX'];
+    const cats = CATS.map(c => {
+      const on = S.cat === c;
+      return { label: c === 'All' ? 'All races' : this.catLabel(c), n: c === 'All' ? races.length : races.filter(r => r.cat === c).length, bg: on ? '#2A63C1' : '#fff', fg: on ? '#fff' : '#1F2329', bd: on ? '#2A63C1' : '#E2DCD8', onClick: () => this.setState({ cat: c }) };
+    });
+    const regs = ['All', ...Array.from(new Set(races.map(r => r.region))).sort()];
+    const regions = regs.map(g => ({ label: g === 'All' ? 'All regions' : g, bg: S.region === g ? '#FBEFEA' : 'transparent', fg: S.region === g ? '#8E3A1C' : '#5B606B', onClick: () => this.setState({ region: g }) }));
+    const q = S.q.trim().toLowerCase();
+    const filtered = races.filter(r => (S.cat === 'All' || r.cat === S.cat) && (S.region === 'All' || r.region === S.region) && (!q || (r.name + ' ' + r.city + ' ' + r.country).toLowerCase().includes(q)));
+    const up = r => r.date && this.daysTo(r.date) >= 0;
+    filtered.sort((a, b) => (up(b) - up(a)) || (up(a) && up(b) ? a.date.localeCompare(b.date) : a.name.localeCompare(b.name)));
+    const list = filtered.map(r => {
+      const on = r.id === S.sel;
+      return { name: r.name, place: [r.city, r.country].filter(Boolean).join(', '), cat: this.catLabel(r.cat), when: up(r) ? this.fmtDate(r.date, { day: 'numeric', month: 'short', year: 'numeric' }) : r.window, whenFg: up(r) ? '#1F5FC9' : '#5B606B', bg: on ? '#F3F7FE' : '#fff', bar: on ? '#2A63C1' : 'transparent', onClick: () => { this.setState({ sel: r.id }); this.loadWx(r.id); } };
+    });
+
+    const r = races.find(x => x.id === S.sel);
+    let det = {}, wx = { temp: '—', cond: '', rows: [], note: '' }, rd = { title: 'Race day', big: '—', rows: [], note: '' };
+    if (r) {
+      const confirmed = /^Confirmed|^Fixed/.test(r.status);
+      const dd = r.date ? this.daysTo(r.date) : null;
+      const dist = r.km ? (this.imp() ? (r.km * 0.621371).toFixed(r.km < 20 ? 2 : 1) + ' mi' : (Math.round(r.km * 1000) / 1000) + ' km') : '—';
+      det = {
+        eyebrow: [this.catLabel(r.cat), r.series].filter(Boolean).join(' · '), name: r.name, place: [r.city, r.country].filter(Boolean).join(', ') + ' — ' + r.region,
+        when: r.date ? this.fmtDate(r.date) : r.window,
+        countdown: dd == null ? 'Date TBC' : dd > 0 ? dd + ' days' : dd === 0 ? 'Race day' : 'Past',
+        status: r.status, statusBg: confirmed ? '#E7F0FD' : '#FBEFEA', statusFg: confirmed ? '#1F4F9F' : '#8E3A1C',
+        facts: [
+          { k: r.cat === 'Backyard Ultra' ? 'Loop' : 'Distance', v: dist }, { k: 'Start (local)', v: r.start || '—' }, { k: 'Typical window', v: r.window || '—' },
+          { k: 'Terrain', v: r.terrain || '—' }, { k: 'Course', v: r.course || '—' }, { k: 'Elevation', v: r.elev || '—' },
+          { k: 'Cutoff', v: r.cutoff || '—' }, { k: 'Race-day conditions', v: r.cond || '—' }, { k: 'Typical temp', v: r.temp ? r.temp + (/°/.test(r.temp) || r.temp === 'Varies' || r.temp === 'Verify' ? '' : ' °C') : '—' }
+        ],
+        site: r.site || 'Not listed', siteUrl: r.site ? 'https://' + r.site : '#', kitUrl: 'Race Kit.dc.html?race=' + r.id, coachUrl: 'Coach.dc.html?race=' + r.id
+      };
+      const w = S.wx[r.id];
+      if (r.lat == null) wx = { temp: '—', cond: 'Multiple venues', rows: [], note: 'This event runs at many venues. Pick your local event to see its weather.' };
+      else if (!w || w.loading) wx = { temp: '…', cond: 'Loading forecast', rows: [], note: '' };
+      else if (w.cur) {
+        const c = w.cur;
+        wx = { temp: this.T(c.temperature_2m), cond: this.code(c.weather_code), rows: [
+          { k: 'Feels like', v: this.T(c.apparent_temperature) }, { k: 'Humidity', v: Math.round(c.relative_humidity_2m) + '%' },
+          { k: 'Wind', v: this.W(c.wind_speed_10m) }, { k: 'Rain', v: c.precipitation + ' mm' },
+          { k: 'UV', v: c.uv_index != null ? Math.round(c.uv_index) : '—' }, { k: 'AQI (US)', v: w.aqi ? this.aqiLabel(w.aqi.us_aqi) : '—' }
+        ].concat(w.tri ? [{ k: 'Water temp', v: w.sst != null ? this.T(w.sst) : 'Lake / n/a' }, { k: 'Wetsuit', v: w.sst == null ? 'Check guide' : w.sst <= 24.5 ? 'Legal' : 'Not legal' }] : []),
+          note: 'Live from Open-Meteo for ' + r.lat.toFixed(2) + ', ' + r.lon.toFixed(2) + '.' };
+      } else wx = { temp: '—', cond: 'Unavailable', rows: [], note: 'Weather service did not respond.' };
+
+      if (w && w.fc) rd = { title: 'Race-day forecast', big: this.T(w.fc.max), rows: [{ k: 'Low', v: this.T(w.fc.min) }, { k: 'Rain chance', v: (w.fc.pp ?? '—') + '%' }, { k: 'Max wind', v: this.W(w.fc.wind) }], note: this.code(w.fc.code) + ' — within the 16-day forecast window.' };
+      else if (w && w.hist) rd = { title: 'Same weekend last year', big: this.T(w.hist.max), rows: [{ k: 'Low', v: this.T(w.hist.min) }, { k: 'Rain', v: w.hist.rain + ' mm' }, { k: 'Max wind', v: this.W(w.hist.wind) }], note: this.fmtDate(w.ly) + ' · ' + this.code(w.hist.code) + '. Race-day forecast opens 16 days out.' };
+      else rd = { title: 'Typical race morning', big: r.temp && /\d/.test(r.temp) ? r.temp + (this.imp() ? '' : ' °C') : '—', rows: [{ k: 'Conditions', v: r.cond || '—' }], note: r.date ? 'Race-day forecast opens 16 days out.' : 'Date not yet confirmed — typical range from race history.' };
+    }
+
+    const tri = [
+      { k: 'Swim', h: '1.9 km (1.2 mi)', f: '3.8 km (2.4 mi)', u: 'CSS pace; open-water skills' },
+      { k: 'Bike', h: '90 km (56 mi)', f: '180.2 km (112 mi)', u: 'FTP and IF target (70.3 ≈ 0.80–0.85; 140.6 ≈ 0.70–0.78)' },
+      { k: 'Run', h: '21.1 km (13.1 mi)', f: '42.2 km (26.2 mi)', u: 'Off-bike pace vs open-road pace' },
+      { k: 'Total', h: '113 km (70.3 mi)', f: '226 km (140.6 mi)', u: '' },
+      { k: 'Swim cutoff', h: '1h10m', f: '2h20m', u: 'Flag athletes whose CSS projects within 15 min of cutoff' },
+      { k: 'Bike cutoff', h: '~5h30m elapsed', f: '~10h30m elapsed', u: 'Pacing guardrail' },
+      { k: 'Overall cutoff', h: '8h30m', f: '17h', u: 'Feasibility check at plan creation' },
+      { k: 'Drafting', h: 'Illegal for age-groupers; 12 m zone', f: 'Same', u: 'Coach solo time-trial power' },
+      { k: 'Wetsuit', h: 'Legal ≤ 24.5 °C water', f: 'Same', u: 'Live sea/lake temp in race week' },
+      { k: 'Age groups', h: '18–24, 25–29 … to 80+', f: 'Same', u: 'Maps to your age class' },
+      { k: 'Prep block', h: '12–20 weeks', f: '20–30 weeks', u: 'Plan length by experience' },
+      { k: 'Weekly volume', h: '6–12 h', f: '10–18 h', u: 'Volume cap by level' },
+      { k: 'Fuelling', h: '60–90 g carbs/h on bike', f: '60–120 g carbs/h', u: 'Gut-training sessions' }
+    ];
+
+    const DIVS = [['wo', 'Women Open'], ['mo', 'Men Open'], ['wp', 'Women Pro'], ['mp', 'Men Pro']];
+    const divs = DIVS.map(([k, l]) => ({ label: l, bg: S.div === k ? '#fff' : 'transparent', fg: S.div === k ? '#1F2329' : '#5B606B', onClick: () => this.setState({ div: k }) }));
+    const stations = (d ? d.HYROX_STATIONS : []).map(s => ({ n: s.n, name: s.seg.replace(/^Run \d \+ /, ''), dist: s.dist, w: s[S.div] === '—' ? 'No added load' : s[S.div], focus: s.focus }));
+    const hyEvents = (d ? d.HYROX_EVENTS : []).filter(e => this.daysTo(e.end) >= 0).sort((a, b) => a.start.localeCompare(b.start)).map(e => {
+      const live = this.daysTo(e.start) <= 0;
+      return { city: e.city, country: e.country + (e.region === 'World Champs' ? ' · World Championships' : ''), dates: this.fmtDate(e.start, { day: 'numeric', month: 'short' }) + ' – ' + this.fmtDate(e.end, { day: 'numeric', month: 'short', year: 'numeric' }), status: live ? 'Live now' : 'In ' + this.daysTo(e.start) + ' days', fg: live ? '#B84A25' : '#1F5FC9' };
+    });
+
+    const p = S.t5.split(':').map(Number); const t5 = p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : NaN;
+    const kg = parseFloat(S.kg), age = parseInt(S.age, 10), F = S.sex === 'F';
+    const TH = F ? [0, 1170, 1380, 1620, 1920, 2280, 2760] : [0, 1020, 1200, 1440, 1680, 2040, 2520];
+    const PN = ['P1 Elite', 'P2 Advanced', 'P3 Competitive', 'P4 Intermediate', 'P5 Developing', 'P6 Beginner', 'P7 Walk-run'];
+    let pi = -1; if (t5 > 0) TH.forEach((t, i) => { if (t5 >= t) pi = i; });
+    const WB = [0, 55, 65, 75, 85, 95, 105], WN = ['W1 <55 kg', 'W2 55–64 kg', 'W3 65–74 kg', 'W4 75–84 kg', 'W5 85–94 kg', 'W6 95–104 kg', 'W7 105+ kg'];
+    let wi = -1; if (kg > 0) WB.forEach((b, i) => { if (kg >= b) wi = i; });
+    const cly = kg > 0 && (F ? kg >= 74.8 : kg >= 99.8);
+    const band = (lo, first, cap) => { if (!(age > 0)) return '—'; if (age < lo) return 'Under ' + lo; if (age <= first) return lo + '–' + first; if (age >= cap) return cap + '+'; const b = Math.floor(age / 5) * 5; return b + '–' + (b + 4); };
+    const nextCut = pi > 0 ? 'Next class under ' + this.hms(TH[pi]) : pi === 0 ? 'Top class' : '';
+    const classes = [
+      { k: 'Pace class', v: pi >= 0 ? PN[pi] : '—', s: nextCut },
+      { k: 'Weight class', v: wi >= 0 ? WN[wi] : '—', s: kg > 0 ? (this.imp() ? Math.round(kg * 2.2046) + ' lb' : '') : '' },
+      { k: F ? 'Athena' : 'Clydesdale', v: kg > 0 ? (cly ? 'Eligible' : 'Not eligible') : '—', s: F ? 'F ≥ 74.8 kg' : 'M ≥ 99.8 kg' },
+      { k: 'Age group', v: band(18, 24, 80), s: 'IRONMAN / 70.3' }
+    ];
+    const ages = [
+      { k: 'IRONMAN / 70.3', v: (F ? 'F' : 'M') + band(18, 24, 80) },
+      { k: 'HYROX', v: band(16, 24, 70) },
+      { k: 'World Athletics masters', v: age >= 35 ? (F ? 'W' : 'M') + Math.floor(age / 5) * 5 : age > 0 ? 'Senior (open)' : '—' },
+      { k: 'Marathon Majors / BQ', v: band(18, 34, 80) }
+    ];
+    const D = [['5K', 5], ['10K', 10], ['Half marathon', 21.0975], ['Marathon', 42.195], ['50K', 50]];
+    const preds = D.map(([n, km]) => { if (!(t5 > 0)) return { d: n, t: '—', p: '' }; const T = t5 * Math.pow(km / 5, 1.06); const per = this.imp() ? T / (km * 0.621371) : T / km; return { d: n, t: this.hms(T), p: this.hms(per) + (this.imp() ? ' /mi' : ' /km') }; });
+    const sexes = [['M', 'Male'], ['F', 'Female']].map(([k, l]) => ({ label: l, bg: S.sex === k ? '#2A63C1' : '#fff', fg: S.sex === k ? '#fff' : '#1F2329', bd: S.sex === k ? '#2A63C1' : '#E2DCD8', onClick: () => this.setState({ sex: k }) }));
+
+    const today = new Date().toISOString().slice(0, 10);
+    const tk = races.filter(x => x.date && x.date >= today).sort((a, b) => a.date.localeCompare(b.date)).map(x => ({ name: x.name, d: 'T–' + this.daysTo(x.date) + ' days' }));
+    const fr = races.find(x => x.id === S.feat);
+    const feat = fr ? {
+      name: fr.name, place: [fr.city, fr.country].filter(Boolean).join(', '),
+      facts: [{ k: 'Format', v: this.catLabel(fr.cat) }, { k: 'Race day', v: fr.date ? this.fmtDate(fr.date, { day: 'numeric', month: 'short', year: 'numeric' }) : fr.window }, { k: 'Terrain', v: fr.terrain || '—' }, { k: 'Typical temp', v: this.tempStr(fr) }],
+      open: () => this.pick(fr.id)
+    } : { name: 'Spinning up the globe…', place: '', facts: [], open: () => {} };
+    const regionCounts = regs.slice(1).map(g => ({ k: g, n: races.filter(x => x.region === g).length })).sort((a, b) => b.n - a.n);
+    const go = {}; races.forEach(x => { go[x.id] = () => this.pick(x.id); });
+
+    return {
+      heroRef: this.heroRef, globeRef: this.globeRef, tickerRef: this.tickerRef,
+      ticker: tk.concat(tk), feat, regionCounts, go,
+      q: S.q, onQ: e => this.setState({ q: e.target.value }),
+      cats, regions, list, countLabel: d ? filtered.length + ' races · upcoming confirmed dates first' : 'Loading races…',
+      hasDet: !!r || !d, det, wx, rd, tri, divs, stations, hyEvents,
+      t5: S.t5, kg: S.kg, age: S.age, onT5: e => this.setState({ t5: e.target.value }), onKg: e => this.setState({ kg: e.target.value }), onAge: e => this.setState({ age: e.target.value }),
+      sexes, classes, ages, preds
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4400 @@
+{
+ "markets": {
+  "US": {
+   "name": "United States",
+   "retail": [
+    "REI",
+    "Fleet Feet",
+    "Running Warehouse",
+    "Dick's Sporting Goods",
+    "Amazon",
+    "CVS / Walgreens / Target (body care)"
+   ]
+  },
+  "UK": {
+   "name": "United Kingdom",
+   "retail": [
+    "Decathlon",
+    "Runners Need",
+    "Sportsshoes.com",
+    "Sports Direct",
+    "Sigma Sports (tri)",
+    "Boots (body care)",
+    "Amazon UK"
+   ]
+  },
+  "EU": {
+   "name": "Europe (DE · FR · ES · IT · NL)",
+   "retail": [
+    "Decathlon",
+    "Intersport",
+    "Bike24 (DE)",
+    "Alltricks (FR)",
+    "i-Run (FR)",
+    "SportScheck (DE)",
+    "dm / Rossmann (body care)",
+    "Amazon"
+   ]
+  },
+  "AU": {
+   "name": "Australia & NZ",
+   "retail": [
+    "Rebel Sport",
+    "The Running Company",
+    "Aid Station (nutrition)",
+    "Australian Sports Nutrition",
+    "99 Bikes / Pushys (tri, bike)",
+    "Decathlon",
+    "Chemist Warehouse / Priceline (body care)"
+   ]
+  },
+  "IN": {
+   "name": "India",
+   "retail": [
+    "Decathlon India",
+    "Amazon.in",
+    "Flipkart",
+    "Brand stores (ASICS, Nike, adidas, PUMA)",
+    "Bums on the Saddle (bike, tri)",
+    "Tata 1mg / pharmacies (body care)",
+    "Unived & Fast&Up D2C"
+   ]
+  },
+  "CN": {
+   "name": "China",
+   "retail": [
+    "Tmall",
+    "JD.com",
+    "Brand flagships (Li-Ning, Anta, Xtep)",
+    "Decathlon China",
+    "Huawei stores (wearables)"
+   ]
+  },
+  "VN": {
+   "name": "Vietnam",
+   "retail": [
+    "Supersports (HOKA, UA, Columbia distributor; Nike, adidas, ASICS, PUMA)",
+    "Decathlon Vietnam",
+    "adidas Sala Running Store (HCMC)",
+    "Key Power (distributor)",
+    "NEO Sport",
+    "Shopee / Lazada / Tiki"
+   ]
+  },
+  "JP": {
+   "name": "Japan",
+   "retail": [
+    "Alpen / Sports Depo",
+    "Xebio",
+    "Stride Lab",
+    "ASICS & Mizuno stores",
+    "Amazon JP / Rakuten",
+    "Drugstores (Matsumoto Kiyoshi) for body care"
+   ]
+  },
+  "SG": {
+   "name": "Singapore & Malaysia",
+   "retail": [
+    "Running Lab",
+    "Key Power Sports",
+    "Royal Sporting House / Runner's Edge",
+    "The Pace",
+    "Decathlon",
+    "Guardian / Watsons (body care)",
+    "Shopee / Lazada"
+   ]
+  },
+  "AE": {
+   "name": "UAE & Gulf",
+   "retail": [
+    "Sun & Sand Sports",
+    "Decathlon",
+    "Go Sport",
+    "Stadium",
+    "Runners (City Centre Mirdif)",
+    "On store Dubai",
+    "Amazon.ae / Noon",
+    "Boots / Life Pharmacy (body care)"
+   ]
+  }
+ },
+ "cats": {
+  "road-shoes": "Road running shoes",
+  "trail-shoes": "Trail running shoes",
+  "hyrox-shoes": "HYROX / hybrid shoes",
+  "cycling-shoes": "Cycling shoes",
+  "laces": "Elastic / lock laces",
+  "socks": "Running socks",
+  "apparel": "Running apparel",
+  "sports-bra": "Sports bras",
+  "headwear": "Caps, visors & buffs",
+  "sunglasses": "Sunglasses",
+  "belts": "Running & race belts",
+  "compression": "Compression & arm sleeves",
+  "knee-sleeves": "Knee sleeves",
+  "weather": "Shells & weather layers",
+  "gels": "Energy gels",
+  "bars": "Bars & chews",
+  "electrolytes": "Electrolytes & salt",
+  "supplements": "Protein & recovery nutrition",
+  "hydration": "Vests, soft flasks & cups",
+  "bottles": "Bottles (run & bike)",
+  "gps": "GPS watches & trackers",
+  "hr": "Heart-rate straps",
+  "bike-computer": "Bike computers & power",
+  "power-bank": "Power banks",
+  "headphones": "Open-ear headphones",
+  "headlamps": "Headlamps",
+  "anti-chafe": "Anti-chafe balm",
+  "jelly": "Petroleum jelly",
+  "sunscreen": "Sunscreen & SPF lip",
+  "blister": "Blister care & tape",
+  "tape": "Kinesiology tape",
+  "masks": "N95 / FFP2 masks",
+  "wetsuits": "Wetsuits & swimskins",
+  "trisuits": "Tri suits",
+  "goggles": "Goggles & swim caps",
+  "helmets": "Bike helmets",
+  "bike-repair": "Tubes, CO2, tools & lube",
+  "poles": "Trekking poles",
+  "camp": "Camp chairs, gazebos & coolers",
+  "recovery": "Massage guns & rollers"
+ },
+ "brands": [
+  {
+   "cat": "road-shoes",
+   "brand": "adidas",
+   "origin": "Germany",
+   "score": 4.8,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Most successful brand at the World Marathon Majors for the second year running (2026); Adizero Evo SL reportedly close to 10 million pairs sold."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "ASICS",
+   "origin": "Japan",
+   "score": 4.8,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "JP",
+    "IN"
+   ],
+   "why": "Full stability-to-racing range; strong race partnerships in India; Japan's home brand. Gel-Contend named best-value shoe for Indian runners."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "Nike",
+   "origin": "USA",
+   "score": 4.7,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Pegasus was the 2nd most-logged shoe on Strava in 2025; Vaporfly/Alphafly remain podium staples."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "HOKA",
+   "origin": "USA",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Max-cushion leader; distributed in Vietnam by Supersports; fast-growing in China."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "Brooks",
+   "origin": "USA",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE",
+    "CN"
+   ],
+   "local": [
+    "US"
+   ],
+   "why": "US specialty-store favourite for daily trainers and stability shoes."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "Saucony",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Endorphin line rated among the most accessible super shoes; competes on price in India."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "New Balance",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "FuelCell racers and Fresh Foam trainers; wide fits."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "PUMA",
+   "origin": "Germany",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Deviate/Velocity Nitro; named plated race pick for Indian runners."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "Mizuno",
+   "origin": "Japan",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "Long-standing Japanese running brand."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "On",
+   "origin": "Switzerland",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Premium; opened its first UAE store in 2026; gaining share in China."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "Xtep",
+   "origin": "China",
+   "score": 4.4,
+   "markets": [
+    "CN",
+    "SG",
+    "VN"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "No.1 marathon shoe wearing rate in China three years running (2023–25, Frost & Sullivan)."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "Li-Ning",
+   "origin": "China",
+   "score": 4.3,
+   "markets": [
+    "CN",
+    "SG"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "Domestic giant; running is its main growth category."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "Anta",
+   "origin": "China",
+   "score": 4.3,
+   "markets": [
+    "CN",
+    "SG"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "China's largest sportswear brand by share; data-driven 'Olympic Champion' running shoe."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "Decathlon Kiprun",
+   "origin": "France",
+   "score": 4.1,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Best-value trainers and racers on Decathlon shelves."
+  },
+  {
+   "cat": "road-shoes",
+   "brand": "Under Armour",
+   "origin": "USA",
+   "score": 4.0,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Veliciti Elite won Boston 2026 (women)."
+  },
+  {
+   "cat": "trail-shoes",
+   "brand": "HOKA",
+   "origin": "USA",
+   "score": 4.7,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Most-worn brand at the Western States 100 start line (27.6% in 2026); Speedgoat the top model."
+  },
+  {
+   "cat": "trail-shoes",
+   "brand": "Salomon",
+   "origin": "France",
+   "score": 4.7,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Trail staple worldwide; 3rd most-worn at Western States 2025."
+  },
+  {
+   "cat": "trail-shoes",
+   "brand": "La Sportiva",
+   "origin": "Italy",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Technical mountain grip."
+  },
+  {
+   "cat": "trail-shoes",
+   "brand": "Inov-8",
+   "origin": "UK",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "UK"
+   ],
+   "why": "Fell and mud grip."
+  },
+  {
+   "cat": "trail-shoes",
+   "brand": "Altra",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Wide toe box, zero drop."
+  },
+  {
+   "cat": "trail-shoes",
+   "brand": "The North Face",
+   "origin": "USA",
+   "score": 4.1,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Entered the Western States top group in 2026."
+  },
+  {
+   "cat": "trail-shoes",
+   "brand": "Kailas",
+   "origin": "China",
+   "score": 4.2,
+   "markets": [
+    "CN",
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "Chinese mountain brand; debuted at Western States in 2026."
+  },
+  {
+   "cat": "trail-shoes",
+   "brand": "Decathlon Kiprun / Evadict",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget trail option."
+  },
+  {
+   "cat": "hyrox-shoes",
+   "brand": "PUMA (HYROX partner)",
+   "origin": "Germany",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Deviate NITRO Elite worn by 2026 World Championship runners-up; PumaGrip praised on sled carpet."
+  },
+  {
+   "cat": "hyrox-shoes",
+   "brand": "adidas",
+   "origin": "Germany",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "2026 women's world champion raced in adidas Boston."
+  },
+  {
+   "cat": "hyrox-shoes",
+   "brand": "Saucony",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Endorphin Pro 5 is HyroxDataLab's #1 pick."
+  },
+  {
+   "cat": "hyrox-shoes",
+   "brand": "ASICS",
+   "origin": "Japan",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "GT-2000 picked for stability in RunRepeat's lab tests."
+  },
+  {
+   "cat": "hyrox-shoes",
+   "brand": "HOKA",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Mach 6 rated one of the most balanced HYROX shoes."
+  },
+  {
+   "cat": "cycling-shoes",
+   "brand": "Shimano",
+   "origin": "Japan",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Default reliable cleat system and shoes."
+  },
+  {
+   "cat": "cycling-shoes",
+   "brand": "Specialized",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "S-Works / Torch range."
+  },
+  {
+   "cat": "cycling-shoes",
+   "brand": "Sidi",
+   "origin": "Italy",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Durable, replaceable parts."
+  },
+  {
+   "cat": "cycling-shoes",
+   "brand": "Fizik",
+   "origin": "Italy",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Tri-specific models."
+  },
+  {
+   "cat": "cycling-shoes",
+   "brand": "Decathlon Van Rysel",
+   "origin": "France",
+   "score": 3.9,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget entry."
+  },
+  {
+   "cat": "laces",
+   "brand": "Xtenex",
+   "origin": "Australia",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "Knotted elastic laces popular in triathlon."
+  },
+  {
+   "cat": "laces",
+   "brand": "Lock Laces",
+   "origin": "USA",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE",
+    "IN"
+   ],
+   "local": [],
+   "why": "Simple elastic lace system."
+  },
+  {
+   "cat": "laces",
+   "brand": "Zone3 / Orca elastic laces",
+   "origin": "UK / NZ",
+   "score": 4.1,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Sold by tri retailers."
+  },
+  {
+   "cat": "socks",
+   "brand": "Balega",
+   "origin": "South Africa",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Treeline's best running sock (Silver); Runner's World AU best everyday (Enduro)."
+  },
+  {
+   "cat": "socks",
+   "brand": "Feetures",
+   "origin": "USA",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "NBC Select best workout sock; Runner's World AU best for long runs."
+  },
+  {
+   "cat": "socks",
+   "brand": "Darn Tough",
+   "origin": "USA",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "OutdoorGearLab best overall; lifetime warranty."
+  },
+  {
+   "cat": "socks",
+   "brand": "Injinji",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "The go-to toe sock for blister-prone runners."
+  },
+  {
+   "cat": "socks",
+   "brand": "Swiftwick",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "AU"
+   ],
+   "local": [],
+   "why": "iRunFar best overall (Flite XT Trail)."
+  },
+  {
+   "cat": "socks",
+   "brand": "Smartwool",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Merino; 220 Triathlon best overall run sock."
+  },
+  {
+   "cat": "socks",
+   "brand": "Stance",
+   "origin": "USA",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Performance crew favourite."
+  },
+  {
+   "cat": "socks",
+   "brand": "Drymax",
+   "origin": "USA",
+   "score": 4.2,
+   "markets": [
+    "US"
+   ],
+   "local": [],
+   "why": "iRunFar best hot-weather sock."
+  },
+  {
+   "cat": "socks",
+   "brand": "R×L Socks",
+   "origin": "Japan",
+   "score": 4.3,
+   "markets": [
+    "JP"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "Japanese runner favourite, left/right-specific."
+  },
+  {
+   "cat": "socks",
+   "brand": "Decathlon Kiprun",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Named best budget sock (Run 500)."
+  },
+  {
+   "cat": "apparel",
+   "brand": "Nike",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Widest shelf presence; Dri-FIT race kit."
+  },
+  {
+   "cat": "apparel",
+   "brand": "adidas",
+   "origin": "Germany",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Adizero race kit; strong community stores (e.g. Sala, HCMC)."
+  },
+  {
+   "cat": "apparel",
+   "brand": "Decathlon Kiprun",
+   "origin": "France",
+   "score": 4.3,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Best value technical kit, everywhere Decathlon trades."
+  },
+  {
+   "cat": "apparel",
+   "brand": "ASICS",
+   "origin": "Japan",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Full running range."
+  },
+  {
+   "cat": "apparel",
+   "brand": "PUMA",
+   "origin": "Germany",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Run and HYROX collections."
+  },
+  {
+   "cat": "apparel",
+   "brand": "Under Armour",
+   "origin": "USA",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Officially distributed in Vietnam by Supersports."
+  },
+  {
+   "cat": "apparel",
+   "brand": "Lululemon",
+   "origin": "Canada",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE",
+    "CN"
+   ],
+   "local": [],
+   "why": "Premium run shorts and tops; +29% growth in China."
+  },
+  {
+   "cat": "apparel",
+   "brand": "Li-Ning / Anta / Xtep",
+   "origin": "China",
+   "score": 4.2,
+   "markets": [
+    "CN"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "Domestic brands now ~50% of China's sportswear market."
+  },
+  {
+   "cat": "sports-bra",
+   "brand": "Shock Absorber",
+   "origin": "UK",
+   "score": 4.4,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "UK"
+   ],
+   "why": "High-impact support specialist."
+  },
+  {
+   "cat": "sports-bra",
+   "brand": "Brooks",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Running-specific high-support bras."
+  },
+  {
+   "cat": "sports-bra",
+   "brand": "Panache Sport",
+   "origin": "UK",
+   "score": 4.3,
+   "markets": [
+    "UK",
+    "EU",
+    "US",
+    "AU"
+   ],
+   "local": [],
+   "why": "Wide cup-size range."
+  },
+  {
+   "cat": "sports-bra",
+   "brand": "Lululemon",
+   "origin": "Canada",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE",
+    "CN"
+   ],
+   "local": [],
+   "why": "Popular premium option."
+  },
+  {
+   "cat": "sports-bra",
+   "brand": "Nike",
+   "origin": "USA",
+   "score": 4.1,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Easy to find in every market."
+  },
+  {
+   "cat": "sports-bra",
+   "brand": "Decathlon Kiprun",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget high-support."
+  },
+  {
+   "cat": "headwear",
+   "brand": "Ciele",
+   "origin": "Canada",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE",
+    "JP"
+   ],
+   "local": [],
+   "why": "Running-cap specialist."
+  },
+  {
+   "cat": "headwear",
+   "brand": "Buff",
+   "origin": "Spain",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "The neck gaiter/buff on most trail kit lists."
+  },
+  {
+   "cat": "headwear",
+   "brand": "Salomon",
+   "origin": "France",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Trail caps, visors, beanies."
+  },
+  {
+   "cat": "headwear",
+   "brand": "Headsweats",
+   "origin": "USA",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "AU"
+   ],
+   "local": [],
+   "why": "Classic race visors."
+  },
+  {
+   "cat": "headwear",
+   "brand": "Decathlon Kiprun",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget caps."
+  },
+  {
+   "cat": "sunglasses",
+   "brand": "Oakley",
+   "origin": "USA",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Default performance eyewear; Prizm lenses."
+  },
+  {
+   "cat": "sunglasses",
+   "brand": "Rudy Project",
+   "origin": "Italy",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Triathlon-heavy."
+  },
+  {
+   "cat": "sunglasses",
+   "brand": "100%",
+   "origin": "USA",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Big-lens cycling/run."
+  },
+  {
+   "cat": "sunglasses",
+   "brand": "Goodr",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "AU"
+   ],
+   "local": [],
+   "why": "Bounce-free budget favourite."
+  },
+  {
+   "cat": "sunglasses",
+   "brand": "SunGod",
+   "origin": "UK",
+   "score": 4.2,
+   "markets": [
+    "UK",
+    "EU"
+   ],
+   "local": [
+    "UK"
+   ],
+   "why": "Lifetime-guarantee frames."
+  },
+  {
+   "cat": "sunglasses",
+   "brand": "Decathlon Kalenji",
+   "origin": "France",
+   "score": 3.8,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget category-3 lenses."
+  },
+  {
+   "cat": "belts",
+   "brand": "FlipBelt",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE",
+    "IN"
+   ],
+   "local": [],
+   "why": "Tube belt that holds phone + gels without bounce."
+  },
+  {
+   "cat": "belts",
+   "brand": "SPIbelt",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Small expandable pouch; race-number toggles."
+  },
+  {
+   "cat": "belts",
+   "brand": "Naked Running Band",
+   "origin": "Canada",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Ultra-friendly wide band."
+  },
+  {
+   "cat": "belts",
+   "brand": "Salomon Pulse belt",
+   "origin": "France",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Trail flask belt."
+  },
+  {
+   "cat": "belts",
+   "brand": "Decathlon Kiprun",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget race/number belts."
+  },
+  {
+   "cat": "compression",
+   "brand": "2XU",
+   "origin": "Australia",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "Compression pioneer; tri suits too."
+  },
+  {
+   "cat": "compression",
+   "brand": "CEP",
+   "origin": "Germany",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "EU"
+   ],
+   "why": "Medical-grade compression socks/sleeves."
+  },
+  {
+   "cat": "compression",
+   "brand": "Compressport",
+   "origin": "France",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "EU"
+   ],
+   "why": "Calf sleeves, arm sleeves, trail kit."
+  },
+  {
+   "cat": "compression",
+   "brand": "Decathlon Kiprun",
+   "origin": "France",
+   "score": 3.9,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget sleeves."
+  },
+  {
+   "cat": "knee-sleeves",
+   "brand": "Rehband",
+   "origin": "Sweden",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Standard 7 mm neoprene sleeves in functional fitness."
+  },
+  {
+   "cat": "knee-sleeves",
+   "brand": "SBD",
+   "origin": "UK",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Premium strength sleeves."
+  },
+  {
+   "cat": "knee-sleeves",
+   "brand": "Decathlon Domyos",
+   "origin": "France",
+   "score": 3.9,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget."
+  },
+  {
+   "cat": "weather",
+   "brand": "Salomon",
+   "origin": "France",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Bonatti waterproof jackets meet most mandatory-kit rules."
+  },
+  {
+   "cat": "weather",
+   "brand": "Inov-8",
+   "origin": "UK",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "UK"
+   ],
+   "why": "Lightweight taped-seam shells."
+  },
+  {
+   "cat": "weather",
+   "brand": "Montane",
+   "origin": "UK",
+   "score": 4.3,
+   "markets": [
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [
+    "UK"
+   ],
+   "why": "Mountain-race shells."
+  },
+  {
+   "cat": "weather",
+   "brand": "Patagonia",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Durable shells and layers."
+  },
+  {
+   "cat": "weather",
+   "brand": "Castelli",
+   "origin": "Italy",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Bike gilets, arm warmers, rain jackets."
+  },
+  {
+   "cat": "weather",
+   "brand": "Kailas",
+   "origin": "China",
+   "score": 4.1,
+   "markets": [
+    "CN"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "Chinese mountain apparel."
+  },
+  {
+   "cat": "weather",
+   "brand": "Decathlon Kiprun / Evadict",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget waterproofs and layers."
+  },
+  {
+   "cat": "gels",
+   "brand": "Maurten",
+   "origin": "Sweden",
+   "score": 4.8,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Used by every World Marathon Major winner since 2017; hydrogel tech; AU via maurten.com.au."
+  },
+  {
+   "cat": "gels",
+   "brand": "SiS (Science in Sport)",
+   "origin": "UK",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "220 Triathlon best overall (Beta Fuel); No.2 brand in China's 2026 gel ranking."
+  },
+  {
+   "cat": "gels",
+   "brand": "Precision Fuel & Hydration",
+   "origin": "UK",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "PF 30: 30 g carbs per sachet; Informed Sport tested; top pick in several 2026 tests."
+  },
+  {
+   "cat": "gels",
+   "brand": "GU Energy",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "30 years of gels; a best-seller at Running Warehouse; No.3 in China's 2026 ranking."
+  },
+  {
+   "cat": "gels",
+   "brand": "PowerBar",
+   "origin": "Germany",
+   "score": 4.3,
+   "markets": [
+    "EU",
+    "UK",
+    "US",
+    "AE"
+   ],
+   "local": [
+    "EU"
+   ],
+   "why": "High-rated on Decathlon Europe; PowerGel Hydro."
+  },
+  {
+   "cat": "gels",
+   "brand": "226ERS",
+   "origin": "Spain",
+   "score": 4.3,
+   "markets": [
+    "EU",
+    "UK"
+   ],
+   "local": [
+    "EU"
+   ],
+   "why": "High-carb gels up to 76 g."
+  },
+  {
+   "cat": "gels",
+   "brand": "Enervit",
+   "origin": "Italy",
+   "score": 4.3,
+   "markets": [
+    "EU"
+   ],
+   "local": [
+    "EU"
+   ],
+   "why": "Italy's endurance-nutrition staple; C2:1 Pro range."
+  },
+  {
+   "cat": "gels",
+   "brand": "High5",
+   "origin": "UK",
+   "score": 4.2,
+   "markets": [
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Value winner in UK taste tests."
+  },
+  {
+   "cat": "gels",
+   "brand": "Overstims",
+   "origin": "France",
+   "score": 4.1,
+   "markets": [
+    "EU"
+   ],
+   "local": [
+    "EU"
+   ],
+   "why": "Long-established French brand."
+  },
+  {
+   "cat": "gels",
+   "brand": "Honey Stinger",
+   "origin": "USA",
+   "score": 4.2,
+   "markets": [
+    "US"
+   ],
+   "local": [],
+   "why": "Organic honey gels and chews."
+  },
+  {
+   "cat": "gels",
+   "brand": "Unived",
+   "origin": "India",
+   "score": 4.4,
+   "markets": [
+    "IN"
+   ],
+   "local": [
+    "IN"
+   ],
+   "why": "India's first locally made energy gel; formulated for tropical sweat."
+  },
+  {
+   "cat": "gels",
+   "brand": "Fast&Up",
+   "origin": "India",
+   "score": 4.3,
+   "markets": [
+    "IN"
+   ],
+   "local": [
+    "IN"
+   ],
+   "why": "4.2★ from 1,700+ Flipkart ratings; widely stocked."
+  },
+  {
+   "cat": "gels",
+   "brand": "Decathlon",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "27 g carbs for ~₹99 in India; cheapest reliable option in most markets."
+  },
+  {
+   "cat": "gels",
+   "brand": "Amino Vital (Ajinomoto)",
+   "origin": "Japan",
+   "score": 4.3,
+   "markets": [
+    "JP",
+    "CN",
+    "SG",
+    "VN"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "Japan's marathon staple; No.5 in China's ranking."
+  },
+  {
+   "cat": "gels",
+   "brand": "Mag-on",
+   "origin": "Japan",
+   "score": 4.2,
+   "markets": [
+    "JP"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "Energy + 50 mg magnesium; anti-doping tested monthly."
+  },
+  {
+   "cat": "gels",
+   "brand": "Medalist",
+   "origin": "Japan",
+   "score": 4.1,
+   "markets": [
+    "JP"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "Citric-acid honey gel."
+  },
+  {
+   "cat": "gels",
+   "brand": "CPT 康比特",
+   "origin": "China",
+   "score": 4.1,
+   "markets": [
+    "CN"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "Top-indexed gel brand in China's 2026 consumer ranking."
+  },
+  {
+   "cat": "gels",
+   "brand": "Endura",
+   "origin": "Australia",
+   "score": 4.0,
+   "markets": [
+    "AU"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "Australian sports-nutrition brand stocked by ASN and 99 Bikes."
+  },
+  {
+   "cat": "bars",
+   "brand": "Clif",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Bars and Bloks chews."
+  },
+  {
+   "cat": "bars",
+   "brand": "Honey Stinger",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US"
+   ],
+   "local": [],
+   "why": "Organic chews; best organic chew pick."
+  },
+  {
+   "cat": "bars",
+   "brand": "SiS / Maurten Solid",
+   "origin": "UK / Sweden",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Race-tested bars."
+  },
+  {
+   "cat": "bars",
+   "brand": "PowerBar",
+   "origin": "Germany",
+   "score": 4.2,
+   "markets": [
+    "EU",
+    "UK",
+    "US"
+   ],
+   "local": [],
+   "why": "Bars and PowerGel Shots."
+  },
+  {
+   "cat": "bars",
+   "brand": "Unived / Fast&Up bars",
+   "origin": "India",
+   "score": 4.0,
+   "markets": [
+    "IN"
+   ],
+   "local": [
+    "IN"
+   ],
+   "why": "Local race-food options."
+  },
+  {
+   "cat": "electrolytes",
+   "brand": "Precision Fuel & Hydration",
+   "origin": "UK",
+   "score": 4.7,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Sodium specialists (PH 500–1500); used by AU pro triathletes."
+  },
+  {
+   "cat": "electrolytes",
+   "brand": "Fast&Up Reload",
+   "origin": "India",
+   "score": 4.5,
+   "markets": [
+    "IN",
+    "AE",
+    "SG"
+   ],
+   "local": [
+    "IN"
+   ],
+   "why": "Best electrolyte for Indian marathon runners (tested in Delhi heat)."
+  },
+  {
+   "cat": "electrolytes",
+   "brand": "LMNT",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US"
+   ],
+   "local": [],
+   "why": "High-sodium mix."
+  },
+  {
+   "cat": "electrolytes",
+   "brand": "Nuun",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "AU",
+    "SG"
+   ],
+   "local": [],
+   "why": "Effervescent tablets."
+  },
+  {
+   "cat": "electrolytes",
+   "brand": "SaltStick",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "AU"
+   ],
+   "local": [],
+   "why": "Salt capsules and chews."
+  },
+  {
+   "cat": "electrolytes",
+   "brand": "SiS Hydro",
+   "origin": "UK",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Electrolyte tablets."
+  },
+  {
+   "cat": "electrolytes",
+   "brand": "Unived Elite",
+   "origin": "India",
+   "score": 4.3,
+   "markets": [
+    "IN"
+   ],
+   "local": [
+    "IN"
+   ],
+   "why": "Worth it for 60 km+ weeks."
+  },
+  {
+   "cat": "electrolytes",
+   "brand": "Pocari Sweat",
+   "origin": "Japan",
+   "score": 4.3,
+   "markets": [
+    "JP",
+    "VN",
+    "SG",
+    "CN",
+    "AE"
+   ],
+   "local": [
+    "JP",
+    "VN"
+   ],
+   "why": "Shelf staple across Asia."
+  },
+  {
+   "cat": "electrolytes",
+   "brand": "Endura Rehydration",
+   "origin": "Australia",
+   "score": 4.2,
+   "markets": [
+    "AU"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "Low-carb electrolyte formula."
+  },
+  {
+   "cat": "supplements",
+   "brand": "Optimum Nutrition",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Default whey for recovery; check Informed Choice/NSF batches."
+  },
+  {
+   "cat": "supplements",
+   "brand": "Myprotein",
+   "origin": "UK",
+   "score": 4.2,
+   "markets": [
+    "UK",
+    "EU",
+    "IN",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Value protein."
+  },
+  {
+   "cat": "supplements",
+   "brand": "SAVAS (Meiji)",
+   "origin": "Japan",
+   "score": 4.4,
+   "markets": [
+    "JP"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "Japan's leading sports protein."
+  },
+  {
+   "cat": "supplements",
+   "brand": "Musashi",
+   "origin": "Australia",
+   "score": 4.2,
+   "markets": [
+    "AU"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "AU supermarket and pharmacy staple."
+  },
+  {
+   "cat": "supplements",
+   "brand": "MuscleBlaze",
+   "origin": "India",
+   "score": 4.0,
+   "markets": [
+    "IN"
+   ],
+   "local": [
+    "IN"
+   ],
+   "why": "HealthKart brand; lab-tested claims."
+  },
+  {
+   "cat": "supplements",
+   "brand": "CPT 康比特",
+   "origin": "China",
+   "score": 4.1,
+   "markets": [
+    "CN"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "Chinese sports nutrition."
+  },
+  {
+   "cat": "hydration",
+   "brand": "Salomon",
+   "origin": "France",
+   "score": 4.8,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "ADV Skin 12 is REI's and iRunFar's top large vest."
+  },
+  {
+   "cat": "hydration",
+   "brand": "Ultimate Direction",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Ultra Vest 6.0 is OutdoorGearLab's best overall."
+  },
+  {
+   "cat": "hydration",
+   "brand": "UltrAspire",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Alpha 6.0 is best value; iRunFar's long-run pick."
+  },
+  {
+   "cat": "hydration",
+   "brand": "Nathan",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE",
+    "IN"
+   ],
+   "local": [],
+   "why": "Pinnacle is OutdoorGearLab's best women's vest."
+  },
+  {
+   "cat": "hydration",
+   "brand": "HydraPak",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Soft-flask specialist; SpeedCup for cupless races."
+  },
+  {
+   "cat": "hydration",
+   "brand": "Decathlon Kiprun",
+   "origin": "France",
+   "score": 4.1,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Most affordable vest GearJunkie tested."
+  },
+  {
+   "cat": "hydration",
+   "brand": "Kailas",
+   "origin": "China",
+   "score": 4.1,
+   "markets": [
+    "CN",
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "Fuga Air vest called out by iRunFar for its design."
+  },
+  {
+   "cat": "bottles",
+   "brand": "CamelBak",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Podium bike bottles; Chill insulated."
+  },
+  {
+   "cat": "bottles",
+   "brand": "Elite",
+   "origin": "Italy",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Fly bottles: light pro-team standard."
+  },
+  {
+   "cat": "bottles",
+   "brand": "Specialized Purist",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Easy-clean bike bottles."
+  },
+  {
+   "cat": "bottles",
+   "brand": "Decathlon",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget bottles for run and bike."
+  },
+  {
+   "cat": "gps",
+   "brand": "Garmin",
+   "origin": "USA",
+   "score": 4.8,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Leads 'other wearables' with 27.9% share (IDC Q2 2026); triathlon and multi-sport standard."
+  },
+  {
+   "cat": "gps",
+   "brand": "COROS",
+   "origin": "China",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Battery-life leader with a strong ultra following."
+  },
+  {
+   "cat": "gps",
+   "brand": "Apple Watch",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Top smartwatch maker globally; fine up to marathon."
+  },
+  {
+   "cat": "gps",
+   "brand": "Huawei",
+   "origin": "China",
+   "score": 4.4,
+   "markets": [
+    "CN",
+    "IN",
+    "SG",
+    "VN",
+    "AE",
+    "EU",
+    "UK",
+    "AU"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "Top smartwatch shipper in Q2 2026; ~40% of China's market. Not sold in the US."
+  },
+  {
+   "cat": "gps",
+   "brand": "Suunto",
+   "origin": "Finland",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Mountain/ultra navigation."
+  },
+  {
+   "cat": "gps",
+   "brand": "Polar",
+   "origin": "Finland",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "EU"
+   ],
+   "why": "Training-load pioneer."
+  },
+  {
+   "cat": "gps",
+   "brand": "Amazfit",
+   "origin": "China",
+   "score": 4.1,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget GPS with long battery."
+  },
+  {
+   "cat": "gps",
+   "brand": "Xiaomi",
+   "origin": "China",
+   "score": 3.9,
+   "markets": [
+    "CN",
+    "IN",
+    "VN",
+    "SG",
+    "EU"
+   ],
+   "local": [],
+   "why": "Leads basic wrist bands (45.9% share); fine for beginners."
+  },
+  {
+   "cat": "hr",
+   "brand": "Polar H10",
+   "origin": "Finland",
+   "score": 4.7,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE",
+    "CN"
+   ],
+   "local": [],
+   "why": "Reference-grade chest strap."
+  },
+  {
+   "cat": "hr",
+   "brand": "Garmin HRM",
+   "origin": "USA",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Pairs natively with Garmin; running dynamics."
+  },
+  {
+   "cat": "hr",
+   "brand": "Wahoo TICKR",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Bluetooth + ANT+."
+  },
+  {
+   "cat": "hr",
+   "brand": "COROS HR armband",
+   "origin": "China",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Arm-worn optical."
+  },
+  {
+   "cat": "bike-computer",
+   "brand": "Garmin Edge",
+   "origin": "USA",
+   "score": 4.7,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Default tri bike computer."
+  },
+  {
+   "cat": "bike-computer",
+   "brand": "Wahoo ELEMNT",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Simple setup."
+  },
+  {
+   "cat": "bike-computer",
+   "brand": "Favero Assioma (power)",
+   "origin": "Italy",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Pedal power meter."
+  },
+  {
+   "cat": "bike-computer",
+   "brand": "iGPSPORT",
+   "origin": "China",
+   "score": 4.0,
+   "markets": [
+    "CN",
+    "VN",
+    "SG",
+    "IN"
+   ],
+   "local": [
+    "CN"
+   ],
+   "why": "Budget computers."
+  },
+  {
+   "cat": "power-bank",
+   "brand": "Anker",
+   "origin": "China",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Reliable small power banks."
+  },
+  {
+   "cat": "power-bank",
+   "brand": "Nitecore",
+   "origin": "China",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Ultralight carbon power banks for trail."
+  },
+  {
+   "cat": "power-bank",
+   "brand": "Xiaomi",
+   "origin": "China",
+   "score": 4.2,
+   "markets": [
+    "CN",
+    "IN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Cheap and widely sold."
+  },
+  {
+   "cat": "headphones",
+   "brand": "Shokz",
+   "origin": "China",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Bone-conduction; the type some races allow. Check rules."
+  },
+  {
+   "cat": "headlamps",
+   "brand": "Petzl",
+   "origin": "France",
+   "score": 4.8,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "NAO/IKO/Actik; the mandatory-kit standard."
+  },
+  {
+   "cat": "headlamps",
+   "brand": "Black Diamond",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE",
+    "JP"
+   ],
+   "local": [],
+   "why": "Spot/Distance series."
+  },
+  {
+   "cat": "headlamps",
+   "brand": "Nitecore",
+   "origin": "China",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Bright, light, USB-C."
+  },
+  {
+   "cat": "headlamps",
+   "brand": "Ledlenser",
+   "origin": "Germany",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Durable."
+  },
+  {
+   "cat": "headlamps",
+   "brand": "Silva",
+   "origin": "Sweden",
+   "score": 4.3,
+   "markets": [
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Trail Runner series."
+  },
+  {
+   "cat": "headlamps",
+   "brand": "Decathlon Forclaz",
+   "origin": "France",
+   "score": 3.9,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget backup lamp."
+  },
+  {
+   "cat": "anti-chafe",
+   "brand": "Body Glide",
+   "origin": "USA",
+   "score": 4.7,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE",
+    "IN"
+   ],
+   "local": [],
+   "why": "The default recommendation for years; 4.6★ from 43k+ Amazon reviews."
+  },
+  {
+   "cat": "anti-chafe",
+   "brand": "Squirrel's Nut Butter",
+   "origin": "USA",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Ultra-runner favourite for 50K and beyond; plant-based."
+  },
+  {
+   "cat": "anti-chafe",
+   "brand": "2Toms SportShield",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "AU"
+   ],
+   "local": [],
+   "why": "Roll-on that lasts 6 h+ in rain."
+  },
+  {
+   "cat": "anti-chafe",
+   "brand": "Chamois Butt'r",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Bike-leg and saddle chafe."
+  },
+  {
+   "cat": "anti-chafe",
+   "brand": "Megababe Thigh Rescue",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "AU"
+   ],
+   "local": [],
+   "why": "NBC Select's pick for thigh chafe."
+  },
+  {
+   "cat": "anti-chafe",
+   "brand": "Decathlon Kiprun anti-chafe",
+   "origin": "France",
+   "score": 3.9,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget stick."
+  },
+  {
+   "cat": "jelly",
+   "brand": "Vaseline",
+   "origin": "UK / USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Pharmacy staple everywhere. Cheap chafe barrier, but it stains kit and can degrade wetsuit neoprene."
+  },
+  {
+   "cat": "jelly",
+   "brand": "Aquaphor",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US"
+   ],
+   "local": [],
+   "why": "Ointment alternative."
+  },
+  {
+   "cat": "sunscreen",
+   "brand": "La Roche-Posay Anthelios",
+   "origin": "France",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Dermatologist favourite; a top AU face SPF pick in 2026."
+  },
+  {
+   "cat": "sunscreen",
+   "brand": "Anessa (Shiseido)",
+   "origin": "Japan",
+   "score": 4.6,
+   "markets": [
+    "JP",
+    "CN",
+    "SG",
+    "VN"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "Sweat- and water-activated sport sunscreen; big across Asia."
+  },
+  {
+   "cat": "sunscreen",
+   "brand": "Bioré UV",
+   "origin": "Japan",
+   "score": 4.4,
+   "markets": [
+    "JP",
+    "SG",
+    "VN",
+    "CN",
+    "US"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "Light Japanese gels."
+  },
+  {
+   "cat": "sunscreen",
+   "brand": "P20 (Riemann)",
+   "origin": "Denmark",
+   "score": 4.3,
+   "markets": [
+    "UK",
+    "EU"
+   ],
+   "local": [],
+   "why": "Once-a-day sport SPF."
+  },
+  {
+   "cat": "sunscreen",
+   "brand": "Hamilton",
+   "origin": "Australia",
+   "score": 4.2,
+   "markets": [
+    "AU"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "Won Canstar's 2026 Most Satisfied Customers award for sunscreen."
+  },
+  {
+   "cat": "sunscreen",
+   "brand": "Cancer Council",
+   "origin": "Australia",
+   "score": 4.2,
+   "markets": [
+    "AU"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "AU staple. Some products missed SPF in CHOICE tests, which the brand disputes."
+  },
+  {
+   "cat": "sunscreen",
+   "brand": "Neutrogena",
+   "origin": "USA",
+   "score": 4.1,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Widely sold; one AU zinc lotion tested well below its claim in CHOICE tests."
+  },
+  {
+   "cat": "sunscreen",
+   "brand": "La Shield (Glenmark)",
+   "origin": "India",
+   "score": 4.2,
+   "markets": [
+    "IN"
+   ],
+   "local": [
+    "IN"
+   ],
+   "why": "Pharmacy-sold, dermatologist-led Indian brand."
+  },
+  {
+   "cat": "blister",
+   "brand": "Compeed",
+   "origin": "Denmark",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Hydrocolloid blister plasters, the default fix."
+  },
+  {
+   "cat": "blister",
+   "brand": "Leukotape",
+   "origin": "Germany",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU"
+   ],
+   "local": [],
+   "why": "Ultra pre-taping standard."
+  },
+  {
+   "cat": "blister",
+   "brand": "Band-Aid Hydro Seal",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "AU",
+    "SG"
+   ],
+   "local": [],
+   "why": "US Compeed equivalent."
+  },
+  {
+   "cat": "blister",
+   "brand": "3M Micropore / Nexcare",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Nipple and hotspot tape found in every pharmacy."
+  },
+  {
+   "cat": "blister",
+   "brand": "Trail Toes / ENGO",
+   "origin": "USA",
+   "score": 4.2,
+   "markets": [
+    "US"
+   ],
+   "local": [],
+   "why": "Foot cream and friction patches."
+  },
+  {
+   "cat": "tape",
+   "brand": "RockTape",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE",
+    "IN"
+   ],
+   "local": [],
+   "why": "Kinesiology tape."
+  },
+  {
+   "cat": "tape",
+   "brand": "Kinesio Tex",
+   "origin": "Japan",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "The original kinesiology tape."
+  },
+  {
+   "cat": "tape",
+   "brand": "KT Tape",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE",
+    "IN"
+   ],
+   "local": [],
+   "why": "Pharmacy-shelf option."
+  },
+  {
+   "cat": "masks",
+   "brand": "3M (N95 / KN95)",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Certified respirators for high-AQI days."
+  },
+  {
+   "cat": "masks",
+   "brand": "Honeywell",
+   "origin": "USA",
+   "score": 4.1,
+   "markets": [
+    "IN",
+    "CN",
+    "US",
+    "SG"
+   ],
+   "local": [],
+   "why": "Certified N95 option."
+  },
+  {
+   "cat": "wetsuits",
+   "brand": "Zone3",
+   "origin": "UK",
+   "score": 4.8,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "UK"
+   ],
+   "why": "220 Triathlon best overall (Aspire, 98%)."
+  },
+  {
+   "cat": "wetsuits",
+   "brand": "Orca",
+   "origin": "New Zealand",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "Athlex Float is the best-value wetsuit (220 Triathlon)."
+  },
+  {
+   "cat": "wetsuits",
+   "brand": "Huub",
+   "origin": "UK",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "UK"
+   ],
+   "why": "Buoyancy-focused range."
+  },
+  {
+   "cat": "wetsuits",
+   "brand": "Blueseventy",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Fusion is the mid-range pick; Thermal Reaction the warmest tested."
+  },
+  {
+   "cat": "wetsuits",
+   "brand": "ROKA",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Maverick for advanced swimmers; swimskins."
+  },
+  {
+   "cat": "wetsuits",
+   "brand": "2XU",
+   "origin": "Australia",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "High-end P:2 Propel."
+  },
+  {
+   "cat": "wetsuits",
+   "brand": "Aqua Sphere",
+   "origin": "USA / Italy",
+   "score": 4.1,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Beginner-friendly value."
+  },
+  {
+   "cat": "trisuits",
+   "brand": "Tri-Fit",
+   "origin": "UK",
+   "score": 4.5,
+   "markets": [
+    "UK",
+    "EU",
+    "US",
+    "AU"
+   ],
+   "local": [],
+   "why": "220 Triathlon best tri suit overall (Evo Next Gen)."
+  },
+  {
+   "cat": "trisuits",
+   "brand": "Zone3",
+   "origin": "UK",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Aeroforce X II, wind-tunnel tested."
+  },
+  {
+   "cat": "trisuits",
+   "brand": "Huub",
+   "origin": "UK",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Long-course suits."
+  },
+  {
+   "cat": "trisuits",
+   "brand": "Orca",
+   "origin": "New Zealand",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Wide range and price points."
+  },
+  {
+   "cat": "trisuits",
+   "brand": "Endura (apparel)",
+   "origin": "UK",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Cycling Weekly best overall tri suit. Not the Australian nutrition brand."
+  },
+  {
+   "cat": "trisuits",
+   "brand": "ROKA",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Elite Aero trisuit."
+  },
+  {
+   "cat": "trisuits",
+   "brand": "2XU",
+   "origin": "Australia",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "AU"
+   ],
+   "why": "Compression tri suits."
+  },
+  {
+   "cat": "goggles",
+   "brand": "Speedo",
+   "origin": "UK",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Shelf staple everywhere; distributed in Vietnam by Supersports."
+  },
+  {
+   "cat": "goggles",
+   "brand": "Arena",
+   "origin": "Italy",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Racing and open-water lines."
+  },
+  {
+   "cat": "goggles",
+   "brand": "Aqua Sphere / MP",
+   "origin": "USA / Italy",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Open-water mask-style goggles."
+  },
+  {
+   "cat": "goggles",
+   "brand": "ROKA",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Tri-specific with anti-fog."
+  },
+  {
+   "cat": "goggles",
+   "brand": "View (Tabata)",
+   "origin": "Japan",
+   "score": 4.2,
+   "markets": [
+    "JP",
+    "SG",
+    "VN",
+    "CN"
+   ],
+   "local": [
+    "JP"
+   ],
+   "why": "Japanese goggle brand."
+  },
+  {
+   "cat": "goggles",
+   "brand": "Decathlon Nabaiji",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget goggles and caps."
+  },
+  {
+   "cat": "helmets",
+   "brand": "Kask",
+   "origin": "Italy",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Aero road / tri."
+  },
+  {
+   "cat": "helmets",
+   "brand": "Giro",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Aerohead TT helmet."
+  },
+  {
+   "cat": "helmets",
+   "brand": "POC",
+   "origin": "Sweden",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Safety-led design."
+  },
+  {
+   "cat": "helmets",
+   "brand": "Specialized",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "S-Works TT."
+  },
+  {
+   "cat": "helmets",
+   "brand": "MET",
+   "origin": "Italy",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Value aero."
+  },
+  {
+   "cat": "helmets",
+   "brand": "Decathlon Van Rysel",
+   "origin": "France",
+   "score": 3.9,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget certified helmet."
+  },
+  {
+   "cat": "bike-repair",
+   "brand": "Park Tool",
+   "origin": "USA",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Tyre levers and tools."
+  },
+  {
+   "cat": "bike-repair",
+   "brand": "Continental / Schwalbe tubes",
+   "origin": "Germany",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Reliable tubes and race tyres."
+  },
+  {
+   "cat": "bike-repair",
+   "brand": "Lezyne",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "CO2 heads, mini pumps, multitools."
+  },
+  {
+   "cat": "bike-repair",
+   "brand": "Topeak",
+   "origin": "Taiwan",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Floor pumps and saddle bags."
+  },
+  {
+   "cat": "bike-repair",
+   "brand": "Muc-Off",
+   "origin": "UK",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Chain lube and tubeless plugs."
+  },
+  {
+   "cat": "bike-repair",
+   "brand": "Decathlon Van Rysel",
+   "origin": "France",
+   "score": 4.0,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget kit."
+  },
+  {
+   "cat": "poles",
+   "brand": "Black Diamond",
+   "origin": "USA",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE",
+    "JP"
+   ],
+   "local": [],
+   "why": "Distance Carbon Z."
+  },
+  {
+   "cat": "poles",
+   "brand": "Leki",
+   "origin": "Germany",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "EU"
+   ],
+   "why": "Trail-running poles."
+  },
+  {
+   "cat": "poles",
+   "brand": "Salomon",
+   "origin": "France",
+   "score": 4.2,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Foldable race poles."
+  },
+  {
+   "cat": "poles",
+   "brand": "Decathlon Forclaz",
+   "origin": "France",
+   "score": 3.9,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget poles."
+  },
+  {
+   "cat": "camp",
+   "brand": "Helinox",
+   "origin": "South Korea",
+   "score": 4.6,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Packable camp chairs."
+  },
+  {
+   "cat": "camp",
+   "brand": "Coleman",
+   "origin": "USA",
+   "score": 4.3,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Gazebos, coolers and lanterns."
+  },
+  {
+   "cat": "camp",
+   "brand": "Decathlon Quechua",
+   "origin": "France",
+   "score": 4.2,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Gazebos, chairs and lights."
+  },
+  {
+   "cat": "recovery",
+   "brand": "Therabody (Theragun)",
+   "origin": "USA",
+   "score": 4.5,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Massage gun category leader."
+  },
+  {
+   "cat": "recovery",
+   "brand": "Hyperice",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Hypervolt guns, Normatec boots."
+  },
+  {
+   "cat": "recovery",
+   "brand": "Blackroll",
+   "origin": "Germany",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "VN",
+    "JP",
+    "SG",
+    "AE"
+   ],
+   "local": [
+    "EU"
+   ],
+   "why": "Foam rollers."
+  },
+  {
+   "cat": "recovery",
+   "brand": "TriggerPoint",
+   "origin": "USA",
+   "score": 4.4,
+   "markets": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "GRID foam rollers."
+  },
+  {
+   "cat": "recovery",
+   "brand": "Decathlon",
+   "origin": "France",
+   "score": 3.9,
+   "markets": [
+    "UK",
+    "EU",
+    "AU",
+    "IN",
+    "CN",
+    "VN",
+    "SG",
+    "AE"
+   ],
+   "local": [],
+   "why": "Budget rollers."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Running Channel – Fastest running shoes 2026",
+   "u": "https://therunningchannel.com/fastest-running-shoes-2026/"
+  },
+  {
+   "t": "Western States 2026 start-line shoe count (BoxLife)",
+   "u": "https://boxlifemagazine.com/hoka-drops-from-32-6-to-27-6-as-mount-to-coast-shocks-western-states-100-start-line/"
+  },
+  {
+   "t": "Xtep marathon wear rate – Frost & Sullivan (PR Newswire, May 2026)",
+   "u": "https://www.aap.com.au/aapreleases/cision20260529ae71060/"
+  },
+  {
+   "t": "China sportswear share – Daxue Consulting",
+   "u": "https://daxueconsulting.com/sports-footwear-in-china/"
+  },
+  {
+   "t": "FatMarathoner – Best running shoes in India 2026",
+   "u": "https://fatmarathoner.com/best-marathon-running-shoes-india/"
+  },
+  {
+   "t": "FatMarathoner – Best electrolyte in India 2026",
+   "u": "https://fatmarathoner.com/best-electrolyte-energy-drinks-for-running/"
+  },
+  {
+   "t": "Unived – India's first locally made gel",
+   "u": "https://unived.com/pages/the-gel-evolution"
+  },
+  {
+   "t": "Fast&Up gel on Flipkart",
+   "u": "https://www.flipkart.com/fast-up-energy-gel-improved-endurance-running-cycling-instant-booster/p/itm462fa207a2df8"
+  },
+  {
+   "t": "Decathlon India – energy gels",
+   "u": "https://www.decathlon.in/c/sports-drink-and-energy-gels-241108"
+  },
+  {
+   "t": "Tom's Guide – Maurten and every WMM winner",
+   "u": "https://tomsguide.com/wellness/running/one-product-has-powered-every-marathon-world-record-since-2018-and-its-not-a-carbon-plate-running-shoe"
+  },
+  {
+   "t": "220 Triathlon – Best energy gels 2026",
+   "u": "https://www.220triathlon.com/gear/nutrition/energy-gels/best-energy-gels-reviewed/"
+  },
+  {
+   "t": "CNPP – China top-10 energy gel brands 2026",
+   "u": "https://www.cnpp.cn/focus/3549692.html"
+  },
+  {
+   "t": "Stride Lab Japan – Mag-on / Medalist",
+   "u": "https://shop-us.stridelab.jp/products/mag-on-energy-jell"
+  },
+  {
+   "t": "IDC – Worldwide wearables Q2 2026",
+   "u": "https://www.idc.com/promo/wearablevendor/vendor"
+  },
+  {
+   "t": "Counterpoint via 9to5Mac – smartwatches Q2 2026",
+   "u": "https://9to5mac.com/?p=1067803"
+  },
+  {
+   "t": "Runner's Picks – Best anti-chafe 2026",
+   "u": "https://www.runnerspicks.com/blog/best-anti-chafe-products-for-runners-2026/"
+  },
+  {
+   "t": "Mayfair Farms – Anti-chafe for runners 2026",
+   "u": "https://www.mayfairfarms.com/best-anti-chafing-products-for-runners/"
+  },
+  {
+   "t": "220 Triathlon – Best triathlon wetsuits",
+   "u": "https://www.220triathlon.com/gear/swim/wetsuits/best-triathlon-wetsuits/"
+  },
+  {
+   "t": "220 Triathlon – Best tri suits 2026",
+   "u": "https://www.220triathlon.com/gear/triathlon/tri-suits/best-tri-suits/"
+  },
+  {
+   "t": "OutdoorGearLab – Best running socks",
+   "u": "https://www.outdoorgearlab.com/topics/shoes-and-boots/best-running-socks"
+  },
+  {
+   "t": "Treeline Review – Best running socks 2026",
+   "u": "https://www.treelinereview.com/gearreviews/best-running-socks"
+  },
+  {
+   "t": "REI – Best hydration vests",
+   "u": "https://www.rei.com/blog/run/best-hydration-vests"
+  },
+  {
+   "t": "iRunFar – Best hydration packs",
+   "u": "https://www.irunfar.com/best-hydration-packs"
+  },
+  {
+   "t": "RunRepeat – Best HYROX shoes 2026",
+   "u": "https://runrepeat.com/guides/best-hyrox-running-shoes"
+  },
+  {
+   "t": "Roxlyfe – What elite HYROX athletes wear",
+   "u": "https://roxlyfe.com/what-is-the-best-footwear-for-hyrox"
+  },
+  {
+   "t": "CHOICE – Sunscreen SPF tests",
+   "u": "https://www.choice.com.au/health-and-body/beauty-and-personal-care/skin-care-and-cosmetics/articles/sunscreen-test"
+  },
+  {
+   "t": "Canstar Blue – Sunscreen ratings 2026",
+   "u": "https://www.canstarblue.com.au/health-beauty/sunscreen/"
+  },
+  {
+   "t": "Supersports Vietnam – brands carried",
+   "u": "https://supersports.com.vn/en/collections/mid-season-sale?page=56"
+  },
+  {
+   "t": "Sun & Sand Sports UAE",
+   "u": "https://en-ae.sssports.com/"
+  },
+  {
+   "t": "SportPlus – Where to buy running shoes in Singapore",
+   "u": "https://www.sportplus.sg/post/where-to-buy-running-shoes-in-singapore-the-ultimate-guide-for-every-runner"
+  },
+  {
+   "t": "Australian Sports Nutrition – running gels",
+   "u": "https://www.australiansportsnutrition.com.au/collections/running-gels"
+  }
+ ],
+ "rubric": "Editor's score out of 5: up to 2 for independent test/expert standing (2025–26), 1 for proof of use at races or market share, 1 for category specialism, 1 for local shelf availability."
+}

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+body{margin:0;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F}
+*{box-sizing:border-box}
+input,button{font-family:inherit}
+input{min-width:0;max-width:100%}
+input::placeholder{color:#9A9EA6}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" data-screen-label="Riged app" style="position:relative;width:100%;height:100%;min-height:360px;overflow:hidden;background:#F6F3F1;color:#1F2329;font-family:'Geist',system-ui,sans-serif;display:flex">
+
+  <sc-if value="{{ isCover }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:linear-gradient(170deg,#3470CF 0%,#173C86 100%);color:#fff;display:flex;flex-direction:column">
+      <div style="height:30px;flex:0 0 30px;display:flex;justify-content:flex-end;align-items:center;padding:0 22px;font-size:13px;font-weight:600;gap:6px"><span>{{ clock }}</span><span style="width:20px;height:10px;border-radius:3px;border:1.5px solid #fff;padding:1px"><span style="display:block;width:70%;height:100%;background:#fff;border-radius:1px"></span></span></div>
+      <div style="flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none">
+        <div style="flex:0 0 100%;scroll-snap-align:start;padding:10px 22px 16px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">Countdown</div>
+          <div><div style="font-size:78px;font-weight:700;letter-spacing:-0.05em;line-height:0.9">{{ hero.days }}</div><div style="margin-top:6px;font-size:16px;font-weight:500">days to {{ hero.race }}</div></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:#E4EDFC"><span>{{ hero.date }}</span><span>Proj. {{ hero.proj }}</span></div>
+        </div>
+        <div style="flex:0 0 100%;scroll-snap-align:start;padding:10px 22px 16px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">{{ coverSess.label }}</div>
+          <div><div style="font-size:26px;font-weight:600;letter-spacing:-0.02em;line-height:1.1">{{ coverSess.title }}</div><div style="margin-top:6px;font-size:40px;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">{{ coverSess.big }}</div></div>
+          <button onClick="{{ coverSess.onClick }}" style="height:48px;border-radius:999px;border:none;cursor:pointer;font-size:16px;font-weight:600;background:{{ coverSess.btnBg }};color:#fff">{{ coverSess.btn }}</button>
+        </div>
+        <div style="flex:0 0 100%;scroll-snap-align:start;padding:10px 22px 16px;display:flex;flex-direction:column;justify-content:space-between;background:#1F2329">
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">Streak</div>
+          <div style="display:flex;align-items:center;gap:16px"><svg width="96" height="96" viewBox="0 0 84 84" style="transform:rotate(-90deg)"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8"></circle><circle cx="42" cy="42" r="36" fill="none" stroke="#E9603A" stroke-width="8" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="{{ ring.off }}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)"></circle></svg><div><div style="font-size:52px;font-weight:700;letter-spacing:-0.04em;line-height:1">{{ ring.streak }}</div><div style="font-size:14px">day streak</div></div></div>
+          <div style="font-size:13px;color:#C9CDD4">{{ ring.points }} pts · {{ ring.level }}</div>
+        </div>
+        <div style="flex:0 0 100%;scroll-snap-align:start;padding:10px 22px 16px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">{{ wx.city }} now</div>
+          <div style="font-size:72px;font-weight:700;letter-spacing:-0.05em;line-height:0.9">{{ wx.temp }}</div>
+          <div style="font-size:15px">{{ wx.cond }} · {{ wx.hilo }}</div>
+        </div>
+      </div>
+      <div style="height:22px;flex:0 0 22px;display:flex;justify-content:center;gap:6px;align-items:flex-start"><span style="width:16px;height:5px;border-radius:3px;background:#fff"></span><span style="width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,0.45)"></span><span style="width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,0.45)"></span><span style="width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,0.45)"></span></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showRail }}" hint-placeholder-val="{{ false }}">
+    <nav style="width:96px;flex:0 0 96px;background:#173C86;color:#fff;display:flex;flex-direction:column;align-items:center;padding:20px 0 16px;gap:6px">
+      <div style="margin:10px 0 18px"><svg width="44" height="44" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#fff"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#2A63C1"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#2A63C1"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg></div>
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+        <button onClick="{{ t.onClick }}" style="width:76px;padding:10px 0;border:none;border-radius:18px;background:{{ t.railBg }};color:#fff;cursor:pointer;display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.d }}"></path></svg>{{ t.label }}</button>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ notCover }}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;height:100%">
+      <div style="flex:0 0 auto;background:#2A63C1;color:#fff;position:relative;z-index:5">
+        <sc-if value="{{ isIOS }}" hint-placeholder-val="{{ true }}">
+          <div style="height:54px;display:flex;align-items:center;justify-content:space-between;padding:4px 32px 0"><span style="font-size:16px;font-weight:600">{{ clock }}</span><span style="display:flex;gap:6px;align-items:center"><span style="display:flex;gap:2px;align-items:flex-end;height:11px"><span style="width:3px;height:4px;background:#fff;border-radius:1px"></span><span style="width:3px;height:6px;background:#fff;border-radius:1px"></span><span style="width:3px;height:8px;background:#fff;border-radius:1px"></span><span style="width:3px;height:11px;background:#fff;border-radius:1px"></span></span><span style="width:24px;height:12px;border-radius:4px;border:1.5px solid rgba(255,255,255,0.8);padding:1.5px"><span style="display:block;width:75%;height:100%;background:#fff;border-radius:1.5px"></span></span></span></div>
+        </sc-if>
+        <sc-if value="{{ isAndroid }}" hint-placeholder-val="{{ false }}">
+          <div style="height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 22px"><span style="font-size:14px;font-weight:500">{{ clock }}</span><span style="display:flex;gap:6px;align-items:center"><span style="width:0;height:0;border-left:10px solid transparent;border-bottom:10px solid #fff"></span><span style="width:9px;height:14px;border-radius:2px;background:#fff"></span></span></div>
+        </sc-if>
+        <div style="height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 4px 20px;gap:10px">
+          <div style="min-width:0"><div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#FFD3C2">{{ kicker }}</div><div style="font-size:24px;font-weight:700;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ title }}</div></div>
+          <div style="display:flex;gap:8px;align-items:center;flex:0 0 auto">
+            <button onClick="{{ openNotifs }}" aria-label="Notifications" style="position:relative;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z M10 20a2 2 0 0 0 4 0"></path></svg><span ref="{{ badgeRef }}" style="position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#E9603A;color:#fff;font-size:11px;font-weight:700;display:{{ unreadDisp }};align-items:center;justify-content:center;border:2px solid #2A63C1">{{ unread }}</span></button>
+            <button onClick="{{ goMe }}" style="width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:#2A63C1;font-weight:700;font-size:17px;cursor:pointer">{{ initial }}</button>
+          </div>
+        </div>
+      </div>
+
+      <div ref="{{ scrollRef }}" style="flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch">
+
+        <sc-if value="{{ tToday }}" hint-placeholder-val="{{ true }}">
+          <div style="position:relative;height:210px;background:linear-gradient(180deg,#2A63C1 0%,#4C86DE 100%);overflow:hidden;color:#fff">
+            <div ref="{{ ridgeA }}" style="position:absolute;left:-10%;right:-10%;bottom:40px;height:120px;background:#6E9BE3;clip-path:polygon(0 100%,0 60%,12% 35%,22% 55%,36% 10%,48% 45%,60% 25%,74% 60%,86% 30%,100% 50%,100% 100%)"></div>
+            <div ref="{{ ridgeB }}" style="position:absolute;left:-10%;right:-10%;bottom:0;height:120px;background:#A9C4EF;clip-path:polygon(0 100%,0 55%,10% 70%,24% 30%,34% 55%,50% 20%,62% 50%,72% 35%,88% 65%,100% 40%,100% 100%)"></div>
+            <div style="position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(180deg,rgba(246,243,241,0) 0%,#F6F3F1 100%)"></div>
+            <div style="position:relative;padding:14px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+              <div><div ref="{{ daysRef }}" style="font-size:84px;font-weight:700;letter-spacing:-0.055em;line-height:0.85">{{ hero.days }}</div><div style="margin-top:8px;font-size:16px;font-weight:500">days to {{ hero.race }}</div><div style="margin-top:2px;font-size:13px;color:#E4EDFC">{{ hero.date }}</div></div>
+              <div style="text-align:right;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);backdrop-filter:blur(8px)"><div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase">Projected</div><div style="font-size:24px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ hero.proj }}</div><div style="font-size:11px;color:#E4EDFC">goal {{ hero.goal }}</div></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:0 16px 24px;margin-top:-26px;position:relative">
+            <div data-in="1" style="grid-column:1/-1;border-radius:24px;background:#fff;border:1px solid #EDE8E5;overflow:hidden">
+              <div style="padding:16px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:10px">
+                <div style="min-width:0"><div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">{{ sess.label }}</div><div style="margin-top:4px;font-size:22px;font-weight:600;letter-spacing:-0.02em">{{ sess.title }}</div><div style="margin-top:2px;font-size:13px;color:#5B606B">{{ sess.meta }}</div></div>
+                <div style="display:flex;background:#F4EFEC;padding:3px;border-radius:999px;flex:0 0 auto">
+                  <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.onClick }}" style="padding:7px 12px;border-radius:999px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:{{ m.bg }};color:{{ m.fg }}">{{ m.label }}</button></sc-for>
+                </div>
+              </div>
+              <div style="padding:12px 18px;display:grid;gap:8px">
+                <sc-for list="{{ sess.ex3 }}" as="x" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.4"><span style="width:7px;height:7px;flex:0 0 7px;background:#E9603A;transform:rotate(45deg)"></span><span>{{ x }}</span></div></sc-for>
+              </div>
+              <div style="padding:0 18px 16px;display:flex;gap:10px;align-items:center">
+                <button onClick="{{ sess.start }}" style="flex:1;height:52px;border-radius:999px;border:none;cursor:pointer;font-size:16px;font-weight:600;color:#fff;background:{{ sess.btnBg }};box-shadow:0 8px 20px rgba(15,102,233,0.25)">{{ sess.btn }}</button>
+                <button onClick="{{ sess.details }}" style="height:52px;padding:0 18px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:14px;color:#1F2329">Details</button>
+              </div>
+            </div>
+
+            <div data-in="1" onClick="{{ goTrain }}" style="cursor:pointer;border-radius:24px;background:#1F2329;color:#fff;padding:18px;display:flex;align-items:center;gap:16px">
+              <svg width="84" height="84" viewBox="0 0 84 84" style="flex:0 0 84px;transform:rotate(-90deg)"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8"></circle><circle cx="42" cy="42" r="36" fill="none" stroke="#E9603A" stroke-width="8" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="{{ ring.off }}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)"></circle></svg>
+              <div style="min-width:0;flex:1"><div style="display:flex;align-items:baseline;gap:6px"><span ref="{{ streakRef }}" style="display:inline-block;font-size:44px;font-weight:700;letter-spacing:-0.04em;line-height:1">{{ ring.streak }}</span><span style="font-size:14px">day streak</span></div><div style="margin-top:6px;font-size:13px;color:#FFB89C;font-weight:600">{{ ring.points }} pts · {{ ring.level }}</div><div style="margin-top:4px;font-size:12px;color:#C9CDD4;line-height:1.4">{{ ring.next }}</div></div>
+            </div>
+
+            <div data-in="1" style="border-radius:24px;background:linear-gradient(160deg,#EAF1FD 0%,#fff 100%);border:1px solid #DCE6F8;padding:18px;display:grid;gap:6px">
+              <div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#1F4F9F"><span>{{ wx.city }} · today</span><span>{{ wx.src }}</span></div>
+              <div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:48px;font-weight:700;letter-spacing:-0.04em;line-height:1">{{ wx.temp }}</span><span style="font-size:15px;color:#3A3F48">{{ wx.cond }}</span></div>
+              <div style="font-size:13px;color:#5B606B">{{ wx.hilo }} · rain {{ wx.rain }} · wind {{ wx.wind }}</div>
+              <div style="margin-top:4px;padding-top:8px;border-top:1px solid #DCE6F8;font-size:13px;color:#1F2329">Race day typical: <b style="font-weight:600">{{ wx.typical }}</b></div>
+            </div>
+
+            <div data-in="1" style="border-radius:24px;background:linear-gradient(160deg,#D4532F 0%,#A83B22 100%);color:#fff;padding:20px;display:flex;flex-direction:column;gap:14px;justify-content:space-between">
+              <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase">Today's fuel</div>
+              <div ref="{{ quoteRef }}" style="font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;text-wrap:balance">“{{ quote.q }}”</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:13px">{{ quote.a }}</span><button onClick="{{ nextQuote }}" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.5);background:transparent;color:#fff;cursor:pointer;font-size:13px">Another</button></div>
+            </div>
+
+            <div data-in="1" style="border-radius:24px;background:#fff;border:1px solid #EDE8E5;padding:18px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:600">This week</span><span style="font-size:13px;color:#5B606B">{{ weekKm }} km</span></div>
+              <div style="margin-top:14px;height:96px;display:flex;align-items:flex-end;gap:8px">
+                <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+                  <div style="flex:1;display:grid;justify-items:center;gap:6px"><div style="width:100%;max-width:28px;height:{{ b.h }};border-radius:8px;background:{{ b.bg }};transition:height .8s cubic-bezier(.2,.7,.2,1)"></div><span style="font-size:11px;color:{{ b.fg }};font-weight:{{ b.w }}">{{ b.l }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div data-in="1" onClick="{{ openKit }}" style="cursor:pointer;border-radius:24px;background:#FBEFEA;padding:18px;display:grid;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:600">Race kit</span><span style="font-size:13px;color:#8E3A1C;font-weight:600">{{ kitP.label }}</span></div>
+              <div style="height:10px;border-radius:5px;background:#F1DCD3;overflow:hidden"><div style="height:100%;width:{{ kitP.pct }};background:#E9603A;border-radius:5px;transition:width .6s"></div></div>
+              <div style="font-size:13px;color:#5B4038">{{ kitP.next }}</div>
+            </div>
+
+            <div data-in="1" style="border-radius:24px;background:#fff;border:1px solid #EDE8E5;padding:18px;display:grid;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:600">{{ chal.name }}</span><span style="font-size:13px;color:#5B606B">{{ chal.left }}</span></div>
+              <div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:34px;font-weight:700;letter-spacing:-0.03em">{{ chal.done }}</span><span style="font-size:14px;color:#5B606B">/ {{ chal.goal }} km</span></div>
+              <div style="height:10px;border-radius:5px;background:#EEF3FC;overflow:hidden"><div style="height:100%;width:{{ chal.pct }};background:linear-gradient(90deg,#3B93FF,#0F66E9);border-radius:5px;transition:width .8s"></div></div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ tTrain }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:16px;display:grid;gap:14px">
+            <div data-in="1" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none">
+              <sc-for list="{{ phases }}" as="p" hint-placeholder-count="4">
+                <div style="flex:0 0 150px;border-radius:18px;padding:14px;background:{{ p.bg }};color:{{ p.fg }};border:1px solid {{ p.bd }}"><div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85">{{ p.tag }}</div><div style="margin-top:4px;font-size:18px;font-weight:600">{{ p.name }}</div><div style="margin-top:4px;font-size:12px;line-height:1.35;opacity:0.9">{{ p.focus }}</div></div>
+              </sc-for>
+            </div>
+            <div data-in="1" style="border-radius:24px;background:#fff;border:1px solid #EDE8E5;overflow:hidden">
+              <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:600">This week</span><span style="font-size:13px;color:#5B606B">{{ weekDone }}</span></div>
+              <sc-for list="{{ weekRows }}" as="w" hint-placeholder-count="7">
+                <button onClick="{{ w.onClick }}" style="width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border:none;border-top:1px solid #F1ECE9;background:{{ w.bg }};cursor:pointer;text-align:left">
+                  <span style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ w.dayFg }};font-weight:600">{{ w.day }}</span>
+                  <span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600;color:#1F2329">{{ w.title }}</span><span style="display:block;font-size:12px;color:#5B606B">{{ w.meta }}</span></span>
+                  <span style="width:26px;height:26px;border-radius:50%;background:{{ w.dot }};color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center">{{ w.mark }}</span>
+                </button>
+              </sc-for>
+            </div>
+            <div data-in="1" style="border-radius:24px;background:#fff;border:1px solid #EDE8E5;overflow:hidden">
+              <div style="padding:16px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #F1ECE9"><span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(160deg,#3470CF,#173C86);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700">AI</span><div><div style="font-size:16px;font-weight:600">Ask your coach</div><div style="font-size:12px;color:#5B606B">Knows your plan, paces and race</div></div></div>
+              <div style="padding:14px 18px;display:grid;gap:10px;max-height:280px;overflow:auto">
+                <sc-for list="{{ chat }}" as="c" hint-placeholder-count="1"><div style="display:flex;justify-content:{{ c.align }}"><div style="max-width:84%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.45;white-space:pre-wrap;background:{{ c.bg }};color:{{ c.fg }}">{{ c.text }}</div></div></sc-for>
+              </div>
+              <div style="padding:0 14px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
+                <sc-for list="{{ prompts }}" as="q" hint-placeholder-count="3"><button onClick="{{ q.onClick }}" style="flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid #E2DCD8;background:#FBF8F6;cursor:pointer;font-size:12px;color:#3A3F48">{{ q.label }}</button></sc-for>
+              </div>
+              <div style="padding:0 14px 14px;display:flex;gap:8px"><input value="{{ chatIn }}" onChange="{{ onChatIn }}" onKeyDown="{{ onChatKey }}" placeholder="Ask anything…" style="flex:1;height:46px;padding:0 16px;border-radius:999px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:14px;color:#1F2329;outline:none"><button onClick="{{ send }}" style="width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%);font-size:18px">{{ sendLbl }}</button></div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ tRaces }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:16px;display:grid;gap:12px">
+            <div data-in="1" style="position:relative"><input value="{{ raceQ }}" onChange="{{ onRaceQ }}" placeholder="Search races, cities, countries" style="width:100%;height:50px;padding:0 18px 0 44px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;font-size:15px;color:#1F2329;outline:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B606B" stroke-width="2.2" stroke-linecap="round" style="position:absolute;left:16px;top:16px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></div>
+            <div data-in="1" style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px">
+              <sc-for list="{{ raceChips }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;font-size:13px;font-weight:500">{{ c.label }}</button></sc-for>
+            </div>
+            <div data-in="1" style="font-size:13px;color:#5B606B">{{ raceCount }}</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px">
+              <sc-for list="{{ raceRows }}" as="r" hint-placeholder-count="5">
+                <button data-in="1" onClick="{{ r.onClick }}" style="display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:20px;border:1.5px solid {{ r.bd }};background:#fff;cursor:pointer;text-align:left">
+                  <span style="height:58px;border-radius:14px;background:{{ r.tile }};color:#fff;display:grid;place-items:center;align-content:center;line-height:1"><span style="font-size:20px;font-weight:700">{{ r.d }}</span><span style="font-size:10px;font-family:'Geist Mono',monospace;text-transform:uppercase;margin-top:3px">{{ r.m }}</span></span>
+                  <span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600;color:#1F2329;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="display:block;margin-top:2px;font-size:12px;color:#5B606B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.place }}</span><span style="display:inline-block;margin-top:6px;font-family:'Geist Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;padding:3px 7px;border-radius:6px;background:#EEF3FC;color:#1F4F9F">{{ r.cat }}</span></span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ tHub }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:16px;display:grid;gap:14px">
+            <div data-in="1" style="display:flex;gap:4px;background:#EDE8E5;padding:4px;border-radius:999px">
+              <sc-for list="{{ hubTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.onClick }}" style="flex:1;height:40px;border-radius:999px;border:none;cursor:pointer;font-size:14px;font-weight:600;background:{{ t.bg }};color:{{ t.fg }}">{{ t.label }}</button></sc-for>
+            </div>
+            <sc-if value="{{ hRaces }}" hint-placeholder-val="{{ true }}">
+              <div data-in="1" style="border-radius:24px;padding:20px;background:linear-gradient(160deg,#3470CF 0%,#173C86 100%);color:#fff;display:grid;gap:8px">
+                <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">Next up · bib 21474</div>
+                <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ hero.race }}</div>
+                <div style="font-size:14px;color:#E4EDFC">{{ hero.date }} · {{ hero.days }} days · goal {{ hero.goal }}</div>
+              </div>
+              <div data-in="1" style="border-radius:24px;background:#fff;border:1px solid #EDE8E5;padding:18px;display:grid;gap:12px">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#1C7F52">Finished · 15 Nov</span><span style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#E9603A;color:#fff">NEW PB</span></div>
+                <div style="font-size:20px;font-weight:600">Sunday Club 10K</div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+                  <div style="padding:12px;border-radius:14px;background:#F6F3F1"><div style="font-size:11px;color:#5B606B">Chip time</div><div style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">47:12</div></div>
+                  <div style="padding:12px;border-radius:14px;background:#F6F3F1"><div style="font-size:11px;color:#5B606B">Place</div><div style="font-size:20px;font-weight:700">4th</div></div>
+                  <div style="padding:12px;border-radius:14px;background:#F6F3F1"><div style="font-size:11px;color:#5B606B">Pace</div><div style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">4:43</div></div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ hBoard }}" hint-placeholder-val="{{ false }}">
+              <div data-in="1" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end">
+                <sc-for list="{{ podium }}" as="p" hint-placeholder-count="3">
+                  <div style="border-radius:18px;padding:12px;background:{{ p.bg }};color:#fff;height:{{ p.h }};display:flex;flex-direction:column;justify-content:flex-end"><div style="font-size:24px;font-weight:700;letter-spacing:-0.03em">{{ p.pos }}</div><div style="font-size:13px;font-weight:600">{{ p.name }}</div><div style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">{{ p.t }}</div></div>
+                </sc-for>
+              </div>
+              <div data-in="1" style="border-radius:24px;background:#fff;border:1px solid #EDE8E5;overflow:hidden">
+                <sc-for list="{{ board }}" as="b" hint-placeholder-count="6">
+                  <div style="display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:12px 16px;border-top:1px solid #F1ECE9;align-items:center;background:{{ b.bg }}"><span style="font-weight:700;color:#5B606B">{{ b.pos }}</span><span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600">{{ b.name }}</span><span style="display:block;font-size:12px;color:#5B606B">{{ b.cat }}</span></span><span style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">{{ b.t }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ hPhotos }}" hint-placeholder-val="{{ false }}">
+              <div data-in="1" style="font-size:14px;color:#5B606B">Sunday Club 10K · drop your photos on any tile</div>
+              <div data-in="1" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:8px">
+                <div style="aspect-ratio:4/5;border-radius:18px;overflow:hidden"><image-slot id="riged-photo-1" shape="rounded" radius="18" placeholder="Finish line photo"></image-slot></div>
+                <div style="aspect-ratio:4/5;border-radius:18px;overflow:hidden"><image-slot id="riged-photo-2" shape="rounded" radius="18" placeholder="On course"></image-slot></div>
+                <div style="aspect-ratio:4/5;border-radius:18px;overflow:hidden"><image-slot id="riged-photo-3" shape="rounded" radius="18" placeholder="With your medal"></image-slot></div>
+                <div style="aspect-ratio:4/5;border-radius:18px;overflow:hidden"><image-slot id="riged-photo-4" shape="rounded" radius="18" placeholder="Club photo"></image-slot></div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ tMe }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;align-items:start">
+            <div data-in="1" style="border-radius:24px;background:#1F2329;color:#fff;padding:20px;display:grid;gap:14px">
+              <div style="display:flex;gap:14px;align-items:center"><span style="width:60px;height:60px;border-radius:50%;background:#E9603A;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">{{ initial }}</span><div><div style="font-size:20px;font-weight:600">{{ userName }}</div><div style="font-size:13px;color:#C9CDD4">{{ ring.level }} · {{ ring.points }} pts</div></div></div>
+              <div style="height:8px;border-radius:4px;background:rgba(255,255,255,0.15);overflow:hidden"><div style="height:100%;width:{{ lvl.pct }};background:#E9603A;border-radius:4px;transition:width .8s"></div></div>
+              <div style="font-size:12px;color:#C9CDD4">{{ lvl.next }}</div>
+            </div>
+            <div data-in="1" style="border-radius:24px;background:#fff;border:1px solid #EDE8E5;padding:18px">
+              <div style="font-size:16px;font-weight:600">Badges</div>
+              <div style="margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+                <sc-for list="{{ badges }}" as="b" hint-placeholder-count="8">
+                  <div style="display:grid;justify-items:center;gap:6px;text-align:center"><span style="width:52px;height:52px;border-radius:16px;transform:rotate(45deg);background:{{ b.bg }};display:flex;align-items:center;justify-content:center;opacity:{{ b.op }}"><span style="transform:rotate(-45deg);color:#fff;font-size:13px;font-weight:700">{{ b.k }}</span></span><span style="margin-top:6px;font-size:11px;line-height:1.2;color:#3A3F48">{{ b.label }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+            <div data-in="1" style="border-radius:24px;background:#fff;border:1px solid #EDE8E5;overflow:hidden">
+              <div style="padding:16px 18px 6px;font-size:16px;font-weight:600">Connections</div>
+              <sc-for list="{{ conns }}" as="c" hint-placeholder-count="6">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #F1ECE9"><span style="width:36px;height:36px;border-radius:11px;background:{{ c.color }};color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 36px">{{ c.ini }}</span><span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:500">{{ c.name }}</span><span style="display:block;font-size:12px;color:#5B606B">{{ c.sub }}</span></span><button onClick="{{ c.onClick }}" aria-label="Toggle" style="width:52px;height:32px;flex:0 0 52px;border-radius:16px;border:none;cursor:pointer;background:{{ c.track }};padding:3px;display:flex;justify-content:{{ c.just }};transition:background .2s"><span style="width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.25)"></span></button></div>
+              </sc-for>
+            </div>
+            <div data-in="1" style="border-radius:24px;background:#fff;border:1px solid #EDE8E5;overflow:hidden">
+              <div style="padding:16px 18px 6px;font-size:16px;font-weight:600">Notifications</div>
+              <sc-for list="{{ prefs }}" as="c" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #F1ECE9"><span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:500">{{ c.name }}</span><span style="display:block;font-size:12px;color:#5B606B">{{ c.sub }}</span></span><button onClick="{{ c.onClick }}" aria-label="Toggle" style="width:52px;height:32px;flex:0 0 52px;border-radius:16px;border:none;cursor:pointer;background:{{ c.track }};padding:3px;display:flex;justify-content:{{ c.just }}"><span style="width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.25)"></span></button></div>
+              </sc-for>
+              <div style="padding:12px 18px 16px;border-top:1px solid #F1ECE9"><button onClick="{{ testNotif }}" style="width:100%;height:46px;border-radius:999px;border:1px solid #E2DCD8;background:#FBF8F6;cursor:pointer;font-size:14px;font-weight:600;color:#1F2329">Send a test notification</button></div>
+            </div>
+          </div>
+        </sc-if>
+        <div style="height:16px"></div>
+      </div>
+
+      <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{ isIOS }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:0 0 auto;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);border-top:1px solid #EDE8E5;padding:8px 8px 28px;display:flex;position:relative">
+            <span style="position:absolute;top:0;height:3px;border-radius:0 0 3px 3px;background:#2A63C1;width:{{ ind.w }};left:{{ ind.l }};transition:left .35s cubic-bezier(.2,.7,.2,1)"></span>
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+              <button onClick="{{ t.onClick }}" style="flex:1;border:none;background:none;cursor:pointer;display:grid;justify-items:center;gap:3px;color:{{ t.fg }};font-size:11px;font-weight:600;padding:4px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.d }}"></path></svg>{{ t.label }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isAndroid }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:0 0 auto;background:#EEF3FC;padding:10px 6px 0;display:flex;flex-direction:column">
+            <div style="display:flex">
+              <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+                <button onClick="{{ t.onClick }}" style="flex:1;border:none;background:none;cursor:pointer;display:grid;justify-items:center;gap:4px;color:#1F2329;font-size:12px;font-weight:{{ t.fw }}"><span style="width:60px;height:32px;border-radius:16px;background:{{ t.pill }};display:flex;align-items:center;justify-content:center;color:{{ t.fgA }};transition:background .25s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.d }}"></path></svg></span>{{ t.label }}</button>
+              </sc-for>
+            </div>
+            <div style="height:22px;display:flex;align-items:center;justify-content:center"><span style="width:110px;height:4px;border-radius:2px;background:#1F2329;opacity:0.5"></span></div>
+          </div>
+        </sc-if>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ bannerShow }}" hint-placeholder-val="{{ false }}">
+    <div ref="{{ bannerRef }}" onClick="{{ onBanner }}" style="position:absolute;left:10px;right:10px;top:{{ bannerTop }};z-index:60;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:22px;background:rgba(255,255,255,0.96);backdrop-filter:blur(20px);box-shadow:0 14px 40px rgba(15,30,70,0.28);display:flex;gap:12px;align-items:center;cursor:pointer">
+      <svg width="38" height="38" viewBox="0 0 36 36" style="flex:0 0 38px"><rect width="36" height="36" rx="10" fill="#2A63C1"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#fff"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#fff"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon></g></svg>
+      <div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:700">{{ bn.title }}</span><span style="font-size:12px;color:#8A8F99">now</span></div><div style="font-size:13px;line-height:1.35;color:#3A3F48">{{ bn.body }}</div></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;z-index:40;background:rgba(15,25,45,0.45)"></div>
+    <div ref="{{ sheetRef }}" style="position:absolute;left:0;right:0;bottom:0;z-index:41;max-width:600px;margin:0 auto;max-height:88%;overflow:auto;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px 34px">
+      <div style="display:flex;justify-content:center;padding-bottom:10px"><span style="width:40px;height:5px;border-radius:3px;background:#DCD6D2"></span></div>
+      <sc-if value="{{ shSession }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">{{ sh.when }}</div>
+        <div style="margin-top:4px;font-size:26px;font-weight:600;letter-spacing:-0.02em">{{ sh.title }}</div>
+        <div style="margin-top:2px;font-size:14px;color:#5B606B">{{ sh.meta }}</div>
+        <div style="margin-top:14px;display:flex;background:#F4EFEC;padding:3px;border-radius:999px;width:max-content">
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.onClick }}" style="padding:8px 16px;border-radius:999px;border:none;cursor:pointer;font-size:13px;font-weight:600;background:{{ m.bg }};color:{{ m.fg }}">{{ m.label }}</button></sc-for>
+        </div>
+        <div style="margin-top:14px;font-size:15px;line-height:1.5;color:#3A3F48">{{ sh.desc }}</div>
+        <div style="margin-top:12px;display:grid;gap:10px">
+          <sc-for list="{{ sh.ex }}" as="x" hint-placeholder-count="4"><div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#F6F3F1;font-size:15px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#B23F24">{{ x.n }}</span><span>{{ x.t }}</span></div></sc-for>
+        </div>
+        <button onClick="{{ sh.start }}" style="margin-top:18px;width:100%;height:54px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-weight:600;color:#fff;background:{{ sh.btnBg }}">{{ sh.btn }}</button>
+      </sc-if>
+      <sc-if value="{{ shRace }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">{{ rs.kicker }}</div>
+        <div style="margin-top:4px;font-size:26px;font-weight:600;letter-spacing:-0.02em">{{ rs.name }}</div>
+        <div style="margin-top:2px;font-size:14px;color:#5B606B">{{ rs.place }}</div>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ rs.facts }}" as="f" hint-placeholder-count="6"><div style="padding:12px;border-radius:14px;background:#F6F3F1;min-width:0"><div style="font-size:11px;color:#5B606B">{{ f.k }}</div><div style="margin-top:2px;font-size:14px;font-weight:600;line-height:1.3">{{ f.v }}</div></div></sc-for>
+        </div>
+        <div style="margin-top:12px;padding:14px;border-radius:16px;background:#EAF1FD;font-size:14px;color:#1F2329">{{ rs.wx }}</div>
+        <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+          <button onClick="{{ rs.train }}" style="flex:1 1 160px;height:52px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">{{ rs.trainLbl }}</button>
+          <button onClick="{{ openKit }}" style="flex:1 1 120px;height:52px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px;font-weight:600;color:#1F2329">Race kit</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ shKit }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Race kit</div><span style="font-size:14px;color:#8E3A1C;font-weight:600">{{ kitP.label }}</span></div>
+        <div style="margin-top:4px;font-size:13px;color:#5B606B">Essentials for {{ hero.race }}. Full list on the web Race Kit.</div>
+        <div style="margin-top:12px;display:grid;gap:6px">
+          <sc-for list="{{ kitRows }}" as="k" hint-placeholder-count="8">
+            <button onClick="{{ k.onClick }}" style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:none;background:{{ k.bg }};cursor:pointer;text-align:left"><span style="width:24px;height:24px;flex:0 0 24px;border-radius:7px;border:1.5px solid {{ k.bd }};background:{{ k.cb }};color:#fff;font-size:14px;line-height:21px;text-align:center">{{ k.mark }}</span><span style="min-width:0;flex:1"><span style="display:block;font-size:14px;font-weight:600;color:{{ k.fg }};text-decoration:{{ k.deco }}">{{ k.n }}</span><span style="display:block;font-size:11px;color:#5B606B">{{ k.c }}</span></span></button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ shNotifs }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Notifications</div><button onClick="{{ readAll }}" style="border:none;background:none;color:#1F5FC9;font-size:14px;cursor:pointer">Mark all read</button></div>
+        <div style="margin-top:12px;display:grid;gap:8px">
+          <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="5">
+            <div style="display:flex;gap:12px;padding:14px;border-radius:18px;background:{{ n.bg }}"><span style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:{{ n.color }};color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ n.k }}</span><div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:700">{{ n.title }}</span><span style="font-size:12px;color:#8A8F99;white-space:nowrap">{{ n.time }}</span></div><div style="margin-top:2px;font-size:13px;line-height:1.4;color:#3A3F48">{{ n.body }}</div></div></div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ woShow }}" hint-placeholder-val="{{ false }}">
+    <div ref="{{ woRef }}" style="position:absolute;inset:0;z-index:70;background:linear-gradient(170deg,#2A63C1 0%,#132E6B 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:{{ woPad }}">
+      <div style="text-align:center"><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#FFD3C2">{{ wo.label }}</div><div style="margin-top:6px;font-size:22px;font-weight:600">{{ wo.title }}</div></div>
+      <div style="position:relative;width:min(70vw,260px);max-width:80%;aspect-ratio:1">
+        <svg viewBox="0 0 200 200" style="width:100%;height:100%;transform:rotate(-90deg)"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="12"></circle><circle cx="100" cy="100" r="88" fill="none" stroke="#E9603A" stroke-width="12" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="{{ wo.off }}" style="transition:stroke-dashoffset 1s linear"></circle></svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:54px;font-weight:700;letter-spacing:-0.04em;font-variant-numeric:tabular-nums">{{ wo.time }}</div><div style="font-size:13px;color:#E4EDFC">{{ wo.left }}</div></div>
+      </div>
+      <div style="width:100%;max-width:420px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);text-align:center"><div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">{{ wo.stepN }}</div><div style="margin-top:4px;font-size:17px;font-weight:600">{{ wo.step }}</div></div>
+      <div style="width:100%;max-width:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+        <div><div style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{ wo.dist }}</div><div style="font-size:12px;color:#C9D7F2">km</div></div>
+        <div><div style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{ wo.pace }}</div><div style="font-size:12px;color:#C9D7F2">/km</div></div>
+        <div><div style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{ wo.hr }}</div><div style="font-size:12px;color:#C9D7F2">bpm</div></div>
+      </div>
+      <div style="width:100%;max-width:420px;display:flex;gap:10px">
+        <button onClick="{{ wo.pause }}" style="flex:1;height:56px;border-radius:999px;border:1px solid rgba(255,255,255,0.45);background:transparent;color:#fff;cursor:pointer;font-size:16px;font-weight:600">{{ wo.pauseLbl }}</button>
+        <button onClick="{{ wo.finish }}" style="flex:1;height:56px;border-radius:999px;border:none;background:#fff;color:#1F2329;cursor:pointer;font-size:16px;font-weight:700">Finish</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ popShow }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:80;background:rgba(15,25,45,0.55);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div ref="{{ confRef }}" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+      <div ref="{{ popRef }}" style="position:relative;width:100%;max-width:340px;border-radius:30px;background:#fff;padding:28px 24px 22px;text-align:center;display:grid;gap:10px;justify-items:center">
+        <div style="width:92px;height:92px;border-radius:28px;transform:rotate(45deg);background:linear-gradient(160deg,#F07A50 0%,#D4532F 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(212,83,47,0.35)"><span style="transform:rotate(-45deg);color:#fff;font-size:30px;font-weight:700;letter-spacing:-0.03em">{{ pop.big }}</span></div>
+        <div style="margin-top:14px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#8E3A1C">{{ pop.kicker }}</div>
+        <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em;line-height:1.15">{{ pop.title }}</div>
+        <div style="font-size:14px;line-height:1.5;color:#5B606B">{{ pop.sub }}</div>
+        <div style="margin-top:4px;padding:8px 16px;border-radius:999px;background:#FBEFEA;color:#B23F24;font-size:16px;font-weight:700">{{ pop.pts }}</div>
+        <button onClick="{{ closePop }}" style="margin-top:8px;width:100%;height:52px;border-radius:999px;border:none;cursor:pointer;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">Keep going</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ splash }}" hint-placeholder-val="{{ true }}">
+    <div ref="{{ splashRef }}" style="position:absolute;inset:0;z-index:100;background:linear-gradient(170deg,#3470CF 0%,#173C86 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff">
+      <div ref="{{ markRef }}"><svg width="96" height="96" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#fff"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#2A63C1"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#2A63C1"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg></div>
+      <div ref="{{ wordRef }}" style="font-size:44px;font-weight:700;letter-spacing:-0.05em;transform:skewX(-8deg)">Riged</div>
+      <div ref="{{ tagRef }}" style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#FFD3C2">Train for any start line</div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;402px&quot;,&quot;height&quot;:&quot;874px&quot;},&quot;platform&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;ios&quot;,&quot;android&quot;],&quot;default&quot;:&quot;ios&quot;,&quot;tsType&quot;:&quot;'ios' | 'android'&quot;}}">
+class Component extends DCLogic {
+  rootRef = React.createRef(); scrollRef = React.createRef(); splashRef = React.createRef(); markRef = React.createRef(); wordRef = React.createRef(); tagRef = React.createRef();
+  bannerRef = React.createRef(); sheetRef = React.createRef(); popRef = React.createRef(); confRef = React.createRef(); woRef = React.createRef();
+  ridgeA = React.createRef(); ridgeB = React.createRef(); daysRef = React.createRef(); streakRef = React.createRef(); badgeRef = React.createRef(); quoteRef = React.createRef();
+  TABS = [['today', 'Today', 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['train', 'Train', 'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4 M11 13l-2 4h4l-2 4'], ['races', 'Races', 'M5 21V4 M5 4h11l-2 4 2 4H5'], ['hub', 'Hub', 'M8 4h8v5a4 4 0 0 1-8 0z M8 6H5a3 3 0 0 0 3 4 M16 6h3a3 3 0 0 1-3 4 M12 13v4 M8 20h8'], ['me', 'Me', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0']];
+  state = { w: 400, h: 860, splash: true, tab: 'today', sheet: null, banner: null, popup: null, wo: null, mode: 'outdoor', raceId: 'R001', raceQ: '', raceCat: 'All', hubTab: 'races',
+    done: {}, bonus: 1840, kit: {}, conns: { apple: true, garmin: true, strava: false, coros: false, whoop: true, nrc: false }, prefs: { morning: true, streak: true, weather: true, results: true, coach: true },
+    notifs: [], chat: [], chatIn: '', busy: false, qi: Math.floor(Date.now() / 864e5), wx: {}, ringOn: false, now: new Date(), user: null };
+
+  iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  today() { const t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+  componentDidMount() {
+    const done = {}; for (let i = 1; i <= 12; i++) { const d = new Date(this.today().getTime() - i * 864e5); done[this.iso(d)] = { pts: 15 }; }
+    let user = null; try { user = JSON.parse(localStorage.getItem('ridged.user') || 'null'); } catch (e) {}
+    this.setState({ done, user, notifs: this.seedNotifs() });
+    const attach = (n) => {
+      const el = this.rootRef.current;
+      if (!el) { if (n < 60) requestAnimationFrame(() => attach(n + 1)); return; }
+      const upd = () => { const b = el.getBoundingClientRect(); if (Math.abs(b.width - this.state.w) > 2 || Math.abs(b.height - this.state.h) > 2) this.setState({ w: b.width, h: b.height }); };
+      if (this.props.platform == null) el.style.height = '100vh';
+      upd(); if (window.ResizeObserver) { this.ro = new ResizeObserver(upd); this.ro.observe(el); }
+    };
+    attach(0);
+    const base = document.baseURI;
+    Promise.all([import(new URL('./race-data.js', base).href), import(new URL('./coach-engine.js', base).href), import(new URL('./kit-data.js', base).href)]).then(([d, E, K]) => {
+      this.setState({ d, E, K, chat: [{ role: 'coach', text: 'I\u2019ve built your road to Tokyo. Ask me to swap a session, move your long run or plan race-week fuel.' }] }, () => this.loadWx('R001'));
+    }).catch(e => console.error('app data', e));
+    this.clockT = setInterval(() => this.setState({ now: new Date() }), 30000);
+    this.introAnim();
+  }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); clearInterval(this.clockT); clearInterval(this.woT); clearTimeout(this.bT); this.anims && this.anims.forEach(a => a.cancel()); }
+
+  introAnim() {
+    const m = this.markRef.current, w = this.wordRef.current, t = this.tagRef.current, ez = 'cubic-bezier(.2,.8,.2,1)';
+    if (m) m.animate([{ transform: 'translateX(-120px) skewX(-18deg) scale(.6)', opacity: 0 }, { transform: 'translateX(10px) skewX(-6deg) scale(1.05)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 900, easing: ez, fill: 'both' });
+    if (w) w.animate([{ opacity: 0, transform: 'translateY(16px) skewX(-8deg)', letterSpacing: '0.2em' }, { opacity: 1, transform: 'skewX(-8deg)', letterSpacing: '-0.05em' }], { duration: 700, delay: 350, easing: ez, fill: 'both' });
+    if (t) t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 800, fill: 'both' });
+    setTimeout(() => { const s = this.splashRef.current; const fin = () => { this.setState({ splash: false }); setTimeout(() => { this.setState({ ringOn: true }); this.countUp(); }, 150); this.bT = setTimeout(() => this.notify('Coach', this.todayLine()), 2600); }; if (s) s.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.06)' }], { duration: 450, easing: 'ease-in', fill: 'forwards' }); setTimeout(fin, s ? 440 : 0); }, 1700);
+  }
+  countUp() {
+    const el = this.daysRef.current, target = this.days(); if (!el || !(target > 0)) return;
+    const t0 = performance.now(), step = t => { const k = Math.min(1, (t - t0) / 900), v = Math.round(target * (1 - Math.pow(1 - k, 3))); if (this.daysRef.current) this.daysRef.current.textContent = v; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  }
+  stagger() {
+    const sc = this.scrollRef.current; if (!sc) return;
+    sc.querySelectorAll('[data-in]').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(18px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: Math.min(i, 10) * 55, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+    const a = this.ridgeA.current, b = this.ridgeB.current;
+    if (a && !a._f) { a._f = 1; a.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4%)' }], { duration: 9000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }); }
+    if (b && !b._f) { b._f = 1; b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(5%)' }], { duration: 7000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }); }
+  }
+  componentDidUpdate(pp, ps) {
+    const S = this.state;
+    if ((ps.splash && !S.splash) || ps.tab !== S.tab || ps.hubTab !== S.hubTab || (ps.d !== S.d && !S.splash)) { if (this.scrollRef.current && ps.tab !== S.tab) this.scrollRef.current.scrollTop = 0; requestAnimationFrame(() => this.stagger()); }
+    if (S.banner && S.banner !== ps.banner && this.bannerRef.current) this.bannerRef.current.animate([{ transform: 'translateY(-140%)', opacity: 0 }, { transform: 'translateY(6px)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 550, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (S.sheet && !ps.sheet && this.sheetRef.current) this.sheetRef.current.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (S.wo && !ps.wo && this.woRef.current) this.woRef.current.animate([{ clipPath: 'circle(0% at 50% 85%)' }, { clipPath: 'circle(150% at 50% 85%)' }], { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)' });
+    if (S.popup && S.popup !== ps.popup) requestAnimationFrame(() => this.celebrate());
+    if (S.notifs.filter(n => n.unread).length > ps.notifs.filter(n => n.unread).length && this.badgeRef.current) this.badgeRef.current.animate([{ transform: 'scale(0.4)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  celebrate() {
+    const p = this.popRef.current, c = this.confRef.current;
+    if (p) p.animate([{ transform: 'scale(.6) translateY(30px)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: .65 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (!c) return; c.innerHTML = '';
+    const cols = ['#E9603A', '#2A63C1', '#FFB89C', '#3B93FF', '#ffffff', '#1C7F52'];
+    for (let i = 0; i < 46; i++) {
+      const s = document.createElement('span'), sz = 6 + Math.random() * 7;
+      s.style.cssText = 'position:absolute;left:50%;top:42%;width:' + sz + 'px;height:' + (sz * (Math.random() > .5 ? 1 : 2.2)) + 'px;background:' + cols[i % cols.length] + ';border-radius:' + (Math.random() > .6 ? '50%' : '2px');
+      c.appendChild(s);
+      const a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 180;
+      s.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: 'translate(' + (Math.cos(a) * r) + 'px,' + (Math.sin(a) * r - 60) + 'px) rotate(' + (Math.random() * 720) + 'deg)', opacity: 1, offset: .55 }, { transform: 'translate(' + (Math.cos(a) * r * 1.1) + 'px,' + (Math.sin(a) * r + 260) + 'px) rotate(' + (Math.random() * 900) + 'deg)', opacity: 0 }], { duration: 1600 + Math.random() * 900, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'forwards' });
+    }
+  }
+
+  seedNotifs() {
+    return [
+      { k: 'ST', color: '#1F2329', title: 'Streak', body: '12 days in a row. Train today to keep it alive. Day 14 earns +100.', time: '2h', unread: true },
+      { k: 'WX', color: '#2A63C1', title: 'Race-day weather · Tokyo', body: 'Early March in Tokyo is usually 6–13°C and dry. We\u2019ll send the real forecast 10 days out.', time: '6h', unread: true },
+      { k: 'HUB', color: '#1C7F52', title: 'Results are live', body: 'Sunday Club 10K: 47:12, 4th overall. New personal best by 38 s.', time: '1d', unread: false },
+      { k: 'PH', color: '#D4532F', title: 'Photos ready', body: '3 new photos from Sunday Club 10K are in your Hub.', time: '1d', unread: false },
+      { k: 'KIT', color: '#8E3A1C', title: 'Race kit', body: 'Time to break in race shoes. Aim for 50–100 km before race day.', time: '2d', unread: false }
+    ];
+  }
+  notify(title, body, k, color) {
+    this.setState(s => ({ banner: { title, body, id: Date.now() }, notifs: [{ k: k || 'CO', color: color || '#2A63C1', title, body, time: 'now', unread: true }].concat(s.notifs).slice(0, 12) }));
+    clearTimeout(this.bT); this.bT = setTimeout(() => { const el = this.bannerRef.current; if (el) el.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-140%)', opacity: 0 }], { duration: 350, easing: 'ease-in', fill: 'forwards' }).onfinish = () => this.setState({ banner: null }); else this.setState({ banner: null }); }, 4200);
+  }
+
+  race() { const d = this.state.d; return d ? d.RACES.find(r => r.id === this.state.raceId) : null; }
+  days() { const r = this.race(); return r && r.date ? Math.max(0, Math.round((new Date(r.date + 'T00:00:00') - this.today()) / 864e5)) : 0; }
+  profile() { return { age: '34', sex: 'Male', weight: '72', weeklyKm: '42', sessions: '6', bestDist: '10K', bestTime: '47:12', longDay: 'Sun', where: 'Both', level: 'Intermediate', notes: '' }; }
+  plan() { const { E } = this.state, r = this.race(); if (!E || !r) return null; if (!this._plan || this._planFor !== r.id) { this._plan = E.fallbackPlan(this.profile(), { ...r, goal: '3:39:00' }, this.days() || 60); this._planFor = r.id; } return this._plan; }
+  streak() { const D = this.state.done; let d = this.today(); if (!D[this.iso(d)]) d = new Date(d.getTime() - 864e5); let n = 0; while (D[this.iso(d)]) { n++; d = new Date(d.getTime() - 864e5); } return n; }
+  points() { return this.state.bonus + Object.values(this.state.done).reduce((a, x) => a + (x.pts || 0), 0) - 12 * 15; }
+  todayLine() { const P = this.plan(), s = P && P.week[(new Date().getDay() + 6) % 7]; return s ? 'Today: ' + s.title + ', ' + s.minutes + ' min. ' + (s.type === 'rest' ? 'Recovery is training too.' : 'Your streak is on the line.') : 'Your plan is ready.'; }
+  loadWx(id) {
+    const d = this.state.d, r = d && d.RACES.find(x => x.id === id); if (!r || this.state.wx[id]) return;
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + r.lat + '&longitude=' + r.lon + '&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=auto')
+      .then(x => x.json()).then(j => this.setState(s => ({ wx: { ...s.wx, [id]: { t: Math.round(j.current.temperature_2m), c: j.current.weather_code, w: Math.round(j.current.wind_speed_10m), hi: Math.round(j.daily.temperature_2m_max[0]), lo: Math.round(j.daily.temperature_2m_min[0]), p: j.daily.precipitation_probability_max[0] } } })))
+      .catch(() => this.setState(s => ({ wx: { ...s.wx, [id]: { err: true } } })));
+  }
+  wxText(c) { return c == null ? '' : c === 0 ? 'Clear' : c <= 3 ? 'Partly cloudy' : c <= 48 ? 'Fog' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : 'Storms'; }
+
+  startWo(s) {
+    clearInterval(this.woT);
+    this.setState({ sheet: null, wo: { s, el: 0, paused: false } });
+    this.woT = setInterval(() => this.setState(st => st.wo && !st.wo.paused ? { wo: { ...st.wo, el: st.wo.el + 1 } } : null), 1000);
+  }
+  finishWo() {
+    const S = this.state, s = S.wo.s, k = this.iso(this.today()); clearInterval(this.woT);
+    const before = this.streak(), base = (S.E && S.E.POINTS[s.type]) || 15;
+    const done = { ...S.done, [k]: { pts: base } };
+    this.setState({ done, wo: null }, () => {
+      const st = this.streak(), bonus = Math.min(st * 2, 20) + ([7, 14, 30, 60, 100].includes(st) ? 100 : 0);
+      this.setState({ done: { ...this.state.done, [k]: { pts: base + bonus } }, popup: { big: String(st), kicker: [14, 30, 60, 100].includes(st) ? st + '-day milestone' : 'Session complete', title: st > before ? 'Streak extended to ' + st + ' days' : s.title + ' done', sub: 'Logged ' + s.title.toLowerCase() + '. Every day stacked is a minute off race day.', pts: '+' + (base + bonus) + ' pts' } });
+      setTimeout(() => this.notify('Streak saved', st + ' days in a row. Tomorrow keeps it going.', 'ST', '#1F2329'), 2600);
+    });
+  }
+
+  async ask(text) {
+    const S = this.state; text = (text || S.chatIn).trim(); if (!text || S.busy) return;
+    const chat = S.chat.concat({ role: 'you', text }); this.setState({ chat, chatIn: '', busy: true });
+    let reply;
+    try { if (!window.claude || !window.claude.complete) throw 0; const r = this.race();
+      reply = await window.claude.complete({ max_tokens: 400, system: 'You are a warm, specific endurance coach inside the Riged app. Under 80 words. Athlete: 34, 10K PB 47:12, 42 km/week, racing ' + (r && r.name) + ' in ' + this.days() + ' days, goal 3:39. Today: ' + this.todayLine(), messages: chat.slice(-6).filter((m, i) => !(i === 0 && m.role !== 'you')).map(m => ({ role: m.role === 'you' ? 'user' : 'assistant', content: m.text })) });
+    } catch (e) { reply = 'I can\u2019t reach the coaching service right now. Stick with today\u2019s session and ask me again shortly.'; }
+    this.setState(s => ({ chat: s.chat.concat({ role: 'coach', text: reply }), busy: false }));
+  }
+
+  renderVals() {
+    const S = this.state, plat = (this.props.platform ?? 'ios'), isIOS = plat !== 'android';
+    const mode = (S.w < 400 && S.h < 520) ? 'cover' : S.w >= 640 ? 'wide' : 'phone';
+    const r = this.race(), P = this.plan(), E = S.E, dayIdx = (new Date().getDay() + 6) % 7;
+    const name = (S.user && S.user.name) || 'Alex Moreno', first = name.split(' ')[0];
+    const days = this.days(), fmtD = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const hero = { days: days || '—', race: r ? r.name : 'your race', date: r && r.date ? fmtD(r.date) : '', proj: '3:42:10', goal: '3:39' };
+    const st = this.streak(), pts = this.points();
+    let li = 0; const LV = E ? E.LEVELS : [[0, 'Rookie'], [300, 'Contender'], [1000, 'Racer'], [2500, 'Finisher'], [5000, 'Legend']]; LV.forEach((l, i) => { if (pts >= l[0]) li = i; });
+    const nx = LV[li + 1], mile = [7, 14, 30, 60, 100].find(m => m > st);
+    const ring = { streak: st, points: pts.toLocaleString(), level: LV[li][1], off: S.ringOn ? String(226 - 226 * Math.min(1, st / (mile || 100))) : '226', next: mile ? (mile - st) + ' more days to the ' + mile + '-day bonus (+100)' : 'Legendary consistency.' };
+    const lvl = { pct: nx ? Math.round((pts - LV[li][0]) / (nx[0] - LV[li][0]) * 100) + '%' : '100%', next: nx ? (nx[0] - pts) + ' pts to ' + nx[1] : 'Top level' };
+    const s = P ? P.week[dayIdx] : { title: 'Loading…', minutes: 0, type: 'easy', outdoor: { desc: '', ex: [] }, indoor: { desc: '', ex: [] } };
+    const v = (S.mode === 'indoor' ? s.indoor : s.outdoor) || { desc: '', ex: [] }, doneToday = !!S.done[this.iso(this.today())];
+    const sp = (E && E.POINTS[s.type]) || 15;
+    const sess = { label: 'Today · ' + (S.mode === 'indoor' ? 'Gym' : 'Outdoor'), title: s.title, meta: s.minutes + ' min · ' + s.type + ' · +' + sp + ' pts', ex3: (v.ex || []).slice(0, 3),
+      btn: doneToday ? 'Done today ✓' : 'Start session', btnBg: doneToday ? '#1C7F52' : 'linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)', start: () => { if (!doneToday) this.startWo(s); }, details: () => this.setState({ sheet: { type: 'session', i: dayIdx } }) };
+    const modes = [['outdoor', 'Outdoor'], ['indoor', 'Gym']].map(([k, l]) => ({ label: l, bg: S.mode === k ? '#fff' : 'transparent', fg: S.mode === k ? '#1F2329' : '#5B606B', onClick: e => { e && e.stopPropagation && e.stopPropagation(); this.setState({ mode: k }); } }));
+    const W = S.wx[S.raceId] || {}, wx = { city: r ? r.city.split(',')[0] : '', temp: W.t != null ? W.t + '°' : W.err ? '—' : '…', cond: W.err ? 'Unavailable' : this.wxText(W.c), hilo: W.hi != null ? 'H ' + W.hi + '° L ' + W.lo + '°' : '', rain: W.p != null ? W.p + '%' : '—', wind: W.w != null ? W.w + ' km/h' : '—', typical: r ? r.temp + '°C · ' + r.cond : '', src: W.t != null ? 'live' : '' };
+    const q = E ? E.QUOTES[S.qi % E.QUOTES.length] : { q: 'No human is limited.', a: 'Eliud Kipchoge' };
+    const km = [8, 12, 0, 10, 6, 14, 22], monday = new Date(this.today().getTime() - dayIdx * 864e5);
+    const bars = km.map((k, i) => { const dn = !!S.done[this.iso(new Date(monday.getTime() + i * 864e5))], isT = i === dayIdx; return { h: (S.ringOn ? Math.max(6, k / 22 * 80) : 4) + 'px', l: 'MTWTFSS'[i], bg: isT ? '#E9603A' : dn ? '#2A63C1' : '#E2DCD8', fg: isT ? '#B23F24' : '#5B606B', w: isT ? 700 : 500 }; });
+    const weekKm = km.filter((k, i) => S.done[this.iso(new Date(monday.getTime() + i * 864e5))]).reduce((a, b) => a + b, 0);
+    const K = S.K; let kitItems = [];
+    if (K) { K.setCtx('mar', []); kitItems = K.ITEMS.filter(it => it.r.includes('mar') && it.p === 'E' && !it.cond && it.t === 'g').slice(0, 18); }
+    const packed = kitItems.filter(it => S.kit[it.n]).length, nextK = kitItems.find(it => !S.kit[it.n]);
+    const kitP = { label: packed + ' / ' + kitItems.length + ' packed', pct: (kitItems.length ? Math.round(packed / kitItems.length * 100) : 0) + '%', next: nextK ? 'Next: ' + nextK.n : 'All essentials packed.' };
+    const kitRows = kitItems.map(it => { const on = !!S.kit[it.n]; let qq = ''; try { qq = it.q ? ' · ' + it.q(4.5) : ''; } catch (e) {} return { n: it.n, c: it.c + qq, mark: on ? '✓' : '', cb: on ? '#E9603A' : '#fff', bd: on ? '#E9603A' : '#CFC8C3', bg: on ? '#FBF8F6' : '#F6F3F1', fg: on ? '#8A8F99' : '#1F2329', deco: on ? 'line-through' : 'none', onClick: () => this.setState({ kit: { ...S.kit, [it.n]: !on } }) }; });
+    const mo = new Date(), dim = new Date(mo.getFullYear(), mo.getMonth() + 1, 0).getDate(), cDone = Math.round(150 * mo.getDate() / dim * 0.92);
+    const chal = { name: mo.toLocaleDateString('en-GB', { month: 'long' }) + ' 150 km', done: cDone, goal: 150, pct: (S.ringOn ? Math.round(cDone / 150 * 100) : 0) + '%', left: (dim - mo.getDate()) + ' days left' };
+    const tabs = this.TABS.map(([k, label, d]) => { const on = S.tab === k; return { label, d, fg: on ? '#2A63C1' : '#8A8F99', fgA: on ? '#1F4F9F' : '#3A3F48', pill: on ? '#C9DBF7' : 'transparent', fw: on ? 700 : 500, railBg: on ? 'rgba(255,255,255,0.18)' : 'transparent', onClick: () => this.setState({ tab: k, sheet: null }) }; });
+    const ti = this.TABS.findIndex(t => t[0] === S.tab);
+    const ind = { w: 'calc((100% - 16px) / 5 * 0.5)', l: 'calc(8px + (100% - 16px) / 5 * ' + ti + ' + (100% - 16px) / 5 * 0.25)' };
+    const TITLES = { today: ['Morning, ' + first, 'Today'], train: ['Week ' + 3 + ' · Base', 'Your plan'], races: ['139 races worldwide', 'Races'], hub: ['Results & photos', 'Race Hub'], me: [ring.level + ' level', 'Profile'] };
+    const hrs = new Date().getHours(), greet = hrs < 12 ? 'Morning' : hrs < 18 ? 'Afternoon' : 'Evening'; TITLES.today[0] = greet + ', ' + first;
+
+    let acc = 0; const phases = P ? P.phases.map((p, i) => { const from = acc + 1; acc += p.weeks; const cur = i === 0; return { name: p.name, focus: p.focus, tag: 'Wk ' + from + '–' + acc, bg: cur ? '#2A63C1' : '#fff', fg: cur ? '#fff' : '#1F2329', bd: cur ? '#2A63C1' : '#EDE8E5' }; }) : [];
+    const weekRows = P ? P.week.map((w, i) => { const dn = !!S.done[this.iso(new Date(monday.getTime() + i * 864e5))], isT = i === dayIdx; return { day: w.day, title: w.title, meta: w.minutes + ' min · ' + w.type, dot: dn ? '#1C7F52' : isT ? '#E9603A' : '#E2DCD8', mark: dn ? '✓' : isT ? '•' : '', bg: isT ? '#FFF8F5' : '#fff', dayFg: isT ? '#B23F24' : '#5B606B', onClick: () => this.setState({ sheet: { type: 'session', i } }) }; }) : [];
+    const weekDone = Object.keys(S.done).filter(k => k >= this.iso(monday)).length + ' of 7 done';
+
+    const CH = ['All', '5K', '10K', 'Half Marathon', 'Marathon', 'Ultra', 'Backyard Ultra', 'IRONMAN 70.3', 'IRONMAN 140.6', 'HYROX'], CL = { 'Half Marathon': 'Half', 'Backyard Ultra': 'Backyard', 'IRONMAN 70.3': '70.3', 'IRONMAN 140.6': '140.6' };
+    const raceChips = CH.map(c => { const on = S.raceCat === c; return { label: CL[c] || c, bg: on ? '#2A63C1' : '#fff', fg: on ? '#fff' : '#1F2329', bd: on ? '#2A63C1' : '#E2DCD8', onClick: () => this.setState({ raceCat: c }) }; });
+    const qq = S.raceQ.trim().toLowerCase(), tIso = this.iso(this.today());
+    const rl = S.d ? S.d.RACES.filter(x => (S.raceCat === 'All' || x.cat === S.raceCat) && (!qq || (x.name + ' ' + x.city + ' ' + x.country).toLowerCase().includes(qq))).sort((a, b) => (a.date && a.date >= tIso ? a.date : '9999').localeCompare(b.date && b.date >= tIso ? b.date : '9999')) : [];
+    const raceRows = rl.slice(0, 30).map(x => { const dd = x.date ? new Date(x.date + 'T12:00:00') : null, mine = x.id === S.raceId; return { name: x.name, place: [x.city, x.country].filter(Boolean).join(', '), cat: x.cat, d: dd ? dd.getDate() : '—', m: dd ? dd.toLocaleDateString('en-GB', { month: 'short' }) : 'TBC', tile: mine ? '#E9603A' : '#2A63C1', bd: mine ? '#E9603A' : '#EDE8E5', onClick: () => { this.setState({ sheet: { type: 'race', id: x.id } }); this.loadWx(x.id); } }; });
+
+    const hubTabs = [['races', 'My races'], ['board', 'Leaderboard'], ['photos', 'Photos']].map(([k, l]) => ({ label: l, bg: S.hubTab === k ? '#fff' : 'transparent', fg: S.hubTab === k ? '#1F2329' : '#5B606B', onClick: () => this.setState({ hubTab: k }) }));
+    const LB = [['Priya S.', 'F 30–34', '41:05'], ['Tom W.', 'M 25–29', '42:48'], ['Mei L.', 'F 35–39', '44:30'], [name + ' · you', 'M 30–34', '47:12', 1], ['Diego R.', 'M 40–44', '48:01'], ['Hana K.', 'F 25–29', '49:37'], ['Sam O.', 'X 30–34', '51:20']];
+    const podium = [LB[1], LB[0], LB[2]].map((x, i) => ({ pos: ['2nd', '1st', '3rd'][i], name: x[0], t: x[2], bg: ['#2A63C1', '#E9603A', '#1F2329'][i], h: ['132px', '160px', '116px'][i] }));
+    const board = LB.slice(3).map((x, i) => ({ pos: i + 4, name: x[0], cat: x[1], t: x[2], bg: x[3] ? '#FFF4E8' : '#fff' }));
+
+    const CN = [['apple', 'Apple Health', 'AH', '#1F2329', 'Workouts, HR, HRV, sleep'], ['garmin', 'Garmin Connect', 'G', '#1F5FC9', 'Activities, laps, recovery'], ['whoop', 'WHOOP', 'W', '#3A3F48', 'Recovery, strain, sleep'], ['coros', 'COROS', 'C', '#B23F24', 'Activities, training load'], ['nrc', 'Nike Run Club', 'N', '#5B606B', 'Via Apple Health / Health Connect'], ['strava', 'Strava', 'S', '#E9603A', 'View only, never used by AI']];
+    const sw = on => ({ track: on ? '#2A63C1' : '#DCD6D2', just: on ? 'flex-end' : 'flex-start' });
+    const conns = CN.map(([k, n, ini, color, sub]) => ({ name: n, ini, color, sub, ...sw(S.conns[k]), onClick: () => { const on = !S.conns[k]; this.setState({ conns: { ...S.conns, [k]: on } }); if (on) this.notify(n + ' connected', 'Syncing your history. Your paces update in a few minutes.', ini, color); } }));
+    const PR = [['morning', 'Morning session', 'Today\u2019s workout at 06:30'], ['streak', 'Streak saver', 'Evening nudge if you haven\u2019t trained'], ['weather', 'Race-day weather', 'Forecast from 10 days out'], ['results', 'Results & photos', 'When your race posts them'], ['coach', 'Coach updates', 'When your plan changes']];
+    const prefs = PR.map(([k, n, sub]) => ({ name: n, sub, ...sw(S.prefs[k]), onClick: () => this.setState({ prefs: { ...S.prefs, [k]: !S.prefs[k] } }) }));
+    const BD = [['10K', 'First 10K', '#2A63C1', 1], ['7', '7-day streak', '#E9603A', 1], ['PB', 'New PB', '#1C7F52', 1], ['5AM', 'Early bird', '#D4532F', 1], ['14', '14-day streak', '#E9603A', st >= 14], ['HL', 'Hill grinder', '#1B428F', 1], ['42', 'Marathoner', '#1F2329', 0], ['30', '30-day streak', '#E9603A', 0]];
+    const badges = BD.map(([k, label, bg, on]) => ({ k, label, bg: on ? bg : '#CFC8C3', op: on ? 1 : 0.55 }));
+
+    const sh = S.sheet, shS = sh && sh.type === 'session' && P ? P.week[sh.i] : null;
+    let shv = {};
+    if (shS) { const vv = (S.mode === 'indoor' ? shS.indoor : shS.outdoor) || {}, isT = sh.i === dayIdx; shv = { when: (isT ? 'Today' : shS.day) + ' · ' + (S.mode === 'indoor' ? 'Gym / indoor' : 'Outdoor'), title: shS.title, meta: shS.minutes + ' min · ' + shS.type + ' · +' + ((E && E.POINTS[shS.type]) || 15) + ' pts', desc: vv.desc, ex: (vv.ex || []).map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t })), btn: isT ? (doneToday ? 'Done today ✓' : 'Start session') : 'Unlocks ' + shS.day, btnBg: isT && !doneToday ? 'linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)' : '#B9C3D3', start: () => { if (isT && !doneToday) this.startWo(shS); } }; }
+    const rx = sh && sh.type === 'race' && S.d ? S.d.RACES.find(x => x.id === sh.id) : null;
+    let rs = {};
+    if (rx) { const w2 = S.wx[rx.id] || {}, dd = rx.date ? Math.round((new Date(rx.date + 'T00:00:00') - this.today()) / 864e5) : null, mine = rx.id === S.raceId;
+      rs = { kicker: rx.cat + (rx.series ? ' · ' + rx.series : ''), name: rx.name, place: [rx.city, rx.country].filter(Boolean).join(', '), facts: [['Date', rx.date ? fmtD(rx.date) + (dd >= 0 ? ' · ' + dd + 'd' : '') : rx.window], ['Start', rx.start || '—'], ['Terrain', rx.terrain || '—'], ['Elevation', rx.elev || '—'], ['Cutoff', rx.cutoff || '—'], ['Typical', (rx.temp ? rx.temp + '°C · ' : '') + (rx.cond || '')]].map(([k, v]) => ({ k, v })),
+        wx: w2.t != null ? 'Right now in ' + rx.city.split(',')[0] + ': ' + w2.t + '°C, ' + this.wxText(w2.c).toLowerCase() + ', rain ' + w2.p + '%, wind ' + w2.w + ' km/h.' : w2.err ? 'Live weather unavailable.' : 'Loading today\u2019s weather…',
+        trainLbl: mine ? 'Training for this ✓' : 'Train for this race', train: () => { if (mine) return; this._plan = null; this.setState({ raceId: rx.id, sheet: null, tab: 'today' }); this.notify('New goal set', 'Your plan now builds to ' + rx.name + '. Let\u2019s go.', 'GO', '#E9603A'); } }; }
+
+    const unread = S.notifs.filter(n => n.unread).length;
+    const notifs = S.notifs.map(n => ({ ...n, bg: n.unread ? '#F3F7FE' : '#F6F3F1' }));
+    let wov = {};
+    if (S.wo) { const ws = S.wo.s, tot = Math.max(60, ws.minutes * 60), el = S.wo.el, exs = ((S.mode === 'indoor' ? ws.indoor : ws.outdoor) || {}).ex || [ws.title], idx = Math.min(exs.length - 1, Math.floor(el / Math.max(20, tot / exs.length))), mm = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+      wov = { label: S.wo.paused ? 'Paused' : 'Live · ' + (S.mode === 'indoor' ? 'Gym' : 'Outdoor'), title: ws.title, time: mm(el), left: mm(Math.max(0, tot - el)) + ' left', off: String(553 - 553 * Math.min(1, el / tot)), stepN: 'Step ' + (idx + 1) + ' of ' + exs.length, step: exs[idx], dist: (el / 312).toFixed(2), pace: '5:12', hr: String(128 + Math.round(18 * Math.min(1, el / 240)) + Math.round(Math.sin(el / 3) * 3)), pauseLbl: S.wo.paused ? 'Resume' : 'Pause',
+        pause: () => this.setState({ wo: { ...S.wo, paused: !S.wo.paused } }), finish: () => this.finishWo() }; }
+    const coverSess = S.wo ? { label: 'Live', title: S.wo.s.title, big: wov.time, btn: 'Finish', btnBg: '#E9603A', onClick: () => this.finishWo() } : { label: 'Today · ' + s.minutes + ' min', title: s.title, big: '+' + sp + ' pts', btn: doneToday ? 'Done ✓' : 'Start', btnBg: doneToday ? '#1C7F52' : '#E9603A', onClick: () => { if (!doneToday) this.startWo(s); } };
+
+    return { rootRef: this.rootRef, scrollRef: this.scrollRef, splashRef: this.splashRef, markRef: this.markRef, wordRef: this.wordRef, tagRef: this.tagRef, bannerRef: this.bannerRef, sheetRef: this.sheetRef, popRef: this.popRef, confRef: this.confRef, woRef: this.woRef, ridgeA: this.ridgeA, ridgeB: this.ridgeB, daysRef: this.daysRef, streakRef: this.streakRef, badgeRef: this.badgeRef, quoteRef: this.quoteRef,
+      isCover: mode === 'cover', notCover: mode !== 'cover', showRail: mode === 'wide', showTabs: mode === 'phone', isIOS, isAndroid: !isIOS, splash: S.splash,
+      clock: S.now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }), kicker: TITLES[S.tab][0], title: TITLES[S.tab][1], initial: first.charAt(0).toUpperCase(), userName: name,
+      unread, unreadDisp: unread ? 'flex' : 'none', openNotifs: () => this.setState({ sheet: { type: 'notifs' } }), goMe: () => this.setState({ tab: 'me' }), goTrain: () => this.setState({ tab: 'train' }),
+      tToday: S.tab === 'today', tTrain: S.tab === 'train', tRaces: S.tab === 'races', tHub: S.tab === 'hub', tMe: S.tab === 'me',
+      hero, ring, lvl, sess, modes, wx, quote: q, nextQuote: () => { this.setState({ qi: S.qi + 1 }); if (this.quoteRef.current) this.quoteRef.current.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' }); },
+      bars, weekKm, kitP, kitRows, openKit: () => this.setState({ sheet: { type: 'kit' } }), chal, tabs, ind,
+      phases, weekRows, weekDone,
+      chat: S.chat.map(c => ({ text: c.text, align: c.role === 'you' ? 'flex-end' : 'flex-start', bg: c.role === 'you' ? '#2A63C1' : '#F4EFEC', fg: c.role === 'you' ? '#fff' : '#1F2329' })).concat(S.busy ? [{ text: 'Coach is typing…', align: 'flex-start', bg: '#F4EFEC', fg: '#5B606B' }] : []),
+      prompts: ['Swap today for the gym', 'I slept badly', 'Race-week fuel plan'].map(l => ({ label: l, onClick: () => this.ask(l) })), chatIn: S.chatIn, onChatIn: e => this.setState({ chatIn: e.target.value }), onChatKey: e => { if (e.key === 'Enter') this.ask(); }, send: () => this.ask(), sendLbl: S.busy ? '…' : '↑',
+      raceQ: S.raceQ, onRaceQ: e => this.setState({ raceQ: e.target.value }), raceChips, raceRows, raceCount: rl.length + ' races' + (rl.length > 30 ? ' · showing next 30' : ''),
+      hubTabs, hRaces: S.hubTab === 'races', hBoard: S.hubTab === 'board', hPhotos: S.hubTab === 'photos', podium, board,
+      conns, prefs, badges, testNotif: () => this.notify('Streak saver', '2 hours left to keep your ' + st + '-day streak. A 20-minute shakeout counts.', 'ST', '#1F2329'),
+      sheetOpen: !!sh, closeSheet: () => this.setState({ sheet: null }), shSession: !!shS, shRace: !!rx, shKit: !!(sh && sh.type === 'kit'), shNotifs: !!(sh && sh.type === 'notifs'), sh: shv, rs,
+      notifs, readAll: () => this.setState({ notifs: S.notifs.map(n => ({ ...n, unread: false })) }),
+      bannerShow: !!S.banner, bn: S.banner || {}, bannerTop: mode === 'cover' ? '8px' : isIOS ? '50px' : '36px', onBanner: () => this.setState({ banner: null, sheet: { type: 'notifs' } }),
+      woShow: !!S.wo && mode !== 'cover', wo: wov, woPad: isIOS ? '70px 24px 44px' : '48px 24px 32px', coverSess,
+      popShow: !!S.popup, pop: S.popup || {}, closePop: () => this.setState({ popup: null }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runs · Share card studio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Anton&amp;family=Bebas+Neue&amp;family=Archivo+Black&amp;family=Instrument+Serif:ital@0;1&amp;family=Press+Start+2P&amp;family=Space+Grotesk:wght@700&amp;family=Oswald:wght@700&amp;family=DM+Serif+Display&amp;family=Permanent+Marker&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1F2329;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F;text-decoration:underline}
+*{box-sizing:border-box}
+input,select,textarea{min-width:0;max-width:100%;text-overflow:ellipsis}
+label{min-width:0}
+input::placeholder{color:#8A8F99}
+input,select,button{font-family:inherit}
+button:focus-visible,label:focus-within,input:focus-visible,select:focus-visible{outline:2px solid #2A63C1;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#fff">
+
+  <header data-screen-label="Runs header" style="position:relative;height:440px;background:#2A63C1;overflow:hidden">
+    <canvas ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.8) 60%,#fff 100%);pointer-events:none"></div>
+    <div style="position:relative;z-index:30"><dc-import name="Site Header" active="runs" hint-size="100%,84px"></dc-import></div>
+  </header>
+
+  <section style="position:relative;z-index:2;margin-top:-190px;text-align:center;padding:0 24px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">Runs · Indoor and outdoor</div>
+    <h1 style="margin:14px auto 0;max-width:960px;font-size:clamp(40px,6vw,68px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;text-wrap:balance">Turn your run into a share card</h1>
+    <p style="margin:16px auto 0;max-width:640px;font-size:19px;line-height:1.5;color:#3A3F48;text-wrap:pretty">Enter your stats, pick one of 36 styles, add your own photo, then save a still for your feed or an animated video for Stories.</p>
+  </section>
+
+  <main style="max-width:1280px;margin:0 auto;padding:48px 32px 96px;display:grid;gap:20px">
+
+    <section data-screen-label="Your run" style="border:1px solid #E9E4E1;border-radius:24px;padding:28px;display:grid;gap:22px;background:#fff">
+      <div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between">
+        <div style="display:grid;gap:10px">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Your run</div>
+          <div style="display:flex;gap:4px;background:#F4EFEC;padding:5px;border-radius:999px">
+            <sc-for list="{{ modes }}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}" style="font-size:15px;font-weight:500;padding:10px 20px;border-radius:999px;border:none;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;background:#F4EFEC;padding:5px;border-radius:999px">
+          <sc-for list="{{ units }}" as="o" hint-placeholder-count="2">
+            <button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}" style="font-size:15px;font-weight:500;padding:10px 20px;border-radius:999px;border:none;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+        <label style="display:grid;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Title
+          <input type="text" value="{{ inp.title }}" onChange="{{ onTitle }}" placeholder="{{ titlePh }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:17px;color:#1F2329;font-family:'Geist',sans-serif;letter-spacing:0;text-transform:none">
+        </label>
+        <label style="display:grid;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Date
+          <input type="date" value="{{ inp.date }}" onChange="{{ onDate }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:17px;color:#1F2329;font-family:'Geist',sans-serif;letter-spacing:0;text-transform:none">
+        </label>
+        <label style="display:grid;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">{{ placeLabel }}
+          <input type="text" value="{{ inp.place }}" onChange="{{ onPlace }}" placeholder="{{ placePh }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:17px;color:#1F2329;font-family:'Geist',sans-serif;letter-spacing:0;text-transform:none">
+        </label>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">
+        <sc-for list="{{ fields }}" as="f" hint-placeholder-count="7">
+          <div style="border:1px solid #E9E4E1;border-radius:18px;padding:14px 14px 12px;display:grid;gap:8px;background:{{ f.cardBg }}">
+            <label style="display:grid;gap:8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">{{ f.label }}
+              <span style="display:flex;align-items:center;gap:8px">
+                <input type="text" inputMode="{{ f.im }}" value="{{ f.value }}" onChange="{{ f.onInput }}" placeholder="{{ f.ph }}" style="width:100%;height:44px;padding:0 12px;border-radius:10px;border:1px solid #E2DCD8;background:#fff;font-size:20px;font-weight:600;color:#1F2329;font-family:'Geist',sans-serif;letter-spacing:-0.01em;text-transform:none;font-variant-numeric:tabular-nums">
+                <span style="font-size:12px;color:#5B606B;white-space:nowrap">{{ f.unit }}</span>
+              </span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#3A3F48;cursor:pointer">
+              <input type="checkbox" checked="{{ f.shown }}" onChange="{{ f.onShow }}" style="width:18px;height:18px;accent-color:#2A63C1;margin:0">Show on card
+            </label>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:14px;line-height:1.5;color:#5B606B">{{ paceNote }}</div>
+
+      <sc-if value="{{ outdoor }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-top:18px;border-top:1px solid #F1ECE9">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Route</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ shapes }}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}" style="font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+            </sc-for>
+            <button type="button" onClick="{{ shuffle }}" style="font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid #E2DCD8;background:#fff;color:#1F2329">Shuffle route ↻</button>
+          </div>
+          <label style="font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;background:#EEF3FC;color:#1F4F9F;position:relative">Import GPX file
+            <input class="sr" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" onChange="{{ onGpx }}">
+          </label>
+          <span style="font-size:14px;color:#3A3F48">{{ gpxNote }}</span>
+          <sc-if value="{{ hasGpx }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ clearGpx }}" style="font-size:14px;padding:9px 14px;border-radius:999px;cursor:pointer;border:1px solid #E2DCD8;background:#fff;color:#5B606B">Remove GPX</button>
+          </sc-if>
+        </div>
+      </sc-if>
+    </section>
+
+    <section data-screen-label="Studio" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+
+      <div style="flex:1 1 380px;max-width:480px;min-width:0;border:1px solid #E9E4E1;border-radius:24px;padding:22px;display:grid;gap:18px;background:#fff">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+          <div>
+            <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Style {{ styleNo }} of {{ styleCount }}</div>
+            <div style="margin-top:4px;font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ styleName }}</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" onClick="{{ prevStyle }}" aria-label="Previous style" style="width:40px;height:40px;border-radius:50%;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:18px;color:#1F2329">←</button>
+            <button type="button" onClick="{{ nextStyle }}" aria-label="Next style" style="width:40px;height:40px;border-radius:50%;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:18px;color:#1F2329">→</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:4px;background:#F4EFEC;padding:5px;border-radius:999px;flex-wrap:wrap">
+          <sc-for list="{{ fmts }}" as="o" hint-placeholder-count="3">
+            <button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}" style="flex:1;font-size:14px;font-weight:500;padding:9px 12px;border-radius:999px;border:none;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }};white-space:nowrap">{{ o.label }}</button>
+          </sc-for>
+        </div>
+
+        <div style="border-radius:18px;overflow:hidden;background:{{ prevBg }};box-shadow:0 18px 40px rgba(20,30,60,0.14);display:flex;justify-content:center">
+          <canvas ref="{{ prevRef }}" role="img" aria-label="{{ prevLabel }}" style="display:block;width:100%;max-height:760px;object-fit:contain;height:auto"></canvas>
+        </div>
+
+        <div style="display:grid;gap:10px">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Background</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <sc-for list="{{ bgs }}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}" style="font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+            </sc-for>
+            <label style="font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;background:#EEF3FC;color:#1F4F9F;position:relative">{{ photoBtn }}
+              <input class="sr" type="file" accept="image/*" onChange="{{ onPhoto }}">
+            </label>
+          </div>
+          <sc-if value="{{ showInk }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:8px;align-items:center;font-size:14px;color:#3A3F48">Text colour
+              <sc-for list="{{ inks }}" as="o" hint-placeholder-count="2">
+                <button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}" style="font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="display:grid;gap:10px">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Accent</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <button type="button" onClick="{{ resetAccent }}" aria-pressed="{{ accDefOn }}" style="font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer;border:1.5px solid {{ accDefBd }};background:#fff;color:#1F2329">Style default</button>
+            <sc-for list="{{ accents }}" as="a" hint-placeholder-count="10">
+              <button type="button" onClick="{{ a.onClick }}" aria-label="{{ a.label }}" aria-pressed="{{ a.on }}" style="width:32px;height:32px;border-radius:50%;cursor:pointer;background:{{ a.c }};border:3px solid {{ a.ring }};box-shadow:0 0 0 1px #CFC8C3"></button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:16px;border-top:1px solid #F1ECE9">
+          <button type="button" onClick="{{ play }}" style="height:46px;padding:0 20px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px;font-weight:600;color:#1F2329">{{ playLabel }}</button>
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#3A3F48">Length
+            <select value="{{ dur }}" onChange="{{ onDur }}" style="height:46px;padding:0 12px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329">
+              <option value="4">4 s</option>
+              <option value="6">6 s</option>
+              <option value="8">8 s</option>
+              <option value="12">12 s</option>
+            </select>
+          </label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" onClick="{{ savePng }}" style="flex:1 1 140px;height:50px;padding:0 20px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">Save image</button>
+          <button type="button" onClick="{{ record }}" disabled="{{ recBusy }}" style="flex:1 1 140px;height:50px;padding:0 20px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-weight:600;color:#fff;background:{{ recBg }}">{{ recLabel }}</button>
+          <sc-if value="{{ canShare }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ share }}" style="flex:1 1 100px;height:50px;padding:0 20px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px;font-weight:600;color:#1F2329">Share</button>
+          </sc-if>
+        </div>
+        <div aria-live="polite" style="font-size:14px;line-height:1.5;color:#5B606B;min-height:21px">{{ msg }}</div>
+      </div>
+
+      <div style="flex:999 1 480px;min-width:0;border:1px solid #E9E4E1;border-radius:24px;padding:22px;display:grid;gap:16px;background:#FBF8F6">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+          <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Pick a style <span style="font-family:'Geist Mono',monospace;font-size:13px;font-weight:400;color:#5B606B">{{ shownCount }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ tags }}" as="t" hint-placeholder-count="7">
+              <button type="button" onClick="{{ t.onClick }}" aria-pressed="{{ t.on }}" style="font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px;max-height:1060px;overflow:auto;padding:4px">
+          <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="12">
+            <button type="button" onClick="{{ g.onClick }}" aria-pressed="{{ g.on }}" style="display:grid;gap:8px;padding:6px 6px 10px;border-radius:16px;cursor:pointer;background:#fff;border:2px solid {{ g.bd }};text-align:left">
+              <canvas ref="{{ g.ref }}" aria-hidden="true" style="display:block;width:100%;height:auto;border-radius:10px;background:{{ g.cbg }}"></canvas>
+              <span style="font-size:13px;font-weight:600;color:#1F2329;padding:0 4px">{{ g.name }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <div style="font-size:14px;line-height:1.6;color:#5B606B;max-width:80ch">Pace fills itself in from distance and time, or type your own. Without a GPX file the outdoor route is a drawn shape, so import your watch's GPX export for the real line and elevation. Indoor runs show a track instead of a route. Transparent cards save as PNG stickers you can lay over any photo; videos use the style's own background. Photos stay in your browser and are never uploaded.</div>
+  </main>
+
+  <footer style="background:#173C86;color:#fff">
+    <div style="max-width:1280px;margin:0 auto;padding:40px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+      <div style="display:flex;align-items:center;gap:8px"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true" style="display:block"><rect width="36" height="36" rx="11" fill="#fff"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#2A63C1"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#2A63C1"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg><span style="font-size:24px;font-weight:700;letter-spacing:-0.045em;transform:skewX(-8deg);display:inline-block">Riged</span></div>
+      <a href="Race Atlas.dc.html#atlas" style="color:#fff;font-size:15px">← Back to the Race Atlas</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  heroRef = React.createRef();
+  prevRef = React.createRef();
+  KEY = 'riged.runs.v1';
+  thumbs = {};
+  thumbRefs = {};
+  state = {
+    M: null,
+    inp: { mode: 'outdoor', unit: 'km', title: 'Sunday Long Run', date: new Date().toISOString().slice(0, 10), place: '', dist: '10.02', time: '52:14', pace: '', cad: '172', hr: '152', elev: '84', cal: '642', seed: 7, shape: 'loop', show: { dist: true, pace: true, time: true, elev: true, hr: true, cad: true, cal: true } },
+    style: 'classic', fmt: 'story', bg: 'style', ink: '#FFFFFF', accent: null, tag: 'all', dur: 6,
+    playing: false, recording: false, msg: '', gpxName: '', photoName: '', fonts: false
+  };
+
+  componentDidMount() {
+    const base = document.baseURI;
+    try { const s = JSON.parse(localStorage.getItem(this.KEY) || 'null'); if (s && s.inp) { const bg = s.bg === 'photo' ? 'style' : (s.bg || 'style'); this.setState({ inp: { ...this.state.inp, ...s.inp, show: { ...this.state.inp.show, ...(s.inp.show || {}) } }, style: s.style || 'classic', fmt: s.fmt || 'story', bg, ink: s.ink || '#FFFFFF', accent: s.accent || null, dur: s.dur || 6 }); } } catch (e) {}
+    import(new URL('./runs-styles.js', base).href).then(M => {
+      this.setState({ M });
+      Promise.all(M.FONTS.map(([f, w]) => document.fonts.load(`${w} 40px "${f}"`).catch(() => null))).then(() => { this.thumbKey = null; this.setState({ fonts: true }); });
+      document.fonts.ready.then(() => { this.thumbKey = null; this.queue(); });
+    }).catch(e => { console.error('runs', e); this.setState({ msg: 'The styles could not load. Reload the page to try again.' }); });
+    import(new URL('./scenes.js', base).href).then(sc => { if (this.heroRef.current) this.stopHero = sc.mountHero(this.heroRef.current); }).catch(() => {});
+    try { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { this.dl = d; }).catch(() => {}); } catch (e) {}
+    this.queue();
+  }
+  componentWillUnmount() { this.stopHero && this.stopHero(); cancelAnimationFrame(this.raf); cancelAnimationFrame(this.raf2); if (this.photoUrl) URL.revokeObjectURL(this.photoUrl); }
+  componentDidUpdate() { this.queue(); }
+
+  save(p) { const s = { ...this.state, ...p }; try { localStorage.setItem(this.KEY, JSON.stringify({ inp: s.inp, style: s.style, fmt: s.fmt, bg: s.bg, ink: s.ink, accent: s.accent, dur: s.dur })); } catch (e) {} }
+  set(p) { this.setState(p); this.save(p); }
+  setInp(p) { const inp = { ...this.state.inp, ...p }; this.set({ inp }); }
+  flash(msg, ms) { this.setState({ msg }); clearTimeout(this.mt); if (ms !== 0) this.mt = setTimeout(() => this.setState({ msg: '' }), ms || 3200); }
+
+  queue() { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => this.drawAll()); }
+  st() { const M = this.state.M; return M.STYLES.find(s => s.id === this.state.style) || M.STYLES[0]; }
+  data() { return this.state.M.buildRun(this.state.inp, this.state.inp.mode === 'outdoor' ? this.gpx : null); }
+  T(st, F, bgo) {
+    const S = this.state, bg = bgo || S.bg, own = bg === 'style' || (bg === 'photo' && !this.photo), ink = own ? st.ink : S.ink;
+    const n = parseInt(ink.slice(1), 16), rgb = [n >> 16 & 255, n >> 8 & 255, n & 255].join(',');
+    return { W: F.W, H: F.H, k: Math.min(1, F.H / 1350), bg: own ? 'style' : bg, photo: this.photo, ink, inkDark: ink !== '#FFFFFF', sub: `rgba(${rgb},0.72)`, acc: S.accent || st.acc };
+  }
+  paint(cv, st, A, w, bgo) {
+    if (!cv) return; const M = this.state.M, F = M.FORMATS[this.state.fmt], sc = w / F.W, h = Math.round(F.H * sc);
+    if (cv.width !== w) cv.width = w; if (cv.height !== h) cv.height = h;
+    const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h); c.setTransform(sc, 0, 0, sc, 0, 0);
+    M.render(c, st, A, this.T(st, F, bgo));
+  }
+  drawAll() {
+    const S = this.state, M = S.M; if (!M) return;
+    let D; try { D = this.data(); } catch (e) { console.error(e); return; }
+    if (!this.anim) this.paint(this.prevRef.current, this.st(), M.animate(D, 1), 1080);
+    const key = JSON.stringify([S.inp, S.fmt, S.bg, S.ink, S.accent, S.photoName, S.gpxName, S.fonts, S.tag]);
+    if (key !== this.thumbKey) { this.thumbKey = key; const A = M.animate(D, 1); M.STYLES.forEach(s => { const cv = this.thumbs[s.id]; if (cv && cv.isConnected) this.paint(cv, s, A, 240); }); }
+  }
+  thumbRef(id) { if (!this.thumbRefs[id]) this.thumbRefs[id] = el => { if (el) { if (this.thumbs[id] !== el) { this.thumbs[id] = el; this.thumbKey = null; this.queue(); } } else delete this.thumbs[id]; }; return this.thumbRefs[id]; }
+
+  play(onDone, hold, bgo) {
+    const S = this.state, M = S.M; if (!M) return;
+    cancelAnimationFrame(this.raf2); const st = this.st(), D = this.data(), dur = S.dur * 1000, t0 = performance.now();
+    this.anim = true; this.setState({ playing: true });
+    const loop = () => { const p = (performance.now() - t0) / dur; this.paint(this.prevRef.current, st, M.animate(D, Math.min(1, p)), 1080, bgo);
+      if (p < 1 + (hold || 0) / dur) this.raf2 = requestAnimationFrame(loop); else { this.anim = false; this.setState({ playing: false }); this.queue(); onDone && onDone(); } };
+    loop();
+  }
+  fileName(ext) { const t = (this.state.inp.title || 'run').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return `${t || 'run'}-${this.state.style}-${this.state.fmt}.${ext}`; }
+  async saveBlob(blob, name) {
+    if (this.dl) { try { await this.dl.save({ filename: name, data: blob }); this.flash('Saved ' + name); return; } catch (e) { if (e && e.code === 'declined') { this.flash('Save cancelled.'); return; } if (e && e.code === 'rate_limited') { this.flash('A save is already waiting for your answer.'); return; } } }
+    try { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); this.flash('Saved ' + name); } catch (e) { this.flash('This browser blocked the download.'); }
+  }
+  pngBlob() { return new Promise(res => { const cv = document.createElement('canvas'); this.paint(cv, this.st(), this.state.M.animate(this.data(), 1), 1080); cv.toBlob(b => res(b), 'image/png'); }); }
+  async record() {
+    const cv = this.prevRef.current;
+    if (!cv || !cv.captureStream || !window.MediaRecorder) { this.flash('Video recording is not supported in this browser. Try Chrome, Edge or Safari 17+.', 6000); return; }
+    const types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'], type = types.find(t => { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } }) || '';
+    let rec; const stream = cv.captureStream(30); try { rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 10e6 } : {}); } catch (e) { this.flash('Video recording failed to start.'); return; }
+    const chunks = []; rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); this.setState({ recording: false }); const mp4 = /mp4/.test(type); if (!chunks.length) { this.flash('No video was captured.'); return; } this.saveBlob(new Blob(chunks, { type: mp4 ? 'video/mp4' : 'video/webm' }), this.fileName(mp4 ? 'mp4' : 'webm')); };
+    this.setState({ recording: true }); this.flash('Recording…', 0); rec.start(250);
+    this.play(() => { try { rec.stop(); } catch (e) {} }, 1600, this.state.bg === 'clear' ? 'style' : null);
+  }
+  onGpx(e) {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    f.text().then(t => { const g = this.state.M.parseGPX(t, this.state.inp.unit); this.gpx = g; const p = { mode: 'outdoor' };
+      if (g.dist > 0) p.dist = g.dist.toFixed(2); if (g.sec > 0) { p.time = this.state.M.fmtTime(g.sec); p.pace = ''; } if (g.gain > 0) p.elev = String(Math.round(g.gain)); if (g.date) p.date = g.date;
+      this.setState({ gpxName: f.name }); this.setInp(p); this.flash('Route, distance and elevation read from ' + f.name); })
+      .catch(err => this.flash('Could not read that GPX file: ' + (err && err.message ? err.message : 'unknown error'), 6000));
+  }
+  onPhoto(e) {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (this.photoUrl) URL.revokeObjectURL(this.photoUrl); const u = URL.createObjectURL(f), img = new Image();
+    img.onload = () => { this.photo = img; this.photoUrl = u; this.setState({ photoName: f.name, bg: 'photo' }); };
+    img.onerror = () => this.flash('That file could not be opened as an image.'); img.src = u;
+  }
+
+  renderVals() {
+    const S = this.state, M = S.M, I = S.inp, mi = I.unit === 'mi', outdoor = I.mode === 'outdoor';
+    const seg = (on) => ({ bg: on ? '#fff' : 'transparent', fg: on ? '#1F2329' : '#5B606B', on: on ? 'true' : 'false' });
+    const chip = (on, onC) => ({ bg: on ? (onC || '#2A63C1') : '#fff', fg: on ? '#fff' : '#1F2329', bd: on ? (onC || '#2A63C1') : '#E2DCD8', on: on ? 'true' : 'false' });
+    const modes = [['outdoor', 'Outdoor'], ['indoor', 'Indoor / treadmill']].map(([k, label]) => ({ label, ...seg(I.mode === k), onClick: () => this.setInp({ mode: k }) }));
+    const conv = (u) => { if (u === I.unit) return; const f = u === 'mi' ? 0.621371 : 1.609344, ef = u === 'mi' ? 3.28084 : 0.3048, p = { unit: u };
+      if (parseFloat(I.dist)) p.dist = (parseFloat(I.dist) * f).toFixed(2); if (parseFloat(I.elev)) p.elev = String(Math.round(parseFloat(I.elev) * ef)); if (I.pace && M) p.pace = M.fmtPace(M.parseTime(I.pace) / f);
+      if (this.gpx) { this.gpx = { ...this.gpx }; } this.setInp(p); };
+    const units = [['km', 'Kilometres'], ['mi', 'Miles']].map(([k, label]) => ({ label, ...seg(I.unit === k), onClick: () => conv(k) }));
+
+    const autoPace = M && parseFloat(I.dist) > 0 && M.parseTime(I.time) > 0 ? M.fmtPace(M.parseTime(I.time) / parseFloat(I.dist)) : '';
+    const F = [
+      ['dist', 'Distance', mi ? 'mi' : 'km', '10.02', 'decimal'], ['time', 'Moving time', 'h:mm:ss', '52:14', 'text'], ['pace', 'Avg pace', mi ? '/mi' : '/km', autoPace || '5:13', 'text'],
+      ['cad', 'Cadence', 'spm', '172', 'numeric'], ['hr', 'Avg heart rate', 'bpm', '152', 'numeric'], ['elev', outdoor ? 'Elevation gain' : 'Climb (incline)', mi ? 'ft' : 'm', '84', 'numeric'], ['cal', 'Calories', 'kcal', '642', 'numeric']
+    ];
+    const fields = F.map(([k, label, unit, ph, im]) => { const shown = I.show[k] !== false; return { label, unit, ph, im, value: I[k] || '', shown, cardBg: shown ? '#fff' : '#FBF8F6',
+      onInput: e => this.setInp({ [k]: e.target.value }), onShow: e => this.setInp({ show: { ...I.show, [k]: e.target.checked } }) }; });
+    const paceNote = I.pace ? 'Using the pace you typed. Clear the pace box to work it out from distance and time.' : (autoPace ? `Pace works out to ${autoPace} ${mi ? '/mi' : '/km'} from your distance and time.` : 'Add distance and time to work out your pace.');
+
+    const shapes = [['loop', 'Loop'], ['out', 'Out and back'], ['p2p', 'Point to point']].map(([k, label]) => ({ label, ...chip(I.shape === k && !this.gpx), onClick: () => { this.gpx = null; this.setState({ gpxName: '' }); this.setInp({ shape: k }); } }));
+
+    const blank = { heroRef: this.heroRef, prevRef: this.prevRef, modes, units, inp: I, fields, paceNote, outdoor, shapes, gallery: [], tags: [], fmts: [], bgs: [], inks: [], accents: [], styleName: 'Loading styles…', styleNo: '–', styleCount: 36 };
+    if (!M) return { ...blank, titlePh: '', placeLabel: 'Place', placePh: '', gpxNote: '', hasGpx: false, prevBg: '#F4EFEC', msg: S.msg, playLabel: 'Play animation', recLabel: 'Record video', recBg: '#E9603A', recBusy: false, canShare: false, shownCount: '', accDefBd: '#2A63C1', accDefOn: 'true', dur: String(S.dur) };
+
+    const st = this.st(), idx = M.STYLES.indexOf(st), N = M.STYLES.length;
+    const go = (d) => this.set({ style: M.STYLES[(idx + d + N) % N].id });
+    const fmts = Object.entries(M.FORMATS).map(([k, f]) => ({ label: f.label, ...seg(S.fmt === k), onClick: () => this.set({ fmt: k }) }));
+    const bgs = [['style', 'Style colours'], ['photo', 'Photo'], ['clear', 'Transparent']].map(([k, label]) => ({ label, ...chip(S.bg === k, '#1F2329'), onClick: () => { if (k === 'photo' && !this.photo) { this.flash('Choose a photo with the button beside this.'); } this.set({ bg: k }); } }));
+    const inks = [['#FFFFFF', 'White'], ['#111111', 'Black']].map(([c, label]) => ({ label, ...chip(S.ink === c, '#1F2329'), onClick: () => this.set({ ink: c }) }));
+    const accents = M.ACCENTS.map(c => ({ c, label: 'Accent ' + c, on: S.accent === c ? 'true' : 'false', ring: S.accent === c ? '#1F2329' : '#fff', onClick: () => this.set({ accent: c }) }));
+    const tags = M.TAGS.map(([k, label]) => ({ label, ...chip(S.tag === k, '#E9603A'), onClick: () => this.setState({ tag: k }) }));
+    const list = M.STYLES.filter(s => S.tag === 'all' || s.tags.includes(S.tag));
+    const cbg = S.bg === 'clear' ? 'repeating-conic-gradient(#E9E4E1 0% 25%, #fff 0% 50%) 50% / 16px 16px' : '#1F2329';
+    const gallery = list.map(s => ({ name: s.name, on: s.id === st.id ? 'true' : 'false', bd: s.id === st.id ? '#E9603A' : 'transparent', cbg, ref: this.thumbRef(s.id), onClick: () => this.set({ style: s.id }) }));
+    let canShare = false; try { canShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] })); } catch (e) {}
+
+    return {
+      ...blank, fmts, bgs, inks, accents, tags, gallery,
+      titlePh: outdoor ? 'Morning Run' : 'Treadmill Run', placeLabel: outdoor ? 'Place' : 'Gym', placePh: outdoor ? 'Marine Drive, Mumbai' : 'Home treadmill',
+      onTitle: e => this.setInp({ title: e.target.value }), onDate: e => this.setInp({ date: e.target.value }), onPlace: e => this.setInp({ place: e.target.value }),
+      shuffle: () => { this.gpx = null; this.setState({ gpxName: '' }); this.setInp({ seed: Math.floor(Math.random() * 1e6) }); },
+      onGpx: e => this.onGpx(e), hasGpx: !!(this.gpx && outdoor), clearGpx: () => { this.gpx = null; this.setState({ gpxName: '' }); },
+      gpxNote: this.gpx ? 'Using ' + S.gpxName : 'No GPX yet, so the route is drawn for you.',
+      styleName: st.name, styleNo: idx + 1, styleCount: N, prevStyle: () => go(-1), nextStyle: () => go(1),
+      prevBg: S.bg === 'clear' ? 'repeating-conic-gradient(#E9E4E1 0% 25%, #fff 0% 50%) 50% / 24px 24px' : '#1F2329',
+      prevLabel: `${st.name} share card: ` + [I.dist && I.dist + ' ' + I.unit, I.time, I.title].filter(Boolean).join(', '),
+      photoBtn: this.photo ? 'Change photo' : 'Upload photo', onPhoto: e => this.onPhoto(e), showInk: S.bg !== 'style',
+      resetAccent: () => this.set({ accent: null }), accDefOn: S.accent ? 'false' : 'true', accDefBd: S.accent ? '#E2DCD8' : '#1F2329',
+      play: () => { if (!S.playing && !S.recording) this.play(); }, playLabel: S.playing && !S.recording ? 'Playing…' : '▶ Play animation',
+      dur: String(S.dur), onDur: e => this.set({ dur: parseInt(e.target.value, 10) || 6 }),
+      savePng: () => this.pngBlob().then(b => b ? this.saveBlob(b, this.fileName('png')) : this.flash('Could not make the image.')),
+      record: () => { if (!S.recording) this.record(); }, recBusy: S.recording, recLabel: S.recording ? 'Recording…' : 'Record video', recBg: S.recording ? '#B23F24' : '#E9603A',
+      canShare, share: async () => { try { const b = await this.pngBlob(); await navigator.share({ files: [new File([b], this.fileName('png'), { type: 'image/png' })], title: I.title }); } catch (e) { if (!(e && e.name === 'AbortError')) this.flash('Sharing is not available here. Save the image instead.'); } },
+      shownCount: list.length + (list.length === 1 ? ' style' : ' styles'), msg: S.msg
+    };
+  }
+}
+</script>
+</body>
+</html>
