@@ -1,0 +1,236 @@
+category,category_label,brand,origin,editor_score,markets,local_favourite_in,why_trusted
+road-shoes,Road running shoes,adidas,Germany,4.8,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Most successful brand at the World Marathon Majors for the second year running (2026); Adizero Evo SL reportedly close to 10 million pairs sold.
+road-shoes,Road running shoes,ASICS,Japan,4.8,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,JP|IN,Full stability-to-racing range; strong race partnerships in India; Japan's home brand. Gel-Contend named best-value shoe for Indian runners.
+road-shoes,Road running shoes,Nike,USA,4.7,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Pegasus was the 2nd most-logged shoe on Strava in 2025; Vaporfly/Alphafly remain podium staples.
+road-shoes,Road running shoes,HOKA,USA,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Max-cushion leader; distributed in Vietnam by Supersports; fast-growing in China.
+road-shoes,Road running shoes,Brooks,USA,4.6,US|UK|EU|AU|IN|VN|JP|SG|AE|CN,US,US specialty-store favourite for daily trainers and stability shoes.
+road-shoes,Road running shoes,Saucony,USA,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Endorphin line rated among the most accessible super shoes; competes on price in India.
+road-shoes,Road running shoes,New Balance,USA,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,FuelCell racers and Fresh Foam trainers; wide fits.
+road-shoes,Road running shoes,PUMA,Germany,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Deviate/Velocity Nitro; named plated race pick for Indian runners.
+road-shoes,Road running shoes,Mizuno,Japan,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,JP,Long-standing Japanese running brand.
+road-shoes,Road running shoes,On,Switzerland,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Premium; opened its first UAE store in 2026; gaining share in China.
+road-shoes,Road running shoes,Xtep,China,4.4,CN|SG|VN,CN,"No.1 marathon shoe wearing rate in China three years running (2023–25, Frost & Sullivan)."
+road-shoes,Road running shoes,Li-Ning,China,4.3,CN|SG,CN,Domestic giant; running is its main growth category.
+road-shoes,Road running shoes,Anta,China,4.3,CN|SG,CN,China's largest sportswear brand by share; data-driven 'Olympic Champion' running shoe.
+road-shoes,Road running shoes,Decathlon Kiprun,France,4.1,UK|EU|AU|IN|CN|VN|SG|AE,,Best-value trainers and racers on Decathlon shelves.
+road-shoes,Road running shoes,Under Armour,USA,4.0,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Veliciti Elite won Boston 2026 (women).
+trail-shoes,Trail running shoes,HOKA,USA,4.7,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Most-worn brand at the Western States 100 start line (27.6% in 2026); Speedgoat the top model.
+trail-shoes,Trail running shoes,Salomon,France,4.7,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Trail staple worldwide; 3rd most-worn at Western States 2025.
+trail-shoes,Trail running shoes,La Sportiva,Italy,4.5,US|UK|EU|AU|IN|VN|JP|SG|AE,,Technical mountain grip.
+trail-shoes,Trail running shoes,Inov-8,UK,4.3,US|UK|EU|AU|SG|AE,UK,Fell and mud grip.
+trail-shoes,Trail running shoes,Altra,USA,4.3,US|UK|EU|AU|SG|AE,,"Wide toe box, zero drop."
+trail-shoes,Trail running shoes,The North Face,USA,4.1,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Entered the Western States top group in 2026.
+trail-shoes,Trail running shoes,Kailas,China,4.2,CN|US|UK|EU|AU,CN,Chinese mountain brand; debuted at Western States in 2026.
+trail-shoes,Trail running shoes,Decathlon Kiprun / Evadict,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,Budget trail option.
+hyrox-shoes,HYROX / hybrid shoes,PUMA (HYROX partner),Germany,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Deviate NITRO Elite worn by 2026 World Championship runners-up; PumaGrip praised on sled carpet.
+hyrox-shoes,HYROX / hybrid shoes,adidas,Germany,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,2026 women's world champion raced in adidas Boston.
+hyrox-shoes,HYROX / hybrid shoes,Saucony,USA,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Endorphin Pro 5 is HyroxDataLab's #1 pick.
+hyrox-shoes,HYROX / hybrid shoes,ASICS,Japan,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,GT-2000 picked for stability in RunRepeat's lab tests.
+hyrox-shoes,HYROX / hybrid shoes,HOKA,USA,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Mach 6 rated one of the most balanced HYROX shoes.
+cycling-shoes,Cycling shoes,Shimano,Japan,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Default reliable cleat system and shoes.
+cycling-shoes,Cycling shoes,Specialized,USA,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,S-Works / Torch range.
+cycling-shoes,Cycling shoes,Sidi,Italy,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,,"Durable, replaceable parts."
+cycling-shoes,Cycling shoes,Fizik,Italy,4.3,US|UK|EU|AU|IN|VN|JP|SG|AE,,Tri-specific models.
+cycling-shoes,Cycling shoes,Decathlon Van Rysel,France,3.9,UK|EU|AU|IN|CN|VN|SG|AE,,Budget entry.
+laces,Elastic / lock laces,Xtenex,Australia,4.3,US|UK|EU|AU,AU,Knotted elastic laces popular in triathlon.
+laces,Elastic / lock laces,Lock Laces,USA,4.2,US|UK|EU|AU|SG|AE|IN,,Simple elastic lace system.
+laces,Elastic / lock laces,Zone3 / Orca elastic laces,UK / NZ,4.1,US|UK|EU|AU,,Sold by tri retailers.
+socks,Running socks,Balega,South Africa,4.6,US|UK|EU|AU|SG|AE,,Treeline's best running sock (Silver); Runner's World AU best everyday (Enduro).
+socks,Running socks,Feetures,USA,4.6,US|UK|EU|AU,,NBC Select best workout sock; Runner's World AU best for long runs.
+socks,Running socks,Darn Tough,USA,4.6,US|UK|EU|AU,,OutdoorGearLab best overall; lifetime warranty.
+socks,Running socks,Injinji,USA,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,The go-to toe sock for blister-prone runners.
+socks,Running socks,Swiftwick,USA,4.4,US|UK|AU,,iRunFar best overall (Flite XT Trail).
+socks,Running socks,Smartwool,USA,4.4,US|UK|EU|AU,,Merino; 220 Triathlon best overall run sock.
+socks,Running socks,Stance,USA,4.2,US|UK|EU|AU|SG|AE,,Performance crew favourite.
+socks,Running socks,Drymax,USA,4.2,US,,iRunFar best hot-weather sock.
+socks,Running socks,R×L Socks,Japan,4.3,JP,JP,"Japanese runner favourite, left/right-specific."
+socks,Running socks,Decathlon Kiprun,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,Named best budget sock (Run 500).
+apparel,Running apparel,Nike,USA,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Widest shelf presence; Dri-FIT race kit.
+apparel,Running apparel,adidas,Germany,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,"Adizero race kit; strong community stores (e.g. Sala, HCMC)."
+apparel,Running apparel,Decathlon Kiprun,France,4.3,UK|EU|AU|IN|CN|VN|SG|AE,,"Best value technical kit, everywhere Decathlon trades."
+apparel,Running apparel,ASICS,Japan,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Full running range.
+apparel,Running apparel,PUMA,Germany,4.2,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Run and HYROX collections.
+apparel,Running apparel,Under Armour,USA,4.2,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Officially distributed in Vietnam by Supersports.
+apparel,Running apparel,Lululemon,Canada,4.2,US|UK|EU|AU|IN|VN|JP|SG|AE|CN,,Premium run shorts and tops; +29% growth in China.
+apparel,Running apparel,Li-Ning / Anta / Xtep,China,4.2,CN,CN,Domestic brands now ~50% of China's sportswear market.
+sports-bra,Sports bras,Shock Absorber,UK,4.4,UK|EU|AU|IN|SG|AE,UK,High-impact support specialist.
+sports-bra,Sports bras,Brooks,USA,4.4,US|UK|EU|AU,,Running-specific high-support bras.
+sports-bra,Sports bras,Panache Sport,UK,4.3,UK|EU|US|AU,,Wide cup-size range.
+sports-bra,Sports bras,Lululemon,Canada,4.2,US|UK|EU|AU|IN|VN|JP|SG|AE|CN,,Popular premium option.
+sports-bra,Sports bras,Nike,USA,4.1,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Easy to find in every market.
+sports-bra,Sports bras,Decathlon Kiprun,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,Budget high-support.
+headwear,"Caps, visors & buffs",Ciele,Canada,4.5,US|UK|EU|AU|SG|AE|JP,,Running-cap specialist.
+headwear,"Caps, visors & buffs",Buff,Spain,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,The neck gaiter/buff on most trail kit lists.
+headwear,"Caps, visors & buffs",Salomon,France,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,"Trail caps, visors, beanies."
+headwear,"Caps, visors & buffs",Headsweats,USA,4.2,US|AU,,Classic race visors.
+headwear,"Caps, visors & buffs",Decathlon Kiprun,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,Budget caps.
+sunglasses,Sunglasses,Oakley,USA,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Default performance eyewear; Prizm lenses.
+sunglasses,Sunglasses,Rudy Project,Italy,4.3,US|UK|EU|AU|IN|VN|JP|SG|AE,,Triathlon-heavy.
+sunglasses,Sunglasses,100%,USA,4.2,US|UK|EU|AU|SG|AE,,Big-lens cycling/run.
+sunglasses,Sunglasses,Goodr,USA,4.3,US|UK|AU,,Bounce-free budget favourite.
+sunglasses,Sunglasses,SunGod,UK,4.2,UK|EU,UK,Lifetime-guarantee frames.
+sunglasses,Sunglasses,Decathlon Kalenji,France,3.8,UK|EU|AU|IN|CN|VN|SG|AE,,Budget category-3 lenses.
+belts,Running & race belts,FlipBelt,USA,4.4,US|UK|EU|AU|SG|AE|IN,,Tube belt that holds phone + gels without bounce.
+belts,Running & race belts,SPIbelt,USA,4.3,US|UK|EU|AU|SG|AE,,Small expandable pouch; race-number toggles.
+belts,Running & race belts,Naked Running Band,Canada,4.2,US|UK|EU|AU,,Ultra-friendly wide band.
+belts,Running & race belts,Salomon Pulse belt,France,4.2,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Trail flask belt.
+belts,Running & race belts,Decathlon Kiprun,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,Budget race/number belts.
+compression,Compression & arm sleeves,2XU,Australia,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,AU,Compression pioneer; tri suits too.
+compression,Compression & arm sleeves,CEP,Germany,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,EU,Medical-grade compression socks/sleeves.
+compression,Compression & arm sleeves,Compressport,France,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,EU,"Calf sleeves, arm sleeves, trail kit."
+compression,Compression & arm sleeves,Decathlon Kiprun,France,3.9,UK|EU|AU|IN|CN|VN|SG|AE,,Budget sleeves.
+knee-sleeves,Knee sleeves,Rehband,Sweden,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,,Standard 7 mm neoprene sleeves in functional fitness.
+knee-sleeves,Knee sleeves,SBD,UK,4.4,US|UK|EU|AU,,Premium strength sleeves.
+knee-sleeves,Knee sleeves,Decathlon Domyos,France,3.9,UK|EU|AU|IN|CN|VN|SG|AE,,Budget.
+weather,Shells & weather layers,Salomon,France,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Bonatti waterproof jackets meet most mandatory-kit rules.
+weather,Shells & weather layers,Inov-8,UK,4.3,US|UK|EU|AU|SG|AE,UK,Lightweight taped-seam shells.
+weather,Shells & weather layers,Montane,UK,4.3,UK|EU|AU,UK,Mountain-race shells.
+weather,Shells & weather layers,Patagonia,USA,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Durable shells and layers.
+weather,Shells & weather layers,Castelli,Italy,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,,"Bike gilets, arm warmers, rain jackets."
+weather,Shells & weather layers,Kailas,China,4.1,CN,CN,Chinese mountain apparel.
+weather,Shells & weather layers,Decathlon Kiprun / Evadict,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,Budget waterproofs and layers.
+gels,Energy gels,Maurten,Sweden,4.8,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Used by every World Marathon Major winner since 2017; hydrogel tech; AU via maurten.com.au.
+gels,Energy gels,SiS (Science in Sport),UK,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,220 Triathlon best overall (Beta Fuel); No.2 brand in China's 2026 gel ranking.
+gels,Energy gels,Precision Fuel & Hydration,UK,4.6,US|UK|EU|AU|IN|VN|JP|SG|AE,,PF 30: 30 g carbs per sachet; Informed Sport tested; top pick in several 2026 tests.
+gels,Energy gels,GU Energy,USA,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,30 years of gels; a best-seller at Running Warehouse; No.3 in China's 2026 ranking.
+gels,Energy gels,PowerBar,Germany,4.3,EU|UK|US|AE,EU,High-rated on Decathlon Europe; PowerGel Hydro.
+gels,Energy gels,226ERS,Spain,4.3,EU|UK,EU,High-carb gels up to 76 g.
+gels,Energy gels,Enervit,Italy,4.3,EU,EU,Italy's endurance-nutrition staple; C2:1 Pro range.
+gels,Energy gels,High5,UK,4.2,UK|EU|AU,,Value winner in UK taste tests.
+gels,Energy gels,Overstims,France,4.1,EU,EU,Long-established French brand.
+gels,Energy gels,Honey Stinger,USA,4.2,US,,Organic honey gels and chews.
+gels,Energy gels,Unived,India,4.4,IN,IN,India's first locally made energy gel; formulated for tropical sweat.
+gels,Energy gels,Fast&Up,India,4.3,IN,IN,"4.2★ from 1,700+ Flipkart ratings; widely stocked."
+gels,Energy gels,Decathlon,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,27 g carbs for ~₹99 in India; cheapest reliable option in most markets.
+gels,Energy gels,Amino Vital (Ajinomoto),Japan,4.3,JP|CN|SG|VN,JP,Japan's marathon staple; No.5 in China's ranking.
+gels,Energy gels,Mag-on,Japan,4.2,JP,JP,Energy + 50 mg magnesium; anti-doping tested monthly.
+gels,Energy gels,Medalist,Japan,4.1,JP,JP,Citric-acid honey gel.
+gels,Energy gels,CPT 康比特,China,4.1,CN,CN,Top-indexed gel brand in China's 2026 consumer ranking.
+gels,Energy gels,Endura,Australia,4.0,AU,AU,Australian sports-nutrition brand stocked by ASN and 99 Bikes.
+bars,Bars & chews,Clif,USA,4.3,US|UK|EU|AU|SG|AE,,Bars and Bloks chews.
+bars,Bars & chews,Honey Stinger,USA,4.3,US,,Organic chews; best organic chew pick.
+bars,Bars & chews,SiS / Maurten Solid,UK / Sweden,4.3,US|UK|EU|AU|SG|AE,,Race-tested bars.
+bars,Bars & chews,PowerBar,Germany,4.2,EU|UK|US,,Bars and PowerGel Shots.
+bars,Bars & chews,Unived / Fast&Up bars,India,4.0,IN,IN,Local race-food options.
+electrolytes,Electrolytes & salt,Precision Fuel & Hydration,UK,4.7,US|UK|EU|AU|IN|VN|JP|SG|AE,,Sodium specialists (PH 500–1500); used by AU pro triathletes.
+electrolytes,Electrolytes & salt,Fast&Up Reload,India,4.5,IN|AE|SG,IN,Best electrolyte for Indian marathon runners (tested in Delhi heat).
+electrolytes,Electrolytes & salt,LMNT,USA,4.4,US,,High-sodium mix.
+electrolytes,Electrolytes & salt,Nuun,USA,4.3,US|UK|AU|SG,,Effervescent tablets.
+electrolytes,Electrolytes & salt,SaltStick,USA,4.3,US|UK|AU,,Salt capsules and chews.
+electrolytes,Electrolytes & salt,SiS Hydro,UK,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Electrolyte tablets.
+electrolytes,Electrolytes & salt,Unived Elite,India,4.3,IN,IN,Worth it for 60 km+ weeks.
+electrolytes,Electrolytes & salt,Pocari Sweat,Japan,4.3,JP|VN|SG|CN|AE,JP|VN,Shelf staple across Asia.
+electrolytes,Electrolytes & salt,Endura Rehydration,Australia,4.2,AU,AU,Low-carb electrolyte formula.
+supplements,Protein & recovery nutrition,Optimum Nutrition,USA,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Default whey for recovery; check Informed Choice/NSF batches.
+supplements,Protein & recovery nutrition,Myprotein,UK,4.2,UK|EU|IN|AU|SG|AE,,Value protein.
+supplements,Protein & recovery nutrition,SAVAS (Meiji),Japan,4.4,JP,JP,Japan's leading sports protein.
+supplements,Protein & recovery nutrition,Musashi,Australia,4.2,AU,AU,AU supermarket and pharmacy staple.
+supplements,Protein & recovery nutrition,MuscleBlaze,India,4.0,IN,IN,HealthKart brand; lab-tested claims.
+supplements,Protein & recovery nutrition,CPT 康比特,China,4.1,CN,CN,Chinese sports nutrition.
+hydration,"Vests, soft flasks & cups",Salomon,France,4.8,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,ADV Skin 12 is REI's and iRunFar's top large vest.
+hydration,"Vests, soft flasks & cups",Ultimate Direction,USA,4.5,US|UK|EU|AU|SG|AE,,Ultra Vest 6.0 is OutdoorGearLab's best overall.
+hydration,"Vests, soft flasks & cups",UltrAspire,USA,4.5,US|UK|EU|AU,,Alpha 6.0 is best value; iRunFar's long-run pick.
+hydration,"Vests, soft flasks & cups",Nathan,USA,4.4,US|UK|EU|AU|SG|AE|IN,,Pinnacle is OutdoorGearLab's best women's vest.
+hydration,"Vests, soft flasks & cups",HydraPak,USA,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Soft-flask specialist; SpeedCup for cupless races.
+hydration,"Vests, soft flasks & cups",Decathlon Kiprun,France,4.1,UK|EU|AU|IN|CN|VN|SG|AE,,Most affordable vest GearJunkie tested.
+hydration,"Vests, soft flasks & cups",Kailas,China,4.1,CN|US|UK|EU|AU,CN,Fuga Air vest called out by iRunFar for its design.
+bottles,Bottles (run & bike),CamelBak,USA,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Podium bike bottles; Chill insulated.
+bottles,Bottles (run & bike),Elite,Italy,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,,Fly bottles: light pro-team standard.
+bottles,Bottles (run & bike),Specialized Purist,USA,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Easy-clean bike bottles.
+bottles,Bottles (run & bike),Decathlon,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,Budget bottles for run and bike.
+gps,GPS watches & trackers,Garmin,USA,4.8,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Leads 'other wearables' with 27.9% share (IDC Q2 2026); triathlon and multi-sport standard.
+gps,GPS watches & trackers,COROS,China,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Battery-life leader with a strong ultra following.
+gps,GPS watches & trackers,Apple Watch,USA,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Top smartwatch maker globally; fine up to marathon.
+gps,GPS watches & trackers,Huawei,China,4.4,CN|IN|SG|VN|AE|EU|UK|AU,CN,Top smartwatch shipper in Q2 2026; ~40% of China's market. Not sold in the US.
+gps,GPS watches & trackers,Suunto,Finland,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Mountain/ultra navigation.
+gps,GPS watches & trackers,Polar,Finland,4.3,US|UK|EU|AU|IN|VN|JP|SG|AE,EU,Training-load pioneer.
+gps,GPS watches & trackers,Amazfit,China,4.1,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Budget GPS with long battery.
+gps,GPS watches & trackers,Xiaomi,China,3.9,CN|IN|VN|SG|EU,,Leads basic wrist bands (45.9% share); fine for beginners.
+hr,Heart-rate straps,Polar H10,Finland,4.7,US|UK|EU|AU|IN|VN|JP|SG|AE|CN,,Reference-grade chest strap.
+hr,Heart-rate straps,Garmin HRM,USA,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Pairs natively with Garmin; running dynamics.
+hr,Heart-rate straps,Wahoo TICKR,USA,4.3,US|UK|EU|AU|SG|AE,,Bluetooth + ANT+.
+hr,Heart-rate straps,COROS HR armband,China,4.2,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Arm-worn optical.
+bike-computer,Bike computers & power,Garmin Edge,USA,4.7,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Default tri bike computer.
+bike-computer,Bike computers & power,Wahoo ELEMNT,USA,4.5,US|UK|EU|AU|SG|AE,,Simple setup.
+bike-computer,Bike computers & power,Favero Assioma (power),Italy,4.5,US|UK|EU|AU|IN|VN|JP|SG|AE,,Pedal power meter.
+bike-computer,Bike computers & power,iGPSPORT,China,4.0,CN|VN|SG|IN,CN,Budget computers.
+power-bank,Power banks,Anker,China,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Reliable small power banks.
+power-bank,Power banks,Nitecore,China,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Ultralight carbon power banks for trail.
+power-bank,Power banks,Xiaomi,China,4.2,CN|IN|VN|SG|AE,,Cheap and widely sold.
+headphones,Open-ear headphones,Shokz,China,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Bone-conduction; the type some races allow. Check rules.
+headlamps,Headlamps,Petzl,France,4.8,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,NAO/IKO/Actik; the mandatory-kit standard.
+headlamps,Headlamps,Black Diamond,USA,4.5,US|UK|EU|AU|SG|AE|JP,,Spot/Distance series.
+headlamps,Headlamps,Nitecore,China,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,"Bright, light, USB-C."
+headlamps,Headlamps,Ledlenser,Germany,4.3,US|UK|EU|AU|IN|VN|JP|SG|AE,,Durable.
+headlamps,Headlamps,Silva,Sweden,4.3,UK|EU|AU,,Trail Runner series.
+headlamps,Headlamps,Decathlon Forclaz,France,3.9,UK|EU|AU|IN|CN|VN|SG|AE,,Budget backup lamp.
+anti-chafe,Anti-chafe balm,Body Glide,USA,4.7,US|UK|EU|AU|SG|AE|IN,,The default recommendation for years; 4.6★ from 43k+ Amazon reviews.
+anti-chafe,Anti-chafe balm,Squirrel's Nut Butter,USA,4.6,US|UK|EU|AU,,Ultra-runner favourite for 50K and beyond; plant-based.
+anti-chafe,Anti-chafe balm,2Toms SportShield,USA,4.4,US|UK|AU,,Roll-on that lasts 6 h+ in rain.
+anti-chafe,Anti-chafe balm,Chamois Butt'r,USA,4.4,US|UK|EU|AU|SG|AE,,Bike-leg and saddle chafe.
+anti-chafe,Anti-chafe balm,Megababe Thigh Rescue,USA,4.3,US|UK|AU,,NBC Select's pick for thigh chafe.
+anti-chafe,Anti-chafe balm,Decathlon Kiprun anti-chafe,France,3.9,UK|EU|AU|IN|CN|VN|SG|AE,,Budget stick.
+jelly,Petroleum jelly,Vaseline,UK / USA,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,"Pharmacy staple everywhere. Cheap chafe barrier, but it stains kit and can degrade wetsuit neoprene."
+jelly,Petroleum jelly,Aquaphor,USA,4.3,US,,Ointment alternative.
+sunscreen,Sunscreen & SPF lip,La Roche-Posay Anthelios,France,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Dermatologist favourite; a top AU face SPF pick in 2026.
+sunscreen,Sunscreen & SPF lip,Anessa (Shiseido),Japan,4.6,JP|CN|SG|VN,JP,Sweat- and water-activated sport sunscreen; big across Asia.
+sunscreen,Sunscreen & SPF lip,Bioré UV,Japan,4.4,JP|SG|VN|CN|US,JP,Light Japanese gels.
+sunscreen,Sunscreen & SPF lip,P20 (Riemann),Denmark,4.3,UK|EU,,Once-a-day sport SPF.
+sunscreen,Sunscreen & SPF lip,Hamilton,Australia,4.2,AU,AU,Won Canstar's 2026 Most Satisfied Customers award for sunscreen.
+sunscreen,Sunscreen & SPF lip,Cancer Council,Australia,4.2,AU,AU,"AU staple. Some products missed SPF in CHOICE tests, which the brand disputes."
+sunscreen,Sunscreen & SPF lip,Neutrogena,USA,4.1,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Widely sold; one AU zinc lotion tested well below its claim in CHOICE tests.
+sunscreen,Sunscreen & SPF lip,La Shield (Glenmark),India,4.2,IN,IN,"Pharmacy-sold, dermatologist-led Indian brand."
+blister,Blister care & tape,Compeed,Denmark,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,"Hydrocolloid blister plasters, the default fix."
+blister,Blister care & tape,Leukotape,Germany,4.5,US|UK|EU|AU,,Ultra pre-taping standard.
+blister,Blister care & tape,Band-Aid Hydro Seal,USA,4.3,US|AU|SG,,US Compeed equivalent.
+blister,Blister care & tape,3M Micropore / Nexcare,USA,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Nipple and hotspot tape found in every pharmacy.
+blister,Blister care & tape,Trail Toes / ENGO,USA,4.2,US,,Foot cream and friction patches.
+tape,Kinesiology tape,RockTape,USA,4.4,US|UK|EU|AU|SG|AE|IN,,Kinesiology tape.
+tape,Kinesiology tape,Kinesio Tex,Japan,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,JP,The original kinesiology tape.
+tape,Kinesiology tape,KT Tape,USA,4.3,US|UK|EU|AU|SG|AE|IN,,Pharmacy-shelf option.
+masks,N95 / FFP2 masks,3M (N95 / KN95),USA,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Certified respirators for high-AQI days.
+masks,N95 / FFP2 masks,Honeywell,USA,4.1,IN|CN|US|SG,,Certified N95 option.
+wetsuits,Wetsuits & swimskins,Zone3,UK,4.8,US|UK|EU|AU|IN|VN|JP|SG|AE,UK,"220 Triathlon best overall (Aspire, 98%)."
+wetsuits,Wetsuits & swimskins,Orca,New Zealand,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,AU,Athlex Float is the best-value wetsuit (220 Triathlon).
+wetsuits,Wetsuits & swimskins,Huub,UK,4.5,US|UK|EU|AU|IN|VN|JP|SG|AE,UK,Buoyancy-focused range.
+wetsuits,Wetsuits & swimskins,Blueseventy,USA,4.5,US|UK|EU|AU|SG|AE,,Fusion is the mid-range pick; Thermal Reaction the warmest tested.
+wetsuits,Wetsuits & swimskins,ROKA,USA,4.5,US|UK|EU|AU|SG|AE,,Maverick for advanced swimmers; swimskins.
+wetsuits,Wetsuits & swimskins,2XU,Australia,4.2,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,AU,High-end P:2 Propel.
+wetsuits,Wetsuits & swimskins,Aqua Sphere,USA / Italy,4.1,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Beginner-friendly value.
+trisuits,Tri suits,Tri-Fit,UK,4.5,UK|EU|US|AU,,220 Triathlon best tri suit overall (Evo Next Gen).
+trisuits,Tri suits,Zone3,UK,4.5,US|UK|EU|AU|IN|VN|JP|SG|AE,,"Aeroforce X II, wind-tunnel tested."
+trisuits,Tri suits,Huub,UK,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,,Long-course suits.
+trisuits,Tri suits,Orca,New Zealand,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Wide range and price points.
+trisuits,Tri suits,Endura (apparel),UK,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,,Cycling Weekly best overall tri suit. Not the Australian nutrition brand.
+trisuits,Tri suits,ROKA,USA,4.3,US|UK|EU|AU|SG|AE,,Elite Aero trisuit.
+trisuits,Tri suits,2XU,Australia,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,AU,Compression tri suits.
+goggles,Goggles & swim caps,Speedo,UK,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Shelf staple everywhere; distributed in Vietnam by Supersports.
+goggles,Goggles & swim caps,Arena,Italy,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Racing and open-water lines.
+goggles,Goggles & swim caps,Aqua Sphere / MP,USA / Italy,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Open-water mask-style goggles.
+goggles,Goggles & swim caps,ROKA,USA,4.3,US|UK|EU|AU|SG|AE,,Tri-specific with anti-fog.
+goggles,Goggles & swim caps,View (Tabata),Japan,4.2,JP|SG|VN|CN,JP,Japanese goggle brand.
+goggles,Goggles & swim caps,Decathlon Nabaiji,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,Budget goggles and caps.
+helmets,Bike helmets,Kask,Italy,4.5,US|UK|EU|AU|IN|VN|JP|SG|AE,,Aero road / tri.
+helmets,Bike helmets,Giro,USA,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Aerohead TT helmet.
+helmets,Bike helmets,POC,Sweden,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,,Safety-led design.
+helmets,Bike helmets,Specialized,USA,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,S-Works TT.
+helmets,Bike helmets,MET,Italy,4.3,US|UK|EU|AU|IN|VN|JP|SG|AE,,Value aero.
+helmets,Bike helmets,Decathlon Van Rysel,France,3.9,UK|EU|AU|IN|CN|VN|SG|AE,,Budget certified helmet.
+bike-repair,"Tubes, CO2, tools & lube",Park Tool,USA,4.6,US|UK|EU|AU|SG|AE,,Tyre levers and tools.
+bike-repair,"Tubes, CO2, tools & lube",Continental / Schwalbe tubes,Germany,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Reliable tubes and race tyres.
+bike-repair,"Tubes, CO2, tools & lube",Lezyne,USA,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,"CO2 heads, mini pumps, multitools."
+bike-repair,"Tubes, CO2, tools & lube",Topeak,Taiwan,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Floor pumps and saddle bags.
+bike-repair,"Tubes, CO2, tools & lube",Muc-Off,UK,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Chain lube and tubeless plugs.
+bike-repair,"Tubes, CO2, tools & lube",Decathlon Van Rysel,France,4.0,UK|EU|AU|IN|CN|VN|SG|AE,,Budget kit.
+poles,Trekking poles,Black Diamond,USA,4.6,US|UK|EU|AU|SG|AE|JP,,Distance Carbon Z.
+poles,Trekking poles,Leki,Germany,4.6,US|UK|EU|AU|IN|VN|JP|SG|AE,EU,Trail-running poles.
+poles,Trekking poles,Salomon,France,4.2,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Foldable race poles.
+poles,Trekking poles,Decathlon Forclaz,France,3.9,UK|EU|AU|IN|CN|VN|SG|AE,,Budget poles.
+camp,"Camp chairs, gazebos & coolers",Helinox,South Korea,4.6,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Packable camp chairs.
+camp,"Camp chairs, gazebos & coolers",Coleman,USA,4.3,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,"Gazebos, coolers and lanterns."
+camp,"Camp chairs, gazebos & coolers",Decathlon Quechua,France,4.2,UK|EU|AU|IN|CN|VN|SG|AE,,"Gazebos, chairs and lights."
+recovery,Massage guns & rollers,Therabody (Theragun),USA,4.5,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,Massage gun category leader.
+recovery,Massage guns & rollers,Hyperice,USA,4.4,US|UK|EU|AU|IN|CN|VN|JP|SG|AE,,"Hypervolt guns, Normatec boots."
+recovery,Massage guns & rollers,Blackroll,Germany,4.4,US|UK|EU|AU|IN|VN|JP|SG|AE,EU,Foam rollers.
+recovery,Massage guns & rollers,TriggerPoint,USA,4.4,US|UK|EU|AU|SG|AE,,GRID foam rollers.
+recovery,Massage guns & rollers,Decathlon,France,3.9,UK|EU|AU|IN|CN|VN|SG|AE,,Budget rollers.

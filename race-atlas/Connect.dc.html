@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1F2329;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F;text-decoration:underline}
+*{box-sizing:border-box}
+input,select,textarea{min-width:0;max-width:100%;text-overflow:ellipsis}
+label{min-width:0}
+input::placeholder,textarea::placeholder{color:#9A9EA6}
+input,button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#fff">
+  <header data-screen-label="Connect header" style="position:relative;height:380px;background:#2A63C1;overflow:hidden">
+    <canvas ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:240px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.8) 60%,#fff 100%);pointer-events:none"></div>
+    <div style="position:relative;z-index:30"><dc-import name="Site Header" active="connect" hint-size="100%,84px"></dc-import></div>
+  </header>
+
+  <section style="position:relative;z-index:2;margin-top:-170px;text-align:center;padding:0 20px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">Connect</div>
+    <h1 style="margin:14px auto 0;max-width:900px;font-size:clamp(38px,6vw,66px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;text-wrap:balance">Bring every kilometre you've already run.</h1>
+    <p style="margin:14px auto 0;max-width:640px;font-size:19px;line-height:1.5;color:#3A3F48">Your coach reads your runs, rides, swims, sleep and time trials to set paces and build the plan.</p>
+  </section>
+
+  <main style="max-width:1200px;margin:0 auto;padding:40px 20px 96px;display:grid;gap:20px">
+    <div style="display:{{ welcomeDisp }};padding:18px 22px;border-radius:18px;background:#FBEFEA;color:#5B2A18;font-size:16px;line-height:1.5">{{ welcome }}</div>
+
+    <section data-screen-label="Summary" style="border-radius:24px;padding:24px 28px;background:linear-gradient(160deg,#3470CF 0%,#1B428F 100%);color:#fff;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:56px;font-weight:700;letter-spacing:-0.04em;line-height:1">{{ count }}</span><span style="font-size:17px">{{ countLbl }}</span></div>
+      <div style="flex:1 1 280px;max-width:520px;font-size:15px;line-height:1.5;color:#E4EDFC">{{ summary }}</div>
+      <a href="{{ nextHref }}" style="height:50px;display:inline-flex;align-items:center;padding:0 26px;border-radius:999px;background:#fff;color:#1F2329;font-size:16px;font-weight:600;text-decoration:none">{{ nextLbl }}</a>
+    </section>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="10">
+        <div style="border:1.5px solid {{ c.bd }};border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;background:{{ c.bg }}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <div style="display:flex;align-items:center;gap:12px"><span style="width:44px;height:44px;border-radius:14px;background:{{ c.color }};color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ c.ini }}</span><div><div style="font-size:18px;font-weight:600">{{ c.name }}</div><div style="font-size:12px;color:#5B606B">{{ c.kind }}</div></div></div>
+            <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:{{ c.pillBg }};color:{{ c.pillFg }};white-space:nowrap">{{ c.status }}</span>
+          </div>
+          <div style="font-size:14px;line-height:1.5;color:#3A3F48">{{ c.data }}</div>
+          <div style="font-size:13px;line-height:1.5;color:#8E3A1C;display:{{ c.noteDisp }}">{{ c.note }}</div>
+          <div style="margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button onClick="{{ c.onClick }}" style="height:44px;padding:0 20px;border-radius:999px;border:{{ c.btnBd }};cursor:pointer;font-size:15px;font-weight:600;background:{{ c.btnBg }};color:{{ c.btnFg }}">{{ c.btn }}</button>
+            <span style="font-size:12px;color:#5B606B">{{ c.since }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <section data-screen-label="Upload" style="border:1px solid #E9E4E1;border-radius:24px;padding:26px;display:grid;gap:14px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><div style="font-size:20px;font-weight:600">Upload activity files</div><div style="font-size:14px;color:#5B606B">FIT, GPX or TCX from any watch or app</div></div>
+      <label onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="display:block;padding:32px;border:2px dashed {{ dropBd }};border-radius:18px;text-align:center;cursor:pointer;background:#FBF8F6;font-size:15px;color:#3A3F48"><input type="file" accept=".fit,.gpx,.tcx" multiple onChange="{{ onFiles }}" style="display:none"><b>Drop files here</b> or click to choose</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ uploads }}" as="u" hint-placeholder-count="0"><span style="font-family:'Geist Mono',monospace;font-size:12px;padding:6px 10px;border-radius:8px;background:#EEF3FC;color:#1F4F9F">{{ u }}</span></sc-for>
+      </div>
+    </section>
+
+    <div style="font-size:14px;line-height:1.6;color:#5B606B;max-width:90ch">You choose what each connection shares and can disconnect at any time. We only use connected data to coach you, never to show other people. Prototype: connections are simulated and stored in this browser.</div>
+  </main>
+
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:50;background:rgba(15,25,45,0.55);display:flex;align-items:center;justify-content:center;padding:16px">
+      <div style="width:100%;max-width:500px;background:#fff;border-radius:26px;overflow:hidden">
+        <div style="padding:24px 26px;display:flex;align-items:center;gap:14px;background:#FBF8F6;border-bottom:1px solid #E9E4E1"><span style="width:48px;height:48px;border-radius:14px;background:{{ m.color }};color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center">{{ m.ini }}</span><div><div style="font-size:20px;font-weight:600">{{ m.title }}</div><div style="font-size:13px;color:#5B606B">{{ m.sub }}</div></div></div>
+        <div style="padding:22px 26px;display:grid;gap:12px">
+          <sc-if value="{{ m.isPerm }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:14px;color:#5B606B">Riged will be able to read:</div>
+            <sc-for list="{{ m.scopes }}" as="s" hint-placeholder-count="4">
+              <button onClick="{{ s.onClick }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid #E9E4E1;background:#fff;cursor:pointer;text-align:left;font-size:15px;color:#1F2329"><span style="width:22px;height:22px;border-radius:6px;border:1.5px solid {{ s.bd }};background:{{ s.bg }};color:#fff;font-size:14px;line-height:19px;text-align:center">{{ s.mark }}</span>{{ s.label }}</button>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{ m.isInfo }}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{ m.steps }}" as="s" hint-placeholder-count="3">
+              <div style="display:flex;gap:12px;font-size:15px;line-height:1.5"><span style="font-family:'Geist Mono',monospace;color:#B23F24">{{ s.n }}</span><span>{{ s.t }}</span></div>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{ m.isBusy }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:24px 0;text-align:center;font-size:16px;color:#3A3F48">Connecting to {{ m.title }}…</div>
+          </sc-if>
+        </div>
+        <div style="padding:18px 26px;border-top:1px solid #E9E4E1;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+          <button onClick="{{ closeModal }}" style="height:46px;padding:0 20px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px">Cancel</button>
+          <button onClick="{{ m.primary }}" style="height:46px;padding:0 24px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">{{ m.primaryLbl }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  heroRef = React.createRef();
+  P = [
+    { id: 'apple', name: 'Apple Health', ini: 'AH', color: '#1F2329', kind: 'On-device · iPhone & Apple Watch', data: 'Workouts, routes, heart rate, HRV, VO₂max estimate, sleep.', note: 'Apple Health has no web API. On the website this links your account; data syncs from the Riged iPhone app.', scopes: ['Workouts and routes', 'Heart rate and HRV', 'VO₂max estimate', 'Sleep'] },
+    { id: 'garmin', name: 'Garmin Connect', ini: 'G', color: '#1F5FC9', kind: 'Partner API', data: 'Activities with laps and streams, training status, HRV, sleep, body battery.', scopes: ['Activities and laps', 'Heart rate and HRV', 'Sleep and recovery', 'Body weight'] },
+    { id: 'strava', name: 'Strava', ini: 'S', color: '#E9603A', kind: 'View only', data: 'Your activity list and best efforts, shown only to you.', note: 'Strava\u2019s API terms ban using its data in AI models and showing it to other users, so Coach plans and leaderboards don\u2019t use it.', scopes: ['Activity list', 'Best efforts'] },
+    { id: 'nike', name: 'Nike Run Club', ini: 'N', color: '#3A3F48', kind: 'Via Apple Health / Health Connect', data: 'Runs, pace and distance, synced through your phone\u2019s health app.', note: 'Nike has no public developer API. NRC only syncs runs recorded after you turn on the health sync.', info: true },
+    { id: 'coros', name: 'COROS', ini: 'C', color: '#B23F24', kind: 'Partner API', data: 'Activities, laps, training load and running fitness.', scopes: ['Activities and laps', 'Training load', 'Heart rate'] },
+    { id: 'whoop', name: 'WHOOP', ini: 'W', color: '#1F2329', kind: 'Developer API', data: 'Recovery, HRV, sleep and strain. Used to adjust each day\u2019s session.', scopes: ['Recovery and HRV', 'Sleep', 'Strain and workouts'] },
+    { id: 'polar', name: 'Polar', ini: 'P', color: '#D4532F', kind: 'Partner API', data: 'Training sessions, heart rate, Nightly Recharge.', scopes: ['Training sessions', 'Heart rate', 'Sleep and recovery'] },
+    { id: 'suunto', name: 'Suunto', ini: 'Su', color: '#2A63C1', kind: 'Partner API', data: 'Workouts with GPS, altitude and heart rate.', scopes: ['Workouts', 'Heart rate'] },
+    { id: 'wahoo', name: 'Wahoo', ini: 'Wa', color: '#1B428F', kind: 'Partner API', data: 'Rides, power, cadence and indoor trainer sessions.', scopes: ['Rides and power', 'Indoor sessions'] },
+    { id: 'hc', name: 'Health Connect', ini: 'HC', color: '#1C7F52', kind: 'On-device · Android', data: 'Exercise sessions, heart rate and steps from any Android app.', note: 'On-device only. Data syncs from the Riged Android app.', scopes: ['Exercise sessions', 'Heart rate', 'Sleep'] }
+  ];
+  state = { con: {}, uploads: [], modal: null, drag: false, user: null, welcome: false, ret: null };
+  componentDidMount() {
+    let con = {}, uploads = [], user = null; try { con = JSON.parse(localStorage.getItem('ridged.connections') || '{}') || {}; uploads = JSON.parse(localStorage.getItem('ridged.uploads') || '[]') || []; user = JSON.parse(localStorage.getItem('ridged.user') || 'null'); } catch (e) {}
+    const q = new URLSearchParams(location.search);
+    this.setState({ con, uploads, user, welcome: q.get('welcome') === '1', ret: q.get('return') });
+    import(new URL('./scenes.js', document.baseURI).href).then(sc => { if (this.heroRef.current) this.stop = sc.mountHero(this.heroRef.current); });
+  }
+  componentWillUnmount() { this.stop && this.stop(); }
+  saveCon(con) { this.setState({ con }); try { localStorage.setItem('ridged.connections', JSON.stringify(con)); } catch (e) {} }
+  addFiles(files) { const u = this.state.uploads.concat([...files].filter(f => /\.(fit|gpx|tcx)$/i.test(f.name)).map(f => f.name)).slice(-30); this.setState({ uploads: u }); try { localStorage.setItem('ridged.uploads', JSON.stringify(u)); } catch (e) {} }
+  open(p) { this.setState({ modal: { id: p.id, step: p.info ? 'info' : 'perm', scopes: Object.fromEntries((p.scopes || []).map(s => [s, true])) } }); }
+  allow() {
+    const M = this.state.modal, p = this.P.find(x => x.id === M.id);
+    this.setState({ modal: { ...M, step: 'busy' } });
+    setTimeout(() => { this.saveCon({ ...this.state.con, [p.id]: { at: new Date().toISOString(), scopes: Object.keys(M.scopes).filter(k => M.scopes[k]) } }); this.setState({ modal: null }); }, 1200);
+  }
+  renderVals() {
+    const S = this.state, n = Object.keys(S.con).length;
+    const cards = this.P.map(p => {
+      const c = S.con[p.id];
+      return { name: p.name, ini: p.ini, color: p.color, kind: p.kind, data: p.data, note: p.note || '', noteDisp: p.note ? 'block' : 'none',
+        status: c ? 'Connected' : p.id === 'strava' ? 'View only' : 'Not connected', pillBg: c ? '#E7F5EC' : '#F4EFEC', pillFg: c ? '#1C7F52' : '#5B606B',
+        bd: c ? '#1C7F52' : '#E9E4E1', bg: c ? '#FAFDFB' : '#fff',
+        btn: c ? 'Disconnect' : p.info ? 'How to connect' : 'Connect', btnBg: c ? '#fff' : 'linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)', btnFg: c ? '#1F2329' : '#fff', btnBd: c ? '1px solid #E2DCD8' : 'none',
+        since: c ? 'Since ' + new Date(c.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '',
+        onClick: () => { if (c) { const x = { ...S.con }; delete x[p.id]; this.saveCon(x); } else this.open(p); } };
+    });
+    const M = S.modal, mp = M && this.P.find(x => x.id === M.id);
+    const m = mp ? { title: mp.name, sub: mp.kind, ini: mp.ini, color: mp.color, isPerm: M.step === 'perm', isInfo: M.step === 'info', isBusy: M.step === 'busy',
+      scopes: (mp.scopes || []).map(s => ({ label: s, mark: M.scopes[s] ? '✓' : '', bg: M.scopes[s] ? '#2A63C1' : '#fff', bd: M.scopes[s] ? '#2A63C1' : '#CFC8C3', onClick: () => this.setState({ modal: { ...M, scopes: { ...M.scopes, [s]: !M.scopes[s] } } }) })),
+      steps: ['In Nike Run Club, open Profile → Settings → Partners.', 'iPhone: turn on Apple Health and tap Allow. Android: turn on Health Connect.', 'Connect that health app here. New NRC runs then flow into Riged.'].map((t, i) => ({ n: '0' + (i + 1), t })),
+      primaryLbl: M.step === 'info' ? 'Connect Apple Health' : M.step === 'busy' ? 'Connecting…' : 'Allow',
+      primary: () => { if (M.step === 'info') this.open(this.P[0]); else if (M.step === 'perm') this.allow(); } } : {};
+    const first = S.user && S.user.name ? S.user.name.split(' ')[0] : '';
+    return { heroRef: this.heroRef, cards, modalOpen: !!M, m, closeModal: () => this.setState({ modal: null }),
+      count: n, countLbl: n === 1 ? 'source connected' : 'sources connected',
+      summary: n ? 'Your coach now builds paces and load from ' + Object.keys(S.con).map(k => this.P.find(p => p.id === k).name).join(', ') + '.' : 'Connect at least one source so your plan starts from your real history, or upload files below.',
+      nextHref: 'Coach.dc.html', nextLbl: S.ret === 'coach' ? 'Back to Coach →' : 'Build my plan →',
+      welcome: 'Welcome to Riged' + (first ? ', ' + first : '') + '. Connect a device and your coach starts from the runs you\u2019ve already done.', welcomeDisp: S.welcome ? 'block' : 'none',
+      uploads: S.uploads, dropBd: S.drag ? '#E9603A' : '#E2DCD8',
+      onDragOver: e => { e.preventDefault(); if (!S.drag) this.setState({ drag: true }); }, onDragLeave: () => this.setState({ drag: false }),
+      onDrop: e => { e.preventDefault(); this.setState({ drag: false }); this.addFiles(e.dataTransfer.files); }, onFiles: e => this.addFiles(e.target.files) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../_runtime/open-from-disk.js" data-key="4581ee27-8c33-44a2-899c-785cdb2b602f"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race Day Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a finish-line timing board (the one bold moment) above a quiet two-pane hub:
+   my races on the left, the selected race's leaderboard / result / photos on the right. */
+:root{
+  --paper:#F4F6F9; --card:#FFFFFF; --ink:#13203A; --muted:#5A6478; --line:#D8DEE8;
+  --bib:#D42B3F; --bib-ink:#FFFFFF; --ok:#1C7F52; --warn:#9A6A12; --soft:#EAEFF6; --board:#0E1726; --led:#FFC23D;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E131B; --card:#151C27; --ink:#E7ECF3; --muted:#9AA5B7; --line:#263142;
+    --bib:#F0566A; --bib-ink:#160A0D; --ok:#4FC28C; --warn:#E0AE4F; --soft:#1B2432; --board:#070B12; --led:#FFC23D; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E131B; --card:#151C27; --ink:#E7ECF3; --muted:#9AA5B7; --line:#263142;
+  --bib:#F0566A; --bib-ink:#160A0D; --ok:#4FC28C; --warn:#E0AE4F; --soft:#1B2432; --board:#070B12; --led:#FFC23D; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bib);outline-offset:2px}
+.label{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.note{color:var(--muted);font-size:13px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--bib);border-color:var(--bib);color:var(--bib-ink)}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Timing board */
+.board{background:var(--board);color:#F3F5F8;border-radius:10px;padding:20px 24px;display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:end;position:relative;overflow:hidden}
+.board::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:repeating-linear-gradient(90deg,#fff 0 14px,#111 14px 28px);opacity:.9}
+.board .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9fb0c8}
+.board h1{font-size:clamp(34px,6vw,54px);line-height:.95;font-weight:800;text-transform:uppercase}
+.board p{margin:6px 0 4px;color:#c6d0de;max-width:62ch}
+.clock{font:500 clamp(34px,7vw,64px)/1 var(--mono);color:var(--led);text-shadow:0 0 18px rgba(255,194,61,.35);font-variant-numeric:tabular-nums;text-align:right;letter-spacing:.02em}
+.clock small{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.12em;color:#9fb0c8;text-transform:uppercase;margin-top:6px}
+.banner{border:1px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:8px;padding:10px 14px;font-size:14px}
+
+/* Layout */
+.cols{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.panel > header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel h2{font-size:22px;font-weight:600;text-transform:uppercase}
+.pad{padding:14px 16px}
+.racelist{display:grid}
+.rcard{display:grid;gap:4px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 16px;cursor:pointer;width:100%}
+.rcard:first-child{border-top:0}
+.rcard:hover{background:var(--soft)}
+.rcard[aria-current="true"]{background:var(--soft);box-shadow:inset 4px 0 0 var(--bib)}
+.rcard .rn{font-weight:600}
+.rcard .meta{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.up{border-color:var(--line)}
+.pill.week{border-color:var(--warn);color:var(--warn)}
+.pill.day{background:var(--bib);border-color:var(--bib);color:var(--bib-ink)}
+.pill.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.pill.ver{border-color:var(--ok);color:var(--ok)}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+.chip:hover{border-color:var(--ink)}
+
+/* Form */
+form{display:grid;gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.f{display:grid;gap:5px}
+.f input,.f select,.f textarea{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);width:100%}
+.f textarea{min-height:60px;resize:vertical}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+.check input{width:18px;height:18px;accent-color:var(--bib)}
+
+/* Detail */
+.dhead{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.dhead h2{font-size:30px;font-weight:800;text-transform:uppercase}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12.5px/1.4 var(--mono);color:var(--muted)}
+.facts b{color:var(--ink);font-weight:500}
+.tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;cursor:pointer;font-weight:600;color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--bib)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.me td{background:color-mix(in srgb,var(--led) 14%,transparent)}
+.pos{font:800 20px/1 var(--display);width:44px}
+.pos.p1{color:#C99A06}.pos.p2{color:#8C97A8}.pos.p3{color:#A8642A}
+.you{font:500 10px/1 var(--mono);background:var(--ink);color:var(--paper);border-radius:3px;padding:2px 5px;margin-left:6px;vertical-align:1px}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ph{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--soft);aspect-ratio:4/5}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .cap{position:absolute;inset:auto 0 0 0;padding:6px 8px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:12px;display:flex;justify-content:space-between;gap:6px;align-items:end}
+.ph .cap button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:4px;padding:2px 6px;font-size:11px;cursor:pointer}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--muted)}
+.drop.on{border-color:var(--bib);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.toast.show{opacity:1}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;max-width:640px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(10,15,25,.55)}
+footer{color:var(--muted);font-size:12.5px;max-width:90ch}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.board{grid-template-columns:1fr}.clock{text-align:left}}
+@media (max-width:520px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="board" aria-label="Next race">
+    <div>
+      <div class="eyebrow" id="bEyebrow">Race Day Hub</div>
+      <h1 id="bTitle">Your races, results and photos</h1>
+      <p id="bSub">Add the races you're entered in. After race day, log your result to appear on the leaderboard and upload your race photos.</p>
+    </div>
+    <div class="clock" id="bClock">--:--<small id="bClockLbl">Add a race to start the countdown</small></div>
+  </section>
+
+  <div class="banner" id="modeBanner" hidden></div>
+
+  <div class="cols">
+    <aside class="panel" aria-label="My races">
+      <header><h2>My races</h2><button class="btn sm" id="addBtn" type="button">+ Add race</button></header>
+      <div class="racelist" id="raceList"></div>
+      <div class="pad" id="quickWrap">
+        <div class="label" style="margin-bottom:8px">Quick add: upcoming races</div>
+        <div class="quick" id="quick"></div>
+      </div>
+    </aside>
+
+    <main class="panel" aria-label="Race detail" id="detail"></main>
+  </div>
+
+  <footer>
+    Leaderboards show times that runners on this hub report themselves. A green <span class="pill ver">Verified</span> badge means the organiser checked the time against official results.
+    Your sex category and age group show next to your time. Your birth date is never stored.
+    Photos you mark <b>Shared</b> appear on the race wall for everyone who can open this page.
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="raceForm" method="dialog" class="pad">
+    <h2 id="dlgTitle" style="font-size:24px;text-transform:uppercase">Add a race</h2>
+    <div class="f"><label class="label" for="fCatalog">Find a race (or type your own)</label>
+      <input id="fCatalog" list="catList" placeholder="e.g. Tata Mumbai Marathon, IRONMAN 70.3 Goa, HYROX London" autocomplete="off">
+      <datalist id="catList"></datalist></div>
+    <div class="grid2">
+      <div class="f"><label class="label" for="fName">Race name</label><input id="fName" required></div>
+      <div class="f"><label class="label" for="fCat">Event</label>
+        <select id="fCat"></select></div>
+    </div>
+    <div class="grid3">
+      <div class="f"><label class="label" for="fDate">Race date</label><input id="fDate" type="date" required></div>
+      <div class="f"><label class="label" for="fStart">Start time</label><input id="fStart" type="time"></div>
+      <div class="f"><label class="label" for="fDist">Distance (km)</label><input id="fDist" type="number" step="any" min="0"></div>
+    </div>
+    <div class="grid2">
+      <div class="f"><label class="label" for="fCity">City</label><input id="fCity"></div>
+      <div class="f"><label class="label" for="fCountry">Country</label><input id="fCountry"></div>
+    </div>
+    <div class="grid3">
+      <div class="f"><label class="label" for="fBib">Bib number</label><input id="fBib" inputmode="numeric"></div>
+      <div class="f"><label class="label" for="fWave">Wave / corral</label><input id="fWave"></div>
+      <div class="f"><label class="label" for="fGoal">Goal time</label><input id="fGoal" placeholder="h:mm:ss"></div>
+    </div>
+    <div class="grid3">
+      <div class="f"><label class="label" for="fSex">Category</label>
+        <select id="fSex"><option value="F">Women</option><option value="M">Men</option><option value="X">Non-binary / open</option></select></div>
+      <div class="f"><label class="label" for="fAge">Age group on race day</label><select id="fAge"></select></div>
+      <div class="f"><label class="label" for="fDiv">Division</label>
+        <select id="fDiv"><option>Open</option><option>Pro / Elite</option><option>Doubles</option><option>Relay</option><option>Adaptive</option></select></div>
+    </div>
+    <div class="f"><label class="label" for="fNotes">Notes (only you see these)</label><textarea id="fNotes" placeholder="Hotel, bib pick-up time, pacing plan…"></textarea></div>
+    <label class="check" for="fPublic"><input type="checkbox" id="fPublic" checked> Show me on this race's runner list and leaderboard</label>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn red" type="submit" id="saveBtn">Save race</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CATALOG = [{"id":"R001","n":"Tokyo Marathon","c":"Marathon","d":42.195,"co":"Japan","ci":"Tokyo","dt":"2027-03-07","w":"1st Sun Mar","s":"09:10"},{"id":"R002","n":"Boston Marathon","c":"Marathon","d":42.195,"co":"USA","ci":"Boston, MA","dt":"2027-04-19","w":"Patriots' Day (3rd Mon Apr)","s":"~09:00–11:30 (waves)"},{"id":"R003","n":"London Marathon (Double)","c":"Marathon","d":42.195,"co":"UK","ci":"London","dt":"2027-04-24","w":"Late Apr; 2027 = Sat 24 + Sun 25","s":"~10:00"},{"id":"R004","n":"Sanlam Cape Town Marathon","c":"Marathon","d":42.195,"co":"South Africa","ci":"Cape Town","dt":"2027-05-23","w":"Late May","s":"~06:00"},{"id":"R005","n":"TCS Sydney Marathon","c":"Marathon","d":42.195,"co":"Australia","ci":"Sydney","dt":"2027-08-29","w":"Last Sun Aug","s":"~06:30"},{"id":"R006","n":"BMW Berlin Marathon","c":"Marathon","d":42.195,"co":"Germany","ci":"Berlin","dt":"2027-09-26","w":"Last Sun Sep","s":"09:15"},{"id":"R007","n":"Bank of America Chicago Marathon","c":"Marathon","d":42.195,"co":"USA","ci":"Chicago, IL","dt":"2027-10-10","w":"2nd Sun Oct","s":"07:30"},{"id":"R008","n":"TCS New York City Marathon","c":"Marathon","d":42.195,"co":"USA","ci":"New York, NY","dt":"2027-11-07","w":"1st Sun Nov","s":"~08:00–11:00 (waves)"},{"id":"R009","n":"Shanghai Marathon","c":"Marathon","d":42.195,"co":"China","ci":"Shanghai","dt":"2026-12-06","w":"Early Dec","s":"~07:00"},{"id":"R010","n":"Valencia Marathon","c":"Marathon","d":42.195,"co":"Spain","ci":"Valencia","dt":"","w":"1st Sun Dec","s":"08:15"},{"id":"R011","n":"TCS Amsterdam Marathon","c":"Marathon","d":42.195,"co":"Netherlands","ci":"Amsterdam","dt":"","w":"3rd Sun Oct","s":"~09:30"},{"id":"R012","n":"NN Marathon Rotterdam","c":"Marathon","d":42.195,"co":"Netherlands","ci":"Rotterdam","dt":"","w":"Mid Apr","s":"~10:00"},{"id":"R013","n":"Paris Marathon","c":"Marathon","d":42.195,"co":"France","ci":"Paris","dt":"","w":"Early Apr","s":"~08:00"},{"id":"R014","n":"Zurich Maratón de Sevilla","c":"Marathon","d":42.195,"co":"Spain","ci":"Seville","dt":"","w":"Late Feb","s":"~08:30"},{"id":"R015","n":"Athens Authentic Marathon","c":"Marathon","d":42.195,"co":"Greece","ci":"Athens","dt":"","w":"2nd Sun Nov","s":"~09:00"},{"id":"R016","n":"Frankfurt Marathon","c":"Marathon","d":42.195,"co":"Germany","ci":"Frankfurt","dt":"","w":"Last Sun Oct","s":"~10:00"},{"id":"R017","n":"Haspa Marathon Hamburg","c":"Marathon","d":42.195,"co":"Germany","ci":"Hamburg","dt":"","w":"Late Apr","s":"~09:30"},{"id":"R018","n":"Run Rome The Marathon","c":"Marathon","d":42.195,"co":"Italy","ci":"Rome","dt":"","w":"Mid Mar","s":"~08:00"},{"id":"R019","n":"Zurich Marató de Barcelona","c":"Marathon","d":42.195,"co":"Spain","ci":"Barcelona","dt":"","w":"Mid Mar","s":"~08:30"},{"id":"R020","n":"Big Sur International Marathon","c":"Marathon","d":42.195,"co":"USA","ci":"Big Sur, CA","dt":"","w":"Late Apr","s":"~06:45"},{"id":"R021","n":"Los Angeles Marathon","c":"Marathon","d":42.195,"co":"USA","ci":"Los Angeles, CA","dt":"","w":"Mid Mar","s":"~06:45"},{"id":"R022","n":"Marine Corps Marathon","c":"Marathon","d":42.195,"co":"USA","ci":"Arlington, VA","dt":"","w":"Last Sun Oct","s":"~07:55"},{"id":"R023","n":"Chevron Houston Marathon","c":"Marathon","d":42.195,"co":"USA","ci":"Houston, TX","dt":"","w":"Mid Jan","s":"~07:00"},{"id":"R024","n":"Honolulu Marathon","c":"Marathon","d":42.195,"co":"USA","ci":"Honolulu, HI","dt":"","w":"2nd Sun Dec","s":"05:00"},{"id":"R025","n":"Maratón de la Ciudad de México","c":"Marathon","d":42.195,"co":"Mexico","ci":"Mexico City","dt":"","w":"Late Aug","s":"~06:00"},{"id":"R026","n":"Maratón de Buenos Aires","c":"Marathon","d":42.195,"co":"Argentina","ci":"Buenos Aires","dt":"","w":"Late Sep","s":"~07:00"},{"id":"R027","n":"Seoul Marathon","c":"Marathon","d":42.195,"co":"South Korea","ci":"Seoul","dt":"","w":"Mid Mar","s":"~08:00"},{"id":"R028","n":"Osaka Marathon","c":"Marathon","d":42.195,"co":"Japan","ci":"Osaka","dt":"","w":"Late Feb","s":"~09:15"},{"id":"R029","n":"Beijing Marathon","c":"Marathon","d":42.195,"co":"China","ci":"Beijing","dt":"","w":"Late Oct / early Nov","s":"~07:30"},{"id":"R030","n":"Xiamen Marathon","c":"Marathon","d":42.195,"co":"China","ci":"Xiamen","dt":"","w":"Early Jan","s":"~07:30"},{"id":"R031","n":"Wuxi Marathon","c":"Marathon","d":42.195,"co":"China","ci":"Wuxi","dt":"","w":"Mid/late Mar","s":"~07:30"},{"id":"R032","n":"Great Wall Marathon","c":"Marathon","d":42.195,"co":"China","ci":"Tianjin (Huangyaguan)","dt":"","w":"Mid May","s":"~07:30"},{"id":"R033","n":"Standard Chartered Hong Kong Marathon","c":"Marathon","d":42.195,"co":"Hong Kong SAR","ci":"Hong Kong","dt":"","w":"Feb","s":"~06:30"},{"id":"R034","n":"Standard Chartered Singapore Marathon","c":"Marathon","d":42.195,"co":"Singapore","ci":"Singapore","dt":"","w":"Early Dec","s":"~04:30 (pre-dawn)"},{"id":"R035","n":"Gold Coast Marathon","c":"Marathon","d":42.195,"co":"Australia","ci":"Gold Coast","dt":"","w":"1st weekend Jul","s":"~06:00"},{"id":"R036","n":"Melbourne Marathon","c":"Marathon","d":42.195,"co":"Australia","ci":"Melbourne","dt":"","w":"Mid Oct","s":"~06:00"},{"id":"R037","n":"Tata Mumbai Marathon","c":"Marathon","d":42.195,"co":"India","ci":"Mumbai","dt":"2027-01-17","w":"3rd Sun Jan","s":"~05:00 (amateur full)"},{"id":"R038","n":"New Delhi Marathon","c":"Marathon","d":42.195,"co":"India","ci":"New Delhi","dt":"","w":"Late Feb","s":"~05:00"},{"id":"R039","n":"Ladakh Marathon","c":"Marathon","d":42.195,"co":"India","ci":"Leh, Ladakh","dt":"","w":"Early/mid Sep","s":"~06:00"},{"id":"R040","n":"Bengaluru Marathon","c":"Marathon","d":42.195,"co":"India","ci":"Bengaluru","dt":"","w":"Oct","s":"~04:30"},{"id":"R041","n":"Hyderabad Marathon","c":"Marathon","d":42.195,"co":"India","ci":"Hyderabad","dt":"","w":"Late Aug","s":"~05:00"},{"id":"R042","n":"Everest Marathon (Tenzing Hillary)","c":"Marathon","d":42.195,"co":"Nepal","ci":"Everest Base Camp","dt":"","w":"29 May (fixed)","s":"~06:00"},{"id":"R043","n":"Techcombank Ho Chi Minh City International Marathon","c":"Marathon","d":42.195,"co":"Vietnam","ci":"Ho Chi Minh City","dt":"2026-12-06","w":"Early Dec","s":"Pre-dawn – verify"},{"id":"R044","n":"VnExpress Marathon HCMC Midnight","c":"Marathon","d":42.195,"co":"Vietnam","ci":"Ho Chi Minh City","dt":"","w":"Mar (2026: 22 Mar)","s":"Evening/night"},{"id":"R045","n":"Techcombank Hanoi International Marathon","c":"Marathon","d":42.195,"co":"Vietnam","ci":"Hanoi","dt":"","w":"Oct","s":"Pre-dawn – verify"},{"id":"R046","n":"VnExpress Marathon Hanoi Midnight","c":"Marathon","d":42.195,"co":"Vietnam","ci":"Hanoi","dt":"","w":"Nov","s":"Night"},{"id":"R047","n":"Danang International Marathon","c":"Marathon","d":42.195,"co":"Vietnam","ci":"Da Nang","dt":"","w":"Mar (2026: 22 Mar)","s":"~04:30"},{"id":"R048","n":"Great North Run","c":"Half Marathon","d":21.0975,"co":"UK","ci":"Newcastle","dt":"","w":"2nd Sun Sep","s":"~10:30"},{"id":"R049","n":"Copenhagen Half Marathon","c":"Half Marathon","d":21.0975,"co":"Denmark","ci":"Copenhagen","dt":"","w":"Mid Sep","s":"~10:00"},{"id":"R050","n":"Valencia Half Marathon","c":"Half Marathon","d":21.0975,"co":"Spain","ci":"Valencia","dt":"","w":"Late Oct","s":"~08:30"},{"id":"R051","n":"Berlin Half Marathon","c":"Half Marathon","d":21.0975,"co":"Germany","ci":"Berlin","dt":"","w":"Early Apr","s":"~10:00"},{"id":"R052","n":"Lisbon Half Marathon","c":"Half Marathon","d":21.0975,"co":"Portugal","ci":"Lisbon","dt":"","w":"Mar","s":"~10:30"},{"id":"R053","n":"Prague Half Marathon","c":"Half Marathon","d":21.0975,"co":"Czechia","ci":"Prague","dt":"","w":"Early Apr","s":"~10:00"},{"id":"R054","n":"Ras Al Khaimah Half Marathon","c":"Half Marathon","d":21.0975,"co":"UAE","ci":"Ras Al Khaimah","dt":"","w":"Feb","s":"~07:00"},{"id":"R055","n":"United Airlines NYC Half","c":"Half Marathon","d":21.0975,"co":"USA","ci":"New York, NY","dt":"","w":"Mid Mar","s":"~07:30"},{"id":"R056","n":"Vedanta Delhi Half Marathon","c":"Half Marathon","d":21.0975,"co":"India","ci":"New Delhi","dt":"","w":"Oct (2026: 18 Oct)","s":"~05:00"},{"id":"R057","n":"Mumbai Half Marathon","c":"Half Marathon","d":21.0975,"co":"India","ci":"Mumbai","dt":"","w":"Late Aug (2026: 30 Aug)","s":"~05:00"},{"id":"R058","n":"AJC Peachtree Road Race","c":"10K","d":10.0,"co":"USA","ci":"Atlanta, GA","dt":"2027-07-04","w":"4 July (fixed)","s":"~06:30 (waves)"},{"id":"R059","n":"BOLDER BOULDER","c":"10K","d":10.0,"co":"USA","ci":"Boulder, CO","dt":"2027-05-31","w":"Memorial Day (fixed)","s":"~07:00 (waves)"},{"id":"R060","n":"10K Valencia Ibercaja","c":"10K","d":10.0,"co":"Spain","ci":"Valencia","dt":"","w":"Mid Jan","s":"~09:30"},{"id":"R061","n":"TCS World 10K Bengaluru","c":"10K","d":10.0,"co":"India","ci":"Bengaluru","dt":"","w":"Late Apr / May","s":"~05:30"},{"id":"R062","n":"parkrun (weekly 5K, global)","c":"5K","d":5.0,"co":"Multiple (20+ countries)","ci":"Thousands of local parks","dt":"","w":"Every Saturday","s":"07:00–09:00 local"},{"id":"R063","n":"Carlsbad 5000","c":"5K","d":5.0,"co":"USA","ci":"Carlsbad, CA","dt":"","w":"Early Apr","s":"~07:00 (waves)"},{"id":"R064","n":"Monaco Run 5K","c":"5K","d":5.0,"co":"Monaco","ci":"Monaco","dt":"","w":"Feb","s":"Verify"},{"id":"R065","n":"HOKA UTMB Mont-Blanc","c":"Ultra","d":174.0,"co":"France/Italy/Switzerland","ci":"Chamonix","dt":"","w":"Last week Aug","s":"Fri evening"},{"id":"R066","n":"Western States 100","c":"Ultra","d":161.0,"co":"USA","ci":"Olympic Valley → Auburn, CA","dt":"2027-06-26","w":"Last weekend Jun","s":"05:00"},{"id":"R067","n":"Comrades Marathon (100th)","c":"Ultra","d":91.0,"co":"South Africa","ci":"Pietermaritzburg → Durban","dt":"2027-06-13","w":"Mid Jun","s":"05:00"},{"id":"R068","n":"Two Oceans Ultra","c":"Ultra","d":56.0,"co":"South Africa","ci":"Cape Town","dt":"","w":"Easter Saturday","s":"~05:30"},{"id":"R069","n":"Badwater 135","c":"Ultra","d":217.0,"co":"USA","ci":"Death Valley, CA","dt":"","w":"Mid Jul","s":"Evening waves"},{"id":"R070","n":"Marathon des Sables","c":"Ultra","d":250.0,"co":"Morocco","ci":"Sahara (Ouarzazate region)","dt":"","w":"Apr","s":"Daily stages"},{"id":"R071","n":"Spartathlon","c":"Ultra","d":246.0,"co":"Greece","ci":"Athens → Sparta","dt":"","w":"Last Fri Sep","s":"07:00"},{"id":"R072","n":"Lavaredo Ultra Trail by UTMB","c":"Ultra","d":120.0,"co":"Italy","ci":"Cortina d'Ampezzo","dt":"","w":"Late Jun","s":"Fri night"},{"id":"R073","n":"Hardrock 100","c":"Ultra","d":161.0,"co":"USA","ci":"Silverton, CO","dt":"","w":"Mid Jul","s":"06:00"},{"id":"R074","n":"Leadville Trail 100 Run","c":"Ultra","d":161.0,"co":"USA","ci":"Leadville, CO","dt":"","w":"Mid/late Aug","s":"04:00"},{"id":"R075","n":"Ultra-Trail Australia by UTMB","c":"Ultra","d":100.0,"co":"Australia","ci":"Katoomba, Blue Mountains","dt":"","w":"Mid May","s":"~06:00"},{"id":"R076","n":"Ultra-Trail Kosciuszko by UTMB","c":"Ultra","d":100.0,"co":"Australia","ci":"Thredbo, NSW","dt":"2026-11-26","w":"Late Nov","s":"Verify"},{"id":"R077","n":"Tarawera Ultramarathon by UTMB","c":"Ultra","d":102.0,"co":"New Zealand","ci":"Rotorua","dt":"2027-02-13","w":"Mid Feb","s":"Early morning"},{"id":"R078","n":"Hiroshima Ultra-Trail by UTMB (new)","c":"Ultra","d":100.0,"co":"Japan","ci":"Hiroshima / Miyajima","dt":"2027-04-09","w":"9–11 Apr 2027","s":"Verify"},{"id":"R079","n":"Ultra Trail Chattanooga by UTMB (new)","c":"Ultra","d":100.0,"co":"USA","ci":"Chattanooga, TN","dt":"2027-06-04","w":"4–6 Jun 2027","s":"Verify"},{"id":"R080","n":"HOKA Chiang Mai Thailand by UTMB","c":"Ultra","d":160.0,"co":"Thailand","ci":"Chiang Mai","dt":"","w":"Early Dec","s":"Verify"},{"id":"R081","n":"HOKA Val d'Aran by UTMB","c":"Ultra","d":163.0,"co":"Spain","ci":"Vielha","dt":"","w":"Early Jul","s":"Verify"},{"id":"R082","n":"Trail Alsace by UTMB","c":"Ultra","d":160.0,"co":"France","ci":"Obernai","dt":"2027-05-13","w":"13–16 May 2027","s":"Verify"},{"id":"R083","n":"Trail 100 Andorra by UTMB","c":"Ultra","d":160.0,"co":"Andorra","ci":"Ordino","dt":"2027-06-10","w":"10–13 Jun 2027","s":"Verify"},{"id":"R084","n":"Eiger Ultra Trail by UTMB","c":"Ultra","d":160.0,"co":"Switzerland","ci":"Grindelwald","dt":"2027-07-14","w":"14–18 Jul 2027","s":"Verify"},{"id":"R085","n":"Vietnam Mountain Marathon","c":"Ultra","d":100.0,"co":"Vietnam","ci":"Sa Pa","dt":"","w":"Sep","s":"Verify"},{"id":"R086","n":"Khardung La Challenge","c":"Ultra","d":72.0,"co":"India","ci":"Ladakh","dt":"","w":"Sep (Ladakh Marathon week)","s":"Early morning"},{"id":"R087","n":"La Ultra – The High","c":"Ultra","d":333.0,"co":"India","ci":"Ladakh","dt":"","w":"Aug","s":"Verify"},{"id":"R088","n":"Big's Backyard Ultra – Individual World Championship","c":"Backyard Ultra","d":6.706,"co":"USA","ci":"Bell Buckle, TN","dt":"","w":"3rd Sat Oct, odd years (next: 2027)","s":"07:00, then every hour"},{"id":"R089","n":"Backyard Ultra World Team Championships","c":"Backyard Ultra","d":6.706,"co":"Multiple","ci":"National satellite venues","dt":"","w":"3rd Sat Oct, even years (next: 2028)","s":"Same hour worldwide"},{"id":"R090","n":"Dead Cow Gully Backyard Ultra","c":"Backyard Ultra","d":6.706,"co":"Australia","ci":"Queensland","dt":"","w":"Jun","s":"Verify"},{"id":"R091","n":"Biotropika Backyard Ultra","c":"Backyard Ultra","d":6.706,"co":"Russia","ci":"Leningrad Region","dt":"","w":"Verify","s":"Verify"},{"id":"R092","n":"MAD Backyard Ultra","c":"Backyard Ultra","d":6.706,"co":"USA","ci":"East Ridge, TN","dt":"","w":"Mid Jan","s":"08:00"},{"id":"R093","n":"Backyard Ultra of Northern Utah","c":"Backyard Ultra","d":6.706,"co":"USA","ci":"Mantua, UT","dt":"","w":"Late May","s":"08:00"},{"id":"R094","n":"IRONMAN World Championship","c":"IRONMAN 140.6","d":226.0,"co":"USA","ci":"Kailua-Kona, HI","dt":"","w":"Oct (2026: 10 Oct)","s":"~06:25 pro / ~06:50 AG"},{"id":"R095","n":"Challenge Roth","c":"IRONMAN 140.6","d":226.0,"co":"Germany","ci":"Roth","dt":"","w":"Early Jul","s":"~06:30"},{"id":"R096","n":"IRONMAN Frankfurt (European Champs)","c":"IRONMAN 140.6","d":226.0,"co":"Germany","ci":"Frankfurt","dt":"","w":"Late Jun / early Jul","s":"~06:30"},{"id":"R097","n":"IRONMAN Lake Placid","c":"IRONMAN 140.6","d":226.0,"co":"USA","ci":"Lake Placid, NY","dt":"","w":"Late Jul","s":"~06:30"},{"id":"R098","n":"IRONMAN Texas","c":"IRONMAN 140.6","d":226.0,"co":"USA","ci":"The Woodlands, TX","dt":"","w":"Apr","s":"~06:30"},{"id":"R099","n":"IRONMAN Florida","c":"IRONMAN 140.6","d":226.0,"co":"USA","ci":"Panama City Beach, FL","dt":"","w":"Early Nov","s":"~06:30"},{"id":"R100","n":"IRONMAN Cozumel","c":"IRONMAN 140.6","d":226.0,"co":"Mexico","ci":"Cozumel","dt":"","w":"Late Nov","s":"~06:30"},{"id":"R101","n":"IRONMAN Barcelona","c":"IRONMAN 140.6","d":226.0,"co":"Spain","ci":"Calella","dt":"","w":"Early Oct","s":"~08:00"},{"id":"R102","n":"IRONMAN Copenhagen","c":"IRONMAN 140.6","d":226.0,"co":"Denmark","ci":"Copenhagen","dt":"","w":"Mid Aug","s":"~07:00"},{"id":"R103","n":"IRONMAN Wales","c":"IRONMAN 140.6","d":226.0,"co":"UK","ci":"Tenby","dt":"","w":"Mid Sep","s":"~07:00"},{"id":"R104","n":"IRONMAN Lanzarote","c":"IRONMAN 140.6","d":226.0,"co":"Spain","ci":"Puerto del Carmen","dt":"","w":"May","s":"~07:00"},{"id":"R105","n":"IRONMAN African Championship","c":"IRONMAN 140.6","d":226.0,"co":"South Africa","ci":"Gqeberha (Nelson Mandela Bay)","dt":"","w":"Mar/Apr","s":"~06:30"},{"id":"R106","n":"IRONMAN New Zealand","c":"IRONMAN 140.6","d":226.0,"co":"New Zealand","ci":"Taupō","dt":"","w":"Early Mar","s":"~06:45"},{"id":"R107","n":"IRONMAN Australia","c":"IRONMAN 140.6","d":226.0,"co":"Australia","ci":"Port Macquarie","dt":"","w":"Early May","s":"~06:30"},{"id":"R108","n":"IRONMAN Cairns","c":"IRONMAN 140.6","d":226.0,"co":"Australia","ci":"Cairns","dt":"","w":"Jun","s":"~06:30"},{"id":"R109","n":"IRONMAN Western Australia","c":"IRONMAN 140.6","d":226.0,"co":"Australia","ci":"Busselton","dt":"","w":"Early Dec","s":"~05:45"},{"id":"R110","n":"IRONMAN Malaysia","c":"IRONMAN 140.6","d":226.0,"co":"Malaysia","ci":"Langkawi","dt":"","w":"Nov","s":"~07:30"},{"id":"R111","n":"IRONMAN Vietnam","c":"IRONMAN 140.6","d":226.0,"co":"Vietnam","ci":"Da Nang","dt":"","w":"May (2026: 10 May)","s":"~05:45"},{"id":"R112","n":"IRONMAN Brasil","c":"IRONMAN 140.6","d":226.0,"co":"Brazil","ci":"Florianópolis","dt":"","w":"Late May","s":"~07:00"},{"id":"R113","n":"IRONMAN 70.3 World Championship 2027","c":"IRONMAN 70.3","d":113.0,"co":"USA","ci":"Chattanooga, TN","dt":"2027-08-28","w":"28–29 Aug 2027","s":"~07:00"},{"id":"R114","n":"IRONMAN 70.3 Da Nang","c":"IRONMAN 70.3","d":113.0,"co":"Vietnam","ci":"Da Nang","dt":"2027-05-09","w":"Early May","s":"05:45"},{"id":"R115","n":"IRONMAN 70.3 Ha Long Bay (new)","c":"IRONMAN 70.3","d":113.0,"co":"Vietnam","ci":"Ha Long, Quang Ninh","dt":"2027-03-21","w":"21 Mar 2027 (inaugural)","s":"Verify"},{"id":"R116","n":"IRONMAN 70.3 Goa","c":"IRONMAN 70.3","d":113.0,"co":"India","ci":"Panaji, Goa","dt":"","w":"Late Oct / Nov","s":"~06:30"},{"id":"R117","n":"IRONMAN 70.3 Dubai","c":"IRONMAN 70.3","d":113.0,"co":"UAE","ci":"Dubai","dt":"","w":"Feb","s":"~06:30"},{"id":"R118","n":"IRONMAN 70.3 Bahrain","c":"IRONMAN 70.3","d":113.0,"co":"Bahrain","ci":"Manama","dt":"","w":"Dec","s":"~06:30"},{"id":"R119","n":"IRONMAN 70.3 Doha (new)","c":"IRONMAN 70.3","d":113.0,"co":"Qatar","ci":"Doha","dt":"","w":"Early 2027 (inaugural)","s":"Verify"},{"id":"R120","n":"IRONMAN 70.3 Hengqin (new)","c":"IRONMAN 70.3","d":113.0,"co":"China","ci":"Hengqin, Zhuhai","dt":"","w":"2026 inaugural – 2027 verify","s":"Verify"},{"id":"R121","n":"IRONMAN 70.3 Bintan","c":"IRONMAN 70.3","d":113.0,"co":"Indonesia","ci":"Bintan","dt":"","w":"Aug","s":"~07:00"},{"id":"R122","n":"IRONMAN 70.3 Cebu","c":"IRONMAN 70.3","d":113.0,"co":"Philippines","ci":"Lapu-Lapu, Cebu","dt":"","w":"Aug","s":"~06:00"},{"id":"R123","n":"IRONMAN 70.3 Langkawi","c":"IRONMAN 70.3","d":113.0,"co":"Malaysia","ci":"Langkawi","dt":"","w":"Verify","s":"Verify"},{"id":"R124","n":"IRONMAN 70.3 Sunshine Coast","c":"IRONMAN 70.3","d":113.0,"co":"Australia","ci":"Mooloolaba","dt":"","w":"Sep","s":"~06:00"},{"id":"R125","n":"IRONMAN 70.3 Geelong","c":"IRONMAN 70.3","d":113.0,"co":"Australia","ci":"Geelong","dt":"","w":"Feb","s":"~06:30"},{"id":"R126","n":"IRONMAN 70.3 Taupō","c":"IRONMAN 70.3","d":113.0,"co":"New Zealand","ci":"Taupō","dt":"","w":"Dec","s":"~07:00"},{"id":"R127","n":"IRONMAN 70.3 Oceanside","c":"IRONMAN 70.3","d":113.0,"co":"USA","ci":"Oceanside, CA","dt":"","w":"Spring (2027 date TBD)","s":"~06:30"},{"id":"R128","n":"IRONMAN 70.3 Mont-Tremblant","c":"IRONMAN 70.3","d":113.0,"co":"Canada","ci":"Mont-Tremblant, QC","dt":"","w":"Jun","s":"~07:00"},{"id":"R129","n":"IRONMAN 70.3 Muskoka","c":"IRONMAN 70.3","d":113.0,"co":"Canada","ci":"Huntsville, ON","dt":"","w":"Early Jul (2026: 5 Jul)","s":"~07:00"},{"id":"R130","n":"IRONMAN 70.3 Puerto Rico","c":"IRONMAN 70.3","d":113.0,"co":"Puerto Rico","ci":"San Juan","dt":"","w":"Mar","s":"~06:30"},{"id":"R131","n":"IRONMAN 70.3 Indian Wells–La Quinta","c":"IRONMAN 70.3","d":113.0,"co":"USA","ci":"La Quinta, CA","dt":"","w":"Early Dec","s":"~07:00"},{"id":"R132","n":"IRONMAN 70.3 Mallorca","c":"IRONMAN 70.3","d":113.0,"co":"Spain","ci":"Alcúdia","dt":"","w":"May","s":"~08:00"},{"id":"R133","n":"IRONMAN 70.3 Jönköping (European Champs)","c":"IRONMAN 70.3","d":113.0,"co":"Sweden","ci":"Jönköping","dt":"","w":"Early Jul (2026: 5 Jul)","s":"~08:00"},{"id":"R134","n":"IRONMAN 70.3 Zell am See-Kaprun","c":"IRONMAN 70.3","d":113.0,"co":"Austria","ci":"Zell am See","dt":"","w":"Late Aug / Sep","s":"~08:00"},{"id":"R135","n":"IRONMAN 70.3 Kraichgau","c":"IRONMAN 70.3","d":113.0,"co":"Germany","ci":"Bad Schönborn","dt":"","w":"Jun","s":"~08:00"},{"id":"R136","n":"IRONMAN 70.3 Nice","c":"IRONMAN 70.3","d":113.0,"co":"France","ci":"Nice","dt":"","w":"Sep (2026 WC: 12–13 Sep)","s":"~07:00"},{"id":"R137","n":"IRONMAN 70.3 Puerto Varas (new)","c":"IRONMAN 70.3","d":113.0,"co":"Chile","ci":"Puerto Varas","dt":"","w":"2027 inaugural – verify","s":"Verify"},{"id":"R138","n":"IRONMAN 70.3 Curitiba (new)","c":"IRONMAN 70.3","d":113.0,"co":"Brazil","ci":"Curitiba","dt":"","w":"2027 inaugural – verify","s":"Verify"},{"id":"R139","n":"PUMA HYROX World Championships 2027","c":"HYROX","d":8.0,"co":"Hong Kong SAR","ci":"Hong Kong (AsiaWorld-Expo)","dt":"2027-06-10","w":"10–13 Jun 2027","s":"Wave starts all day"}];
+const EVENTS = ["5K","10K","Half Marathon","Marathon","Ultra","Backyard Ultra","IRONMAN 70.3","IRONMAN 140.6","HYROX","Other"];
+const DEF_KM = {"5K":5,"10K":10,"Half Marathon":21.0975,"Marathon":42.195,"IRONMAN 70.3":113,"IRONMAN 140.6":226,"HYROX":8,"Backyard Ultra":6.706};
+const AGES = ["U20","20–24","25–29","30–34","35–39","40–44","45–49","50–54","55–59","60–64","65–69","70–74","75–79","80+"];
+const SEX = {F:"Women",M:"Men",X:"Open"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- time helpers ---------- */
+function parseT(s){ if(!s) return null; const p=String(s).trim().split(":").map(Number); if(p.some(isNaN)) return null;
+  if(p.length===3) return p[0]*3600+p[1]*60+p[2]; if(p.length===2) return p[0]*60+p[1]; if(p.length===1) return p[0]*60; return null; }
+function fmtT(s){ if(s==null) return "—"; s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
+  return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0"); }
+function today(){ const d=new Date(); return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+function dOf(iso){ const [y,m,d]=iso.split("-").map(Number); return new Date(y,m-1,d); }
+function daysTo(iso){ return Math.round((dOf(iso)-today())/86400000); }
+function status(r){ const n=daysTo(r.date); if(n>7) return {k:"up",t:"In "+n+" days"}; if(n>0) return {k:"week",t:n===1?"Tomorrow":"Race week · "+n+" days"}; if(n===0) return {k:"day",t:"Race day"}; return {k:"done",t:"Finished"}; }
+function fmtDate(iso){ return dOf(iso).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"}); }
+function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"race"; }
+function raceKey(r){ return (r.catId ? r.catId : "c-"+slug(r.name)) + "-" + r.date; }
+
+/* ---------- state ---------- */
+let db=null, user=null, assets=null, uid=null, canWrite=null, isOwner=false, mode="loading";
+let mine={races:{}};            // my document
+let everyone={};                // uid -> doc data (all runners)
+let verif={};                   // raceKey -> {v:{uid:true}, h:{uid:true}} (owner-only)
+let names={};                   // uid -> display name
+let sel=null, tab="board", filt={sex:"all",age:"all"};
+let writeChain=Promise.resolve();
+const LOCALKEY="raceHub.local.v1";
+
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200); }
+
+/* ---------- persistence ---------- */
+function myRef(){ return db.doc("entries/"+uid); }
+function persist(){
+  if(mode!=="live"){ try{ localStorage.setItem(LOCALKEY, JSON.stringify(mine)); }catch(e){} everyone[uid||"me"]=mine; render(); return Promise.resolve(); }
+  everyone[uid]=mine; render();
+  const body=JSON.parse(JSON.stringify(mine)); body.updatedAt=new Date().toISOString();
+  writeChain=writeChain.then(()=>myRef().set(body)).catch(e=>{
+    if(e&&e.code==="invalid_argument"){ canWrite=false; showBanner("You can view this hub, but your access level doesn't allow saving. Ask the owner for Contributor access."); }
+    else if(e&&e.code==="quota_exceeded"){ toast("Storage is full. Remove old photos or races."); }
+    else toast("Couldn't save. Check your connection and try again.");
+  });
+  return writeChain;
+}
+function showBanner(t){ const b=$("modeBanner"); b.textContent=t; b.hidden=!t; }
+
+/* ---------- render ---------- */
+function myRaces(){ return Object.entries(mine.races||{}).map(([k,r])=>({...r,key:k})).sort((a,b)=>a.date.localeCompare(b.date)); }
+function runnersFor(key){
+  const out=[];
+  for(const [id,doc] of Object.entries(everyone)){ const r=doc&&doc.races&&doc.races[key]; if(r && (r.public || id===(uid||"me"))) out.push({uid:id, r}); }
+  return out;
+}
+
+function renderBoard(){
+  const up=myRaces().filter(r=>daysTo(r.date)>=0);
+  const next=up[0];
+  if(!next){ $("bEyebrow").textContent="Race Day Hub"; $("bTitle").textContent= myRaces().length?"All races done. Log your results":"Your races, results and photos";
+    $("bClock").firstChild.nodeValue = myRaces().length? String(myRaces().length).padStart(2,"0") : "--:--";
+    $("bClockLbl").textContent = myRaces().length? "races on your list" : "Add a race to start the countdown"; return; }
+  const n=daysTo(next.date);
+  $("bEyebrow").textContent="Next up · "+next.event+(next.city?" · "+next.city:"");
+  $("bTitle").textContent=next.name;
+  $("bSub").textContent=fmtDate(next.date)+(next.start?" · start "+next.start:"")+(next.bib?" · bib "+next.bib:"")+(next.goal?" · goal "+next.goal:"");
+  $("bClock").firstChild.nodeValue = n===0 ? "RACE DAY" : String(n).padStart(2,"0")+" DAYS";
+  $("bClockLbl").textContent = n===0 ? "Good luck out there" : "until the start line";
+}
+
+function renderList(){
+  const list=myRaces();
+  $("raceList").innerHTML = list.length ? list.map(r=>{ const s=status(r);
+    return `<button type="button" class="rcard" id="rc-${esc(r.key)}" data-key="${esc(r.key)}" aria-current="${sel===r.key}">
+      <span style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="rn">${esc(r.name)}</span><span class="pill ${s.k}">${esc(s.t)}</span></span>
+      <span class="meta">${esc(r.event)} · ${esc(fmtDate(r.date))}${r.city?" · "+esc(r.city):""}</span>
+      ${r.result?`<span class="meta">Result <b class="num" style="color:var(--ink)">${esc(r.event==="Backyard Ultra"?(r.result.laps+" laps"):fmtT(r.result.time))}</b></span>`:""}
+    </button>`; }).join("")
+    : `<div class="empty">No races yet. Add one, or pick from the upcoming races below.</div>`;
+  const have=new Set(list.map(r=>r.catId));
+  const t=today();
+  const ups=CATALOG.filter(c=>c.dt && dOf(c.dt)>=t && !have.has(c.id)).sort((a,b)=>a.dt.localeCompare(b.dt)).slice(0,8);
+  $("quick").innerHTML = ups.map(c=>`<button type="button" class="chip" data-quick="${c.id}">${esc(c.n)} · ${esc(dOf(c.dt).toLocaleDateString(undefined,{day:"numeric",month:"short"}))}</button>`).join("");
+}
+
+function renderDetail(){
+  const el=$("detail");
+  const r = sel && mine.races[sel] ? {...mine.races[sel], key:sel} : null;
+  if(!r){ el.innerHTML=`<div class="empty" style="padding:48px 24px"><h2 style="font-size:28px;text-transform:uppercase;margin-bottom:8px">Pick or add a race</h2>
+      <p>Each race gets a runner list before race day, a leaderboard after it, your result with splits, and a photo wall.</p>
+      <button class="btn red" type="button" data-act="add">+ Add your first race</button></div>`; return; }
+  const s=status(r), runners=runnersFor(r.key);
+  const facts=[["Date",fmtDate(r.date)],["Start",r.start],["Distance",r.km?(+r.km).toLocaleString()+" km":""],["Bib",r.bib],["Wave",r.wave],["Goal",r.goal],["Division",r.div],["Category",SEX[r.sex]+" · "+r.age],["Runners on hub",String(runners.length)]].filter(f=>f[1]);
+  el.innerHTML = `<div class="dhead">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap">
+        <div><div class="label">${esc(r.event)}${r.city?" · "+esc(r.city):""}${r.country?", "+esc(r.country):""}</div><h2>${esc(r.name)}</h2></div>
+        <span class="pill ${s.k}">${esc(s.t)}</span></div>
+      <div class="facts">${facts.map(f=>`<span>${esc(f[0])} <b>${esc(f[1])}</b></span>`).join("")}</div>
+      ${r.notes?`<div class="note">📝 ${esc(r.notes)}</div>`:""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" type="button" data-act="edit">Edit race</button><button class="btn ghost sm" type="button" data-act="remove">Remove</button></div>
+    </div>
+    <div class="tabs" role="tablist">
+      ${[["board",s.k==="done"?"Leaderboard":"Who's racing"],["result","My result"],["photos","Photos"]].map(([k,l])=>`<button class="tab" role="tab" type="button" id="tab-${k}" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}
+    </div>
+    <div class="pad" id="tabBody">${tab==="board"?boardHTML(r,runners):tab==="result"?resultHTML(r):photosHTML(r,runners)}</div>`;
+  if(tab==="board") resolveNames(runners.map(x=>x.uid));
+}
+
+function displayName(id){ if(id===(uid||"me")) return "You"; return names[id] || "Runner"; }
+
+function boardHTML(r,runners){
+  const done=status(r).k==="done";
+  const ageOpts=["all",...AGES].map(a=>`<option value="${a}" ${filt.age===a?"selected":""}>${a==="all"?"All ages":a}</option>`).join("");
+  const sexOpts=[["all","Everyone"],["F","Women"],["M","Men"],["X","Open"]].map(([v,l])=>`<option value="${v}" ${filt.sex===v?"selected":""}>${l}</option>`).join("");
+  const filters=`<div class="filters"><div class="f"><label class="label" for="flSex">Category</label><select id="flSex">${sexOpts}</select></div>
+    <div class="f"><label class="label" for="flAge">Age group</label><select id="flAge">${ageOpts}</select></div>
+    <span class="note">${runners.length} on this hub</span></div>`;
+  let rows=runners.filter(x=>(filt.sex==="all"||x.r.sex===filt.sex)&&(filt.age==="all"||x.r.age===filt.age)&&!(verif[r.key]?.h?.[x.uid]));
+  if(!done){
+    rows.sort((a,b)=>(parseT(a.r.goal)??1e9)-(parseT(b.r.goal)??1e9));
+    if(!rows.length) return filters+`<div class="empty">Nobody else on the hub has added this race yet. The leaderboard opens after race day, ${esc(fmtDate(r.date))}.</div>`;
+    return filters+`<p class="note">The leaderboard opens after race day. For now, here's who's racing, sorted by goal time.</p><div class="tablewrap"><table><thead><tr><th>Runner</th><th>Category</th><th>Wave</th><th>Goal</th></tr></thead><tbody>${
+      rows.map(x=>`<tr class="${x.uid===(uid||"me")?"me":""}"><td><span data-name="${esc(x.uid)}">${esc(displayName(x.uid))}</span></td><td>${esc(SEX[x.r.sex]||"")} ${esc(x.r.age||"")}</td><td>${esc(x.r.wave||"—")}</td><td class="num">${esc(x.r.goal||"—")}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  const bya=r.event==="Backyard Ultra";
+  const fin=rows.filter(x=>x.r.result && (bya ? x.r.result.laps>0 : x.r.result.time>0));
+  fin.sort((a,b)=> bya ? (b.r.result.laps-a.r.result.laps) : (a.r.result.time-b.r.result.time));
+  const lead=fin[0];
+  const yetToLog=rows.length-fin.length;
+  if(!fin.length) return filters+`<div class="empty">No results logged yet. ${myResultMissing(r)?'<br><button class="btn red" type="button" data-tab="result" style="margin-top:10px">Log your result</button>':""}</div>`;
+  const tri=r.event.startsWith("IRONMAN");
+  return filters+`<div class="tablewrap"><table><thead><tr><th>#</th><th>Runner</th><th>Category</th>${tri?"<th>Swim</th><th>Bike</th><th>Run</th>":""}<th>${bya?"Laps":"Finish"}</th>${(!bya&&!tri&&r.km)?"<th>Pace /km</th>":""}<th>${bya?"Distance":"Gap"}</th><th></th>${isOwner?"<th>Organiser</th>":""}</tr></thead><tbody>${
+    fin.map((x,i)=>{ const res=x.r.result, me=x.uid===(uid||"me");
+      const gap = bya ? ((res.laps*6.706).toFixed(1)+" km") : (i? "+"+fmtT(res.time-lead.r.result.time) : "—");
+      return `<tr class="${me?"me":""}"><td class="pos p${i+1}">${i+1}</td>
+        <td><span data-name="${esc(x.uid)}">${esc(displayName(x.uid))}</span>${me?'<span class="you">YOU</span>':""}</td>
+        <td>${esc(SEX[x.r.sex]||"")} ${esc(x.r.age||"")}${x.r.div&&x.r.div!=="Open"?" · "+esc(x.r.div):""}</td>
+        ${tri?`<td class="num">${fmtT(res.splits?.swim)}</td><td class="num">${fmtT(res.splits?.bike)}</td><td class="num">${fmtT(res.splits?.run)}</td>`:""}
+        <td class="num"><b>${bya?res.laps:fmtT(res.time)}</b></td>
+        ${(!bya&&!tri&&r.km)?`<td class="num">${fmtT(res.time/r.km)}</td>`:""}
+        <td class="num">${gap}</td>
+        <td>${verif[r.key]?.v?.[x.uid]?'<span class="pill ver">Verified</span>':'<span class="pill">Self-reported</span>'}${res.official?` <a href="${esc(res.official)}" target="_blank" rel="noopener" class="note">official</a>`:""}</td>
+        ${isOwner?`<td style="white-space:nowrap"><button class="btn ghost sm" type="button" data-verify="${esc(x.uid)}">${verif[r.key]?.v?.[x.uid]?"Unverify":"Verify"}</button> <button class="btn ghost sm" type="button" data-hide="${esc(x.uid)}">Hide</button></td>`:""}</tr>`; }).join("")}</tbody></table></div>
+    ${yetToLog?`<p class="note">${yetToLog} runner${yetToLog>1?"s":""} on the hub haven't logged a result yet.</p>`:""}`;
+}
+function myResultMissing(r){ return !(r.result && (r.result.time||r.result.laps)); }
+
+function resultHTML(r){
+  const s=status(r); const res=r.result||{}; const sp=res.splits||{};
+  if(s.k!=="done" && s.k!=="day") return `<div class="empty">You can log your result from race day, ${esc(fmtDate(r.date))}.<br>Until then, keep training. Your goal is <b>${esc(r.goal||"not set")}</b>.</div>`;
+  const tri=r.event.startsWith("IRONMAN"), bya=r.event==="Backyard Ultra", hy=r.event==="HYROX";
+  return `<form id="resForm">
+    ${bya?`<div class="grid2"><div class="f"><label class="label" for="rLaps">Laps (yards) completed</label><input id="rLaps" type="number" min="0" step="1" value="${esc(res.laps??"")}"></div>
+      <div class="f"><span class="label">Distance</span><div class="num" id="rLapKm" style="padding:8px 0">${res.laps?(res.laps*6.706).toFixed(1)+" km":"—"}</div></div></div>`
+    : tri ? `<div class="grid3">${[["swim","Swim"],["t1","T1"],["bike","Bike"],["t2","T2"],["run","Run"]].map(([k,l])=>`<div class="f"><label class="label" for="s-${k}">${l}</label><input id="s-${k}" data-split="${k}" placeholder="h:mm:ss" value="${esc(sp[k]!=null?fmtT(sp[k]):"")}"></div>`).join("")}
+        <div class="f"><label class="label" for="rTime">Finish (auto from splits)</label><input id="rTime" placeholder="h:mm:ss" value="${esc(res.time?fmtT(res.time):"")}"></div></div>`
+    : `<div class="grid2"><div class="f"><label class="label" for="rTime">Chip / net finish time</label><input id="rTime" placeholder="h:mm:ss" value="${esc(res.time?fmtT(res.time):"")}"></div>
+        <div class="f"><label class="label" for="rHalf">${hy?"Roxzone total (optional)":"Halfway split (optional)"}</label><input id="rHalf" placeholder="h:mm:ss" value="${esc(sp.half!=null?fmtT(sp.half):"")}"></div></div>`}
+    <div class="grid2">
+      <div class="f"><label class="label" for="rOfficial">Official results link</label><input id="rOfficial" type="url" placeholder="https://… (from the race's timing site)" value="${esc(res.official||"")}"></div>
+      <div class="f"><label class="label" for="rPhotos">Official race-photo gallery link</label><input id="rPhotos" type="url" placeholder="https://… (usually emailed with your bib)" value="${esc(res.photoLink||"")}"></div>
+    </div>
+    <div class="f"><label class="label" for="rFeel">How did it go? (shown only to you)</label><textarea id="rFeel">${esc(res.feel||"")}</textarea></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn red" type="submit">Save result</button>
+      <span class="note">${r.goal&&res.time?(res.time<=parseT(r.goal)?"🎯 Goal beaten by "+fmtT(parseT(r.goal)-res.time):"Goal missed by "+fmtT(res.time-parseT(r.goal))):"Linking the official result lets the organiser verify you."}</span></div>
+  </form>`;
+}
+
+function photosHTML(r,runners){
+  const mineP=(r.photos||[]);
+  const wall=[]; runners.forEach(x=>(x.r.photos||[]).forEach(p=>{ if(p.shared && x.uid!==(uid||"me")) wall.push({...p,owner:x.uid}); }));
+  const off=r.result&&r.result.photoLink;
+  const canUp = !!assets && mode==="live" && canWrite!==false;
+  return `${off?`<p><a class="btn ghost sm" href="${esc(off)}" target="_blank" rel="noopener">Open official race photos ↗</a></p>`:`<p class="note">Got an official photo-gallery link from the race? Add it under <b>My result</b> to keep it here.</p>`}
+    <h3 style="font-size:20px;text-transform:uppercase;margin:6px 0 10px">My photos (${mineP.length})</h3>
+    ${canUp?`<label class="drop" id="drop" for="fileIn"><input type="file" id="fileIn" accept="image/*" multiple hidden><b>Drop race photos here</b> or click to choose (JPG/PNG, up to 20 MB each)</label>`
+      :`<div class="banner" style="margin-bottom:10px">${mode!=="live"?"Photo upload works when you open this page signed in to Claude.":"Uploading needs Contributor access to this page. Ask the owner."}</div>`}
+    <div class="gallery" style="margin-top:12px">${mineP.map((p,i)=>`<figure class="ph" style="margin:0"><img src="${esc(p.url||("/_blob/"+p.id))}" alt="Your photo from ${esc(r.name)}" loading="lazy">
+      <figcaption class="cap"><span>${p.shared?"Shared":"Private"}</span><span><button type="button" data-share="${i}">${p.shared?"Make private":"Share"}</button> <button type="button" data-delph="${i}">Remove</button></span></figcaption></figure>`).join("")}</div>
+    <h3 style="font-size:20px;text-transform:uppercase;margin:22px 0 10px">Race wall (${wall.length})</h3>
+    ${wall.length?`<div class="gallery">${wall.map(p=>`<figure class="ph" style="margin:0"><img src="${esc(p.url||("/_blob/"+p.id))}" alt="Race photo" loading="lazy"><figcaption class="cap"><span data-name="${esc(p.owner)}">${esc(displayName(p.owner))}</span></figcaption></figure>`).join("")}</div>`
+      :`<div class="empty">No shared photos from other runners yet.</div>`}`;
+}
+
+function render(){ renderBoard(); renderList(); renderDetail(); }
+
+async function resolveNames(ids){
+  if(!user || !user.profiles) return;
+  const need=ids.filter(id=>id!==uid && !names[id]); if(!need.length) return;
+  try{ const ps=await user.profiles(need); need.forEach(id=>{ names[id]=(ps&&ps[id]&&ps[id].name)||"Runner"; });
+    document.querySelectorAll("[data-name]").forEach(n=>{ const id=n.dataset.name; if(id!==uid&&names[id]) n.textContent=names[id]; }); }catch(e){}
+}
+
+/* ---------- race form ---------- */
+function fillSelects(){
+  $("fCat").innerHTML=EVENTS.map(e=>`<option>${e}</option>`).join("");
+  $("fAge").innerHTML=AGES.map(a=>`<option>${a}</option>`).join("");
+  $("catList").innerHTML=CATALOG.map(c=>`<option value="${esc(c.n)}">${esc(c.c)} · ${esc(c.ci)}${c.dt?" · "+c.dt:" · "+esc(c.w)}</option>`).join("");
+}
+let editing=null, pickedCat=null;
+function mapCat(c){ if(c==="Ultra")return"Ultra"; return EVENTS.includes(c)?c:"Other"; }
+function openForm(key){
+  editing=key||null; pickedCat=null;
+  const r=key?mine.races[key]:null;
+  $("dlgTitle").textContent=r?"Edit race":"Add a race";
+  $("fCatalog").value=""; $("fName").value=r?.name||""; $("fCat").value=r?.event||"Marathon"; $("fDate").value=r?.date||"";
+  $("fStart").value=r?.start||""; $("fDist").value=r?.km||""; $("fCity").value=r?.city||""; $("fCountry").value=r?.country||"";
+  $("fBib").value=r?.bib||""; $("fWave").value=r?.wave||""; $("fGoal").value=r?.goal||""; $("fSex").value=r?.sex||"M";
+  $("fAge").value=r?.age||"30–34"; $("fDiv").value=r?.div||"Open"; $("fNotes").value=r?.notes||""; $("fPublic").checked=r?r.public!==false:true;
+  pickedCat=r?.catId?CATALOG.find(c=>c.id===r.catId):null;
+  $("dlg").showModal(); $(r?"fName":"fCatalog").focus();
+}
+function applyCatalog(c){
+  pickedCat=c; $("fName").value=c.n; $("fCat").value=mapCat(c.c); $("fDist").value=c.d; $("fCity").value=c.ci; $("fCountry").value=c.co;
+  if(c.dt) $("fDate").value=c.dt; const m=String(c.s||"").match(/(\d{1,2}):(\d{2})/); if(m) $("fStart").value=m[1].padStart(2,"0")+":"+m[2];
+}
+$("fCatalog").addEventListener("change",e=>{ const c=CATALOG.find(x=>x.n===e.target.value); if(c) applyCatalog(c); else if(e.target.value) $("fName").value=e.target.value; });
+$("fCat").addEventListener("change",e=>{ if(!$("fDist").value && DEF_KM[e.target.value]) $("fDist").value=DEF_KM[e.target.value]; });
+$("cancelBtn").addEventListener("click",()=>$("dlg").close());
+$("raceForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("fName").value.trim(), date=$("fDate").value;
+  if(!name||!date){ toast("Add a race name and date."); return; }
+  if(pickedCat && pickedCat.n!==name) pickedCat=null;
+  const r={ name, event:$("fCat").value, date, start:$("fStart").value, km:parseFloat($("fDist").value)||DEF_KM[$("fCat").value]||null,
+    city:$("fCity").value.trim(), country:$("fCountry").value.trim(), bib:$("fBib").value.trim(), wave:$("fWave").value.trim(),
+    goal:$("fGoal").value.trim(), sex:$("fSex").value, age:$("fAge").value, div:$("fDiv").value, notes:$("fNotes").value.trim(),
+    public:$("fPublic").checked, catId:pickedCat?pickedCat.id:null };
+  const old=editing?mine.races[editing]:null;
+  if(old){ r.result=old.result||null; r.photos=old.photos||[]; }
+  const key=raceKey(r);
+  if(editing && editing!==key) delete mine.races[editing];
+  mine.races[key]=JSON.parse(JSON.stringify(r));
+  sel=key; tab="board"; $("dlg").close(); persist(); toast(old?"Race updated":"Race added");
+});
+
+/* ---------- events ---------- */
+document.addEventListener("click", async e=>{
+  const t=e.target.closest("button,[data-key]"); if(!t) return;
+  if(t.id==="addBtn" || t.dataset.act==="add"){ openForm(); return; }
+  if(t.dataset.key){ sel=t.dataset.key; tab="board"; render(); return; }
+  if(t.dataset.quick){ const c=CATALOG.find(x=>x.id===t.dataset.quick); openForm(); applyCatalog(c); return; }
+  if(t.dataset.tab){ tab=t.dataset.tab; renderDetail(); return; }
+  if(t.dataset.act==="edit"){ openForm(sel); return; }
+  if(t.dataset.act==="remove"){ if(t.dataset.confirm!=="1"){ t.dataset.confirm="1"; t.textContent="Click again to remove"; return; }
+    delete mine.races[sel]; sel=myRaces()[0]?.key||null; persist(); toast("Race removed"); return; }
+  if(t.dataset.share!=null){ const p=mine.races[sel].photos[+t.dataset.share]; p.shared=!p.shared; persist(); return; }
+  if(t.dataset.delph!=null){ const i=+t.dataset.delph, p=mine.races[sel].photos[i];
+    if(t.dataset.confirm!=="1"){ t.dataset.confirm="1"; t.textContent="Sure?"; return; }
+    mine.races[sel].photos.splice(i,1); persist(); if(assets&&p.id){ try{ await assets.delete(p.id); }catch(_){} } return; }
+  if((t.dataset.verify||t.dataset.hide) && db){ const id=t.dataset.verify||t.dataset.hide;
+    const cur=JSON.parse(JSON.stringify(verif[sel]||{v:{},h:{}})); cur.v=cur.v||{}; cur.h=cur.h||{};
+    if(t.dataset.verify){ if(cur.v[id]) delete cur.v[id]; else cur.v[id]=true; } else cur.h[id]=true;
+    verif[sel]=cur; renderDetail();
+    try{ await db.doc("verified/"+sel).set(cur); toast(t.dataset.verify?(cur.v[id]?"Marked verified":"Verification removed"):"Result hidden"); }
+    catch(_){ toast("Couldn't update that result. Try again."); } return; }
+});
+document.addEventListener("change", e=>{
+  if(e.target.id==="flSex"){ filt.sex=e.target.value; renderDetail(); }
+  if(e.target.id==="flAge"){ filt.age=e.target.value; renderDetail(); }
+  if(e.target.id==="fileIn"){ uploadFiles(e.target.files); }
+  if(e.target.id==="rLaps"){ const v=+e.target.value; $("rLapKm").textContent=v?(v*6.706).toFixed(1)+" km":"—"; }
+  if(e.target.dataset && e.target.dataset.split){ let sum=0, ok=true; document.querySelectorAll("[data-split]").forEach(i=>{ const v=parseT(i.value); if(v==null) ok=false; else sum+=v; }); if(ok) $("rTime").value=fmtT(sum); }
+});
+document.addEventListener("submit", e=>{
+  if(e.target.id!=="resForm") return; e.preventDefault();
+  const r=mine.races[sel]; const res={...(r.result||{})};
+  if(r.event==="Backyard Ultra"){ res.laps=parseInt($("rLaps").value)||0; res.time=null; }
+  else { res.time=parseT($("rTime").value); if(res.time==null){ toast("Enter your finish time as h:mm:ss."); return; } }
+  res.splits={};
+  document.querySelectorAll("[data-split]").forEach(i=>{ const v=parseT(i.value); if(v!=null) res.splits[i.dataset.split]=v; });
+  if($("rHalf")){ const v=parseT($("rHalf").value); if(v!=null) res.splits.half=v; }
+  const okUrl=u=>/^https:\/\//i.test(u)?u:"";
+  res.official=okUrl($("rOfficial").value.trim()); res.photoLink=okUrl($("rPhotos").value.trim()); res.feel=$("rFeel").value.trim();
+  res.at=new Date().toISOString(); r.result=res;
+  tab="board"; persist(); toast("Result saved. You're on the leaderboard.");
+});
+document.addEventListener("dragover", e=>{ const d=e.target.closest&&e.target.closest("#drop"); if(d){ e.preventDefault(); d.classList.add("on"); } });
+document.addEventListener("dragleave", e=>{ const d=e.target.closest&&e.target.closest("#drop"); if(d) d.classList.remove("on"); });
+document.addEventListener("drop", e=>{ const d=e.target.closest&&e.target.closest("#drop"); if(d){ e.preventDefault(); d.classList.remove("on"); uploadFiles(e.dataTransfer.files); } });
+
+async function uploadFiles(files){
+  if(!assets||!sel) return; const r=mine.races[sel]; r.photos=r.photos||[];
+  const imgs=[...files].filter(f=>f.type.startsWith("image/"));
+  if(!imgs.length){ toast("Choose image files (JPG or PNG)."); return; }
+  let done=0;
+  for(const f of imgs){
+    if(f.size>20*1024*1024){ toast(f.name+" is over 20 MB"); continue; }
+    toast("Uploading "+(done+1)+" of "+imgs.length+"…");
+    try{ const a=await assets.upload(f); r.photos.push({id:a.id,url:a.url,shared:false,at:new Date().toISOString()}); done++; }
+    catch(err){ toast("Upload failed for "+f.name+". "+(err&&err.code==="quota_exceeded"?"Storage is full.":"Try again.")); }
+  }
+  if(done){ await persist(); toast(done+" photo"+(done>1?"s":"")+" added. Tap Share to post to the race wall."); }
+}
+
+/* ---------- boot ---------- */
+fillSelects();
+try{ const s=JSON.parse(localStorage.getItem(LOCALKEY)||"null"); if(s&&s.races) mine=s; }catch(e){}
+everyone["me"]=mine; sel=myRaces()[0]?.key||null; render();
+
+(async function boot(){
+  const api=window.claude;
+  if(!api||!api.use){ mode="local"; showBanner("Preview mode: races save in this browser only. Open the published page signed in to Claude to share results and photos."); return; }
+  [db,user,assets]=await Promise.all([api.use("db"),api.use("user"),api.use("assets")]);
+  if(user){ try{ uid=await user.id(); isOwner=(await user.isOwner())??false; canWrite=await user.can("data.write"); }catch(e){} }
+  if(!db||!uid){ mode="local"; showBanner("Sign in to Claude to save races, see the shared leaderboard and upload photos. For now, changes stay in this browser."); return; }
+  mode="live"; delete everyone["me"];
+  if(canWrite===false) showBanner("You can view leaderboards and photos. To add your own races, ask the owner for Contributor access.");
+  const timer=setTimeout(()=>showBanner("Can't reach the shared leaderboard yet. Your view may be out of date."),10000);
+  let first=true;
+  db.collection("entries").onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){ clearTimeout(timer); if($("modeBanner").textContent.startsWith("Can't reach")) showBanner(canWrite===false?"You can view leaderboards and photos. To add your own races, ask the owner for Contributor access.":""); }
+    const next={}; snap.docs.forEach(d=>{ if(d.exists) next[d.id]=d.data(); });
+    everyone=next;
+    if(first){ first=false; const local=mine; mine=next[uid]?JSON.parse(JSON.stringify(next[uid])):{races:{}};
+      if(!next[uid] && local && Object.keys(local.races||{}).length && canWrite!==false){ mine=local; persist(); }
+      if(!mine.races) mine.races={}; sel=(sel&&mine.races[sel])?sel:(myRaces()[0]?.key||null); }
+    else if(next[uid] && !snap.metadata.hasPendingWrites){ mine=JSON.parse(JSON.stringify(next[uid])); if(!mine.races) mine.races={}; }
+    everyone[uid]=mine; render();
+  }, err=>{ clearTimeout(timer); showBanner("The shared leaderboard is unavailable right now. Your races below may be out of date."); });
+  db.collection("verified").onSnapshot(snap=>{ const v={}; snap.docs.forEach(d=>{ if(d.exists) v[d.id]=d.data(); }); verif=v; renderDetail(); }, ()=>{});
+})();
+</script>
+</body>
+</html>

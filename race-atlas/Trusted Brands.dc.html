@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1F2329;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F;text-decoration:underline}
+*{box-sizing:border-box}
+input,select,textarea{min-width:0;max-width:100%;text-overflow:ellipsis}
+label{min-width:0}
+input::placeholder,textarea::placeholder{color:#9A9EA6}
+input,button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#fff">
+
+  <header data-screen-label="Brands header" style="position:relative;height:440px;background:#2A63C1;overflow:hidden">
+    <canvas ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.8) 60%,#fff 100%);pointer-events:none"></div>
+    <div style="position:relative;z-index:30"><dc-import name="Site Header" active="brands" hint-size="100%,84px"></dc-import></div>
+  </header>
+
+  <section style="position:relative;z-index:2;margin-top:-190px;text-align:center;padding:0 24px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">Most trusted · {{ mName }}</div>
+    <h1 style="margin:14px auto 0;max-width:920px;font-size:clamp(40px,6vw,68px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;text-wrap:balance">The kit runners trust, on the shelves near you.</h1>
+    <p style="margin:16px auto 0;max-width:660px;font-size:19px;line-height:1.5;color:#3A3F48;text-wrap:pretty">{{ intro }}</p>
+  </section>
+
+  <main style="max-width:1280px;margin:0 auto;padding:48px 32px 96px;display:grid;gap:24px">
+
+    <section data-screen-label="Market picker" style="border:1px solid #E9E4E1;border-radius:24px;padding:28px;display:grid;gap:20px">
+      <div style="display:grid;gap:10px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Shopping in</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ markets }}" as="m" hint-placeholder-count="10">
+            <button onClick="{{ m.onClick }}" style="font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ m.bd }};background:{{ m.bg }};color:{{ m.fg }}">{{ m.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Where to buy</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ retail }}" as="r" hint-placeholder-count="6">
+            <span style="font-size:14px;padding:7px 12px;border-radius:10px;background:#FBEFEA;color:#5B2A18">{{ r }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ groupChips }}" as="g" hint-placeholder-count="9">
+            <button onClick="{{ g.onClick }}" style="font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;border:none;background:{{ g.bg }};color:{{ g.fg }}">{{ g.label }}</button>
+          </sc-for>
+        </div>
+        <input placeholder="Search brand or category" value="{{ q }}" onChange="{{ onQ }}" style="flex:0 1 300px;min-width:220px;height:44px;padding:0 18px;border-radius:999px;border:1px solid #E2DCD8;font-size:15px;background:#FBF8F6;color:#1F2329;outline:none">
+      </div>
+    </section>
+
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+      <section style="display:grid;gap:16px;margin-top:20px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+          <h2 style="margin:0;font-size:36px;font-weight:600;letter-spacing:-0.03em">{{ g.name }}</h2>
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#5B606B">{{ g.count }}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start">
+          <sc-for list="{{ g.cats }}" as="c" hint-placeholder-count="4">
+            <div id="{{ c.anchor }}" style="border:1px solid #E9E4E1;border-radius:22px;overflow:hidden;background:#fff">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 22px;background:#FBF8F6;border-bottom:1px solid #E9E4E1">
+                <div style="font-size:17px;font-weight:600">{{ c.label }}</div>
+                <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#5B606B;white-space:nowrap">{{ c.count }}</div>
+              </div>
+              <sc-if value="{{ c.hasTop }}" hint-placeholder-val="{{ true }}">
+                <div style="padding:20px 22px 18px;background:linear-gradient(180deg,#F3F7FE 0%,#fff 100%)">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#E9603A;color:#fff">Most trusted</span>
+                    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#E7F0FD;color:#1F4F9F;display:{{ c.top.localDisp }}">Local favourite</span>
+                  </div>
+                  <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+                    <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ c.top.brand }}</div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="display:flex;gap:1px">
+                        <sc-for list="{{ c.top.stars }}" as="s" hint-placeholder-count="5">
+                          <span style="position:relative;display:inline-block;font-size:18px;line-height:1;color:#E6DED9">★<span style="position:absolute;left:0;top:0;width:{{ s.w }};overflow:hidden;color:#E9603A;white-space:nowrap">★</span></span>
+                        </sc-for>
+                      </div>
+                      <span style="font-size:16px;font-weight:600;font-variant-numeric:tabular-nums">{{ c.top.score }}</span>
+                    </div>
+                  </div>
+                  <div style="margin-top:4px;font-size:13px;color:#5B606B">{{ c.top.origin }}</div>
+                  <div style="margin-top:10px;font-size:14px;line-height:1.5;color:#3A3F48;text-wrap:pretty">{{ c.top.why }}</div>
+                </div>
+              </sc-if>
+              <sc-for list="{{ c.rest }}" as="b" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 12px;padding:12px 22px;border-top:1px solid #F1ECE9;align-items:baseline">
+                  <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#5B606B">{{ b.rank }}</div>
+                  <div>
+                    <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><span style="font-size:15px;font-weight:600">{{ b.brand }}</span><span style="font-size:12px;color:#5B606B">{{ b.origin }}</span><span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:#E7F0FD;color:#1F4F9F;display:{{ b.localDisp }}">Local</span></div>
+                    <div style="margin-top:3px;font-size:13px;line-height:1.45;color:#5B606B">{{ b.why }}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;white-space:nowrap">
+                    <div style="display:flex;gap:1px">
+                      <sc-for list="{{ b.stars }}" as="s" hint-placeholder-count="5">
+                        <span style="position:relative;display:inline-block;font-size:13px;line-height:1;color:#E6DED9">★<span style="position:absolute;left:0;top:0;width:{{ s.w }};overflow:hidden;color:#E9603A;white-space:nowrap">★</span></span>
+                      </sc-for>
+                    </div>
+                    <span style="font-size:13px;font-weight:600;font-variant-numeric:tabular-nums">{{ b.score }}</span>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ c.canMore }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ c.toggle }}" style="width:100%;padding:12px;border:none;border-top:1px solid #F1ECE9;background:#fff;cursor:pointer;font-size:14px;font-weight:500;color:#1F5FC9">{{ c.moreLabel }}</button>
+              </sc-if>
+              <sc-if value="{{ c.empty }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:24px 22px;font-size:14px;line-height:1.5;color:#5B606B">No vetted brand on {{ mName }} shelves yet. We'll add one once it passes the same checks.</div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+
+    <section data-screen-label="Method" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:16px">
+      <div style="flex:1 1 360px;border-radius:22px;padding:28px;background:linear-gradient(160deg,#3470CF 0%,#1B428F 100%);color:#fff">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">How the stars work</div>
+        <div style="margin-top:12px;font-size:22px;font-weight:600;line-height:1.3;letter-spacing:-0.01em">An editor's score out of 5, not a shopper review average.</div>
+        <div style="margin-top:16px;display:grid;gap:10px;font-size:15px;line-height:1.45">
+          <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,0.25);padding-top:10px"><span>Independent tests and expert standing (2025–26)</span><span style="font-weight:600">up to 2</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,0.25);padding-top:10px"><span>Proof of use at races or market share</span><span style="font-weight:600">1</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,0.25);padding-top:10px"><span>Category specialism</span><span style="font-weight:600">1</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,0.25);padding-top:10px"><span>Local shelf availability</span><span style="font-weight:600">1</span></div>
+        </div>
+      </div>
+      <div style="flex:2 1 480px;border:1px solid #E9E4E1;border-radius:22px;padding:28px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Sources</div>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 24px;font-size:14px;line-height:1.4">
+          <sc-for list="{{ sources }}" as="s" hint-placeholder-count="8">
+            <a href="{{ s.u }}" target="_blank">{{ s.t }}</a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:#173C86;color:#fff">
+    <div style="max-width:1280px;margin:0 auto;padding:40px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+      <div style="display:flex;align-items:center;gap:8px"><svg width="30" height="30" viewBox="0 0 36 36" style="display:block"><rect width="36" height="36" rx="11" fill="#fff"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#2A63C1"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#2A63C1"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg><span style="font-size:24px;font-weight:700;letter-spacing:-0.045em;transform:skewX(-8deg);display:inline-block">Riged</span></div>
+      <a href="Race Kit.dc.html" style="color:#fff;font-size:15px">Build your race kit →</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  heroRef = React.createRef();
+  state = { B: null, market: null, group: 'All', q: '', open: {} };
+
+  componentDidMount() {
+    const base = document.baseURI;
+    Promise.all([import(new URL('./brands-data.js', base).href), import(new URL('./scenes.js', base).href)]).then(([B, sc]) => {
+      let m = null; try { m = localStorage.getItem('ridgeline.market'); } catch (e) {}
+      this.setState({ B, market: (m && B.MARKETS[m]) ? m : B.marketFromLocale() });
+      if (this.heroRef.current) this.stop = sc.mountHero(this.heroRef.current);
+      if (location.hash) setTimeout(() => { const el = document.getElementById(location.hash.slice(1)); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: 'smooth' }); }, 400);
+    }).catch(e => console.error('brands', e));
+  }
+  componentWillUnmount() { this.stop && this.stop(); }
+
+  stars(score) { return [0, 1, 2, 3, 4].map(i => ({ w: Math.max(0, Math.min(1, score - i)) * 100 + '%' })); }
+
+  renderVals() {
+    const S = this.state, B = S.B;
+    if (!B || !S.market) return { heroRef: this.heroRef, mName: '', intro: '', markets: [], retail: [], groupChips: [], groups: [], sources: [], q: S.q, onQ: () => {} };
+    const M = S.market, mk = B.MARKETS[M];
+    const markets = Object.entries(B.MARKETS).map(([k, v]) => { const on = k === M; return { label: v.name, bg: on ? '#2A63C1' : '#fff', fg: on ? '#fff' : '#1F2329', bd: on ? '#2A63C1' : '#E2DCD8', onClick: () => { this.setState({ market: k }); try { localStorage.setItem('ridgeline.market', k); } catch (e) {} } }; });
+    const groupChips = ['All'].concat(B.GROUPS.map(g => g[0])).map(g => ({ label: g === 'All' ? 'All categories' : g, bg: S.group === g ? '#FBEFEA' : 'transparent', fg: S.group === g ? '#8E3A1C' : '#5B606B', onClick: () => this.setState({ group: g }) }));
+    const q = S.q.trim().toLowerCase();
+    const inM = B.BRANDS.filter(b => b.markets.includes(M));
+    const fmt = (b, i) => ({ rank: i + 1, brand: b.brand, origin: b.origin, score: b.score.toFixed(1), why: b.why, stars: this.stars(b.score), localDisp: b.local.includes(M) ? 'inline-block' : 'none' });
+    const groups = B.GROUPS.filter(g => S.group === 'All' || g[0] === S.group).map(([name, keys]) => {
+      const cats = keys.map(key => {
+        const label = B.CATS[key];
+        let list = B.topBrands(key, M);
+        if (q && !label.toLowerCase().includes(q)) list = list.filter(b => b.brand.toLowerCase().includes(q));
+        if (q && !list.length) return null;
+        const open = !!S.open[key], restAll = list.slice(1);
+        const rest = open ? restAll : restAll.slice(0, 4);
+        return {
+          key, anchor: 'cat-' + key, label, count: list.length + (list.length === 1 ? ' brand' : ' brands'),
+          hasTop: list.length > 0, empty: list.length === 0,
+          top: list[0] ? { ...fmt(list[0], 0) } : { brand: '', origin: '', score: '', why: '', stars: [], localDisp: 'none' },
+          rest: rest.map((b, i) => fmt(b, i + 1)), canMore: restAll.length > 4,
+          moreLabel: open ? 'Show fewer' : 'Show all ' + list.length, toggle: () => this.setState(s => ({ open: { ...s.open, [key]: !s.open[key] } }))
+        };
+      }).filter(Boolean);
+      const n = cats.reduce((a, c) => a + (c.hasTop ? 1 + c.rest.length : 0), 0);
+      return { name, cats, count: cats.length + ' categories' };
+    }).filter(g => g.cats.length);
+    return {
+      heroRef: this.heroRef, mName: mk.name,
+      intro: inM.length + ' brands across ' + Object.keys(B.CATS).length + ' categories on ' + mk.name + ' shelves, from race shoes to petroleum jelly. Each is scored for independent tests, race-day use, specialism and local availability.',
+      markets, retail: mk.retail, groupChips, groups, sources: B.SOURCES, q: S.q, onQ: e => this.setState({ q: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

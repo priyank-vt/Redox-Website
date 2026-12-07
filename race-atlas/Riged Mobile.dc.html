@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ECE7E3;color:#1F2329;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F;text-decoration:underline}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="padding:72px 80px 120px;display:grid;gap:96px;width:max-content;min-width:100%">
+
+  <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;max-width:2400px">
+    <div style="display:flex;gap:28px;align-items:center">
+      <svg width="120" height="120" viewBox="0 0 36 36" data-float="1"><defs><linearGradient id="ig0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B7BE0"></stop><stop offset="1" stop-color="#173C86"></stop></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#ig0)"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#fff"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#fff" opacity="0.7"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg>
+      <div>
+        <div style="font-family:'Geist Mono',monospace;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;color:#8E3A1C">Riged · mobile app · iOS 27 and Android 16</div>
+        <h1 style="margin:10px 0 0;font-size:72px;line-height:1;font-weight:700;letter-spacing:-0.045em">Train for any start line,<br>from any pocket.</h1>
+      </div>
+    </div>
+    <div style="max-width:560px;font-size:18px;line-height:1.55;color:#3A3F48">One app with three layouts. Phones get a bottom tab bar, unfolded foldables get a side rail and a multi-column dashboard, and the Flip cover screen gets swipeable cards. Every frame below is the live app, so you can tap through it.</div>
+  </header>
+
+  <section data-screen-label="Devices" style="display:grid;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:18px"><span style="font-family:'Geist Mono',monospace;font-size:14px;color:#8E3A1C">01</span><h2 style="margin:0;font-size:44px;font-weight:600;letter-spacing:-0.03em">The app on every screen</h2></div>
+    <div style="display:flex;gap:56px;align-items:flex-end">
+      <div style="display:grid;gap:16px;justify-items:center">
+        <div style="padding:12px;border-radius:66px;background:#111318;box-shadow:0 40px 80px rgba(20,30,60,0.25),inset 0 0 0 2px #2B2E36">
+          <div style="position:relative;width:402px;height:874px;border-radius:54px;overflow:hidden">
+            <dc-import name="Riged App" platform="ios" hint-size="402px,874px" style="width:100%;height:100%"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:200;pointer-events:none"></div>
+          </div>
+        </div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:600">iPhone 17 Pro</div><div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5B606B">402 × 874 pt · phone layout</div></div>
+      </div>
+
+      <div style="display:grid;gap:16px;justify-items:center">
+        <div style="display:flex;gap:28px;align-items:flex-end">
+          <div style="padding:10px;border-radius:50px;background:#111318;box-shadow:0 40px 80px rgba(20,30,60,0.25),inset 0 0 0 2px #2B2E36">
+            <div style="position:relative;width:474px;height:696px;border-radius:40px;overflow:hidden">
+              <dc-import name="Riged App" platform="ios" hint-size="474px,696px" style="width:100%;height:100%"></dc-import>
+              <div style="position:absolute;top:16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#000;z-index:200;pointer-events:none"></div>
+            </div>
+          </div>
+          <div style="padding:10px;border-radius:40px;background:#111318;box-shadow:0 40px 80px rgba(20,30,60,0.25),inset 0 0 0 2px #2B2E36">
+            <div style="position:relative;width:904px;height:640px;border-radius:30px;overflow:hidden">
+              <dc-import name="Riged App" platform="ios" hint-size="904px,640px" style="width:100%;height:100%"></dc-import>
+              <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:linear-gradient(90deg,rgba(0,0,0,0.04),rgba(255,255,255,0.08),rgba(0,0,0,0.04));z-index:200;pointer-events:none"></div>
+              <div style="position:absolute;top:14px;right:24px;width:12px;height:12px;border-radius:50%;background:#000;z-index:200;pointer-events:none"></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:600">iPhone Fold (also reported as iPhone Duo)</div><div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5B606B">Cover ~5.5″ phone layout · inner ~7.8″ wide rail layout · sizes from reports</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:56px;align-items:flex-end;margin-top:40px">
+      <div style="display:grid;gap:16px;justify-items:center">
+        <div style="display:flex;gap:28px;align-items:flex-end">
+          <div style="padding:10px;border-radius:44px;background:#16181D;box-shadow:0 40px 80px rgba(20,30,60,0.25),inset 0 0 0 2px #30343C">
+            <div style="position:relative;width:412px;height:960px;border-radius:34px;overflow:hidden">
+              <dc-import name="Riged App" platform="android" hint-size="412px,960px" style="width:100%;height:100%"></dc-import>
+              <div style="position:absolute;top:10px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#000;z-index:200;pointer-events:none"></div>
+            </div>
+          </div>
+          <div style="padding:10px;border-radius:36px;background:#16181D;box-shadow:0 40px 80px rgba(20,30,60,0.25),inset 0 0 0 2px #30343C">
+            <div style="position:relative;width:860px;height:955px;border-radius:26px;overflow:hidden">
+              <dc-import name="Riged App" platform="android" hint-size="860px,955px" style="width:100%;height:100%"></dc-import>
+              <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:linear-gradient(90deg,rgba(0,0,0,0.04),rgba(255,255,255,0.08),rgba(0,0,0,0.04));z-index:200;pointer-events:none"></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:600">Galaxy Z Fold8 Ultra</div><div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5B606B">Cover 6.5″ 21:9 · main 8.0″ near-square · Z Fold8's 7.6″ 4:3 screen gets the same wide layout</div></div>
+      </div>
+
+      <div style="display:grid;gap:16px;justify-items:center">
+        <div style="display:flex;gap:28px;align-items:flex-end">
+          <div style="padding:10px;border-radius:44px;background:#16181D;box-shadow:0 40px 80px rgba(20,30,60,0.25),inset 0 0 0 2px #30343C">
+            <div style="position:relative;width:412px;height:960px;border-radius:34px;overflow:hidden">
+              <dc-import name="Riged App" platform="android" hint-size="412px,960px" style="width:100%;height:100%"></dc-import>
+              <div style="position:absolute;top:10px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#000;z-index:200;pointer-events:none"></div>
+            </div>
+          </div>
+          <div style="display:grid;gap:12px;justify-items:center">
+            <div style="padding:18px 18px 26px;border-radius:44px;background:#16181D;box-shadow:0 40px 80px rgba(20,30,60,0.25),inset 0 0 0 2px #30343C">
+              <div style="position:relative;width:361px;height:399px;border-radius:34px;overflow:hidden">
+                <dc-import name="Riged App" platform="android" hint-size="361px,399px" style="width:100%;height:100%"></dc-import>
+                <div style="position:absolute;bottom:14px;left:16px;display:flex;gap:10px;z-index:200;pointer-events:none"><span style="width:30px;height:30px;border-radius:50%;background:#000;box-shadow:inset 0 0 0 4px #22252B"></span><span style="width:30px;height:30px;border-radius:50%;background:#000;box-shadow:inset 0 0 0 4px #22252B"></span></div>
+              </div>
+            </div>
+            <div style="font-size:13px;color:#5B606B;max-width:340px;text-align:center">FlexWindow: swipe between countdown, today's session, streak and weather. Start and finish a session without opening the phone.</div>
+          </div>
+        </div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:600">Galaxy Z Flip8</div><div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5B606B">Main 6.9″ phone layout · 4.1″ FlexWindow cover cards</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Icons" style="display:grid;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:18px"><span style="font-family:'Geist Mono',monospace;font-size:14px;color:#8E3A1C">02</span><h2 style="margin:0;font-size:44px;font-weight:600;letter-spacing:-0.03em">App icon</h2></div>
+    <div style="display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap">
+      <div style="display:grid;gap:12px;justify-items:center"><div style="position:relative" data-float="1"><svg width="160" height="160" viewBox="0 0 36 36"><defs><linearGradient id="ig1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B7BE0"></stop><stop offset="1" stop-color="#173C86"></stop></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#ig1)"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#fff"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#fff" opacity="0.7"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg><span data-pop="1" style="position:absolute;top:-10px;right:-10px;min-width:44px;height:44px;padding:0 10px;border-radius:22px;background:#FF3B30;color:#fff;font-size:22px;font-weight:600;display:flex;align-items:center;justify-content:center;border:3px solid #ECE7E3">2</span></div><div style="font-size:15px;font-weight:600">iOS · default</div></div>
+      <div style="display:grid;gap:12px;justify-items:center"><svg width="160" height="160" viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#111318"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#6E9BE3"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#6E9BE3" opacity="0.7"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg><div style="font-size:15px;font-weight:600">iOS · dark</div></div>
+      <div style="display:grid;gap:12px;justify-items:center"><svg width="160" height="160" viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#22252B"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#C9CDD4"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#C9CDD4" opacity="0.7"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E6E8EC"></polygon></g></svg><div style="font-size:15px;font-weight:600">iOS · tinted</div></div>
+      <div style="display:grid;gap:12px;justify-items:center"><div style="position:relative"><svg width="160" height="160" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#2A63C1"></circle><rect x="6" y="15" width="6" height="2.2" rx="1.1" fill="#fff"></rect><rect x="5" y="19.4" width="5" height="2.2" rx="1.1" fill="#fff" opacity="0.7"></rect><g transform="translate(6.5 1.5) skewX(-14) scale(.85)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg><span data-pop="1" style="position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#E9603A;border:4px solid #ECE7E3"></span></div><div style="font-size:15px;font-weight:600">Android · adaptive</div></div>
+      <div style="display:grid;gap:12px;justify-items:center"><svg width="160" height="160" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#D6E2F7"></circle><rect x="6" y="15" width="6" height="2.2" rx="1.1" fill="#1F4F9F"></rect><rect x="5" y="19.4" width="5" height="2.2" rx="1.1" fill="#1F4F9F" opacity="0.7"></rect><g transform="translate(6.5 1.5) skewX(-14) scale(.85)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#1F4F9F"></polygon></g></svg><div style="font-size:15px;font-weight:600">Android · themed</div></div>
+      <div style="display:grid;gap:12px;justify-items:center"><div style="width:160px;height:160px;display:flex;align-items:center;justify-content:center;gap:18px"><svg width="48" height="48" viewBox="0 0 36 36"><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#1F2329"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#1F2329"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#1F2329"></polygon></g></svg><svg width="32" height="32" viewBox="0 0 36 36"><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#1F2329"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#1F2329"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#1F2329"></polygon></g></svg></div><div style="font-size:15px;font-weight:600">Status-bar glyph</div></div>
+    </div>
+    <div style="max-width:760px;font-size:16px;line-height:1.55;color:#3A3F48">The mark leans forward like a sprinter: two speed lines trail a ridge with a lit summit. Speed on the left, endurance in the climb. It reduces to a single-colour glyph for the status bar and themed icons.</div>
+  </section>
+
+  <section data-screen-label="Home widgets" style="display:grid;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:18px"><span style="font-family:'Geist Mono',monospace;font-size:14px;color:#8E3A1C">03</span><h2 style="margin:0;font-size:44px;font-weight:600;letter-spacing:-0.03em">Home-screen widgets</h2></div>
+    <div style="display:flex;gap:56px;align-items:flex-start">
+      <div style="display:grid;gap:16px;justify-items:center">
+        <div style="padding:12px;border-radius:66px;background:#111318;box-shadow:0 40px 80px rgba(20,30,60,0.25)">
+          <div style="position:relative;width:402px;height:874px;border-radius:54px;overflow:hidden;background:linear-gradient(180deg,#2A63C1 0%,#6E9BE3 55%,#F2D3C4 100%)">
+            <div style="position:absolute;left:-10%;right:-10%;bottom:0;height:260px;background:#3B6FC9;opacity:0.55;clip-path:polygon(0 100%,0 50%,14% 30%,26% 52%,40% 12%,54% 44%,66% 22%,80% 56%,92% 28%,100% 46%,100% 100%)"></div>
+            <div style="position:absolute;left:-10%;right:-10%;bottom:0;height:170px;background:#173C86;opacity:0.65;clip-path:polygon(0 100%,0 60%,12% 72%,26% 34%,38% 58%,52% 26%,64% 54%,76% 38%,90% 66%,100% 44%,100% 100%)"></div>
+            <div style="position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000"></div>
+            <div style="position:relative;padding:70px 24px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+              <div data-float="1" style="grid-column:1/-1;height:164px;border-radius:24px;background:linear-gradient(160deg,#3470CF 0%,#173C86 100%);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;box-shadow:0 10px 30px rgba(10,30,80,0.25)">
+                <div style="display:flex;flex-direction:column;justify-content:space-between"><div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#FFD3C2">Tokyo Marathon</div><div><div style="font-size:60px;font-weight:700;letter-spacing:-0.05em;line-height:0.9">106</div><div style="font-size:13px;margin-top:4px">days · 7 Mar 2027</div></div></div>
+                <div style="display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right"><div style="font-size:11px;color:#E4EDFC">Projected</div><div style="font-size:24px;font-weight:700;font-variant-numeric:tabular-nums">3:42:10</div><div style="padding:6px 12px;border-radius:999px;background:#fff;color:#1F2329;font-size:12px;font-weight:600">Easy + strides · 40′</div></div>
+              </div>
+              <div data-float="1" style="height:164px;border-radius:24px;background:#1F2329;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px rgba(10,30,80,0.25)">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#FFD3C2">Streak</span><svg width="16" height="16" viewBox="0 0 36 36"><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon></g></svg></div>
+                <div style="display:flex;align-items:center;gap:10px"><svg width="64" height="64" viewBox="0 0 84 84" style="transform:rotate(-90deg)"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10"></circle><circle cx="42" cy="42" r="34" fill="none" stroke="#E9603A" stroke-width="10" stroke-linecap="round" stroke-dasharray="214" stroke-dashoffset="31"></circle></svg><div style="font-size:38px;font-weight:700;letter-spacing:-0.04em">12</div></div>
+                <div style="font-size:11px;color:#C9CDD4">2 days to +100</div>
+              </div>
+              <div data-float="1" style="height:164px;border-radius:24px;background:#fff;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px rgba(10,30,80,0.2)">
+                <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#1F4F9F">This week</div>
+                <div style="height:62px;display:flex;align-items:flex-end;gap:5px"><span style="flex:1;height:36%;border-radius:4px;background:#2A63C1"></span><span style="flex:1;height:55%;border-radius:4px;background:#2A63C1"></span><span style="flex:1;height:8%;border-radius:4px;background:#2A63C1"></span><span style="flex:1;height:45%;border-radius:4px;background:#2A63C1"></span><span style="flex:1;height:27%;border-radius:4px;background:#2A63C1"></span><span style="flex:1;height:64%;border-radius:4px;background:#E9603A"></span><span style="flex:1;height:10%;border-radius:4px;background:#E2DCD8"></span></div>
+                <div style="display:flex;align-items:baseline;gap:4px"><span style="font-size:24px;font-weight:700">50</span><span style="font-size:12px;color:#5B606B">km of 72</span></div>
+              </div>
+              <div style="display:grid;justify-items:center;gap:6px"><div style="position:relative"><svg width="64" height="64" viewBox="0 0 36 36"><defs><linearGradient id="ig2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B7BE0"></stop><stop offset="1" stop-color="#173C86"></stop></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#ig2)"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#fff"></rect><rect x="2.5" y="19" width="6" height="2.4" rx="1.2" fill="#fff" opacity="0.7"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon><polygon points="25,8 27.5,13.5 25,13 22.6,15.6" fill="#FBE1D7"></polygon></g></svg><span data-pop="1" style="position:absolute;top:-6px;right:-8px;min-width:24px;height:24px;border-radius:12px;background:#FF3B30;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span></div><span style="font-size:12px;color:#fff;font-weight:500">Riged</span></div>
+            </div>
+            <div style="position:absolute;left:14px;right:14px;bottom:22px;height:92px;border-radius:34px;background:rgba(255,255,255,0.28);backdrop-filter:blur(20px)"></div>
+          </div>
+        </div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:600">iOS widgets</div><div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5B606B">Medium countdown · small streak · small weekly load</div></div>
+      </div>
+
+      <div style="display:grid;gap:16px;justify-items:center">
+        <div style="padding:10px;border-radius:44px;background:#16181D;box-shadow:0 40px 80px rgba(20,30,60,0.25)">
+          <div style="position:relative;width:412px;height:915px;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#DCE6F8 0%,#F6E6DE 100%)">
+            <div style="height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:14px;font-weight:500"><span>09:41</span><span style="width:9px;height:14px;border-radius:2px;background:#1F2329"></span></div>
+            <div style="padding:28px 24px 0;display:grid;gap:18px">
+              <div><div style="font-size:30px;font-weight:500;letter-spacing:-0.02em">Sat, 21 Nov</div><div style="margin-top:4px;display:flex;align-items:center;gap:8px;font-size:16px;color:#3A3F48"><svg width="18" height="18" viewBox="0 0 36 36"><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon></g></svg>106 days to Tokyo · Easy + strides today</div></div>
+              <div data-float="1" style="border-radius:28px;background:#2A63C1;color:#fff;padding:18px 20px;display:grid;gap:12px">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600;color:#C9DBF7">Today's session</span><span style="font-size:13px;color:#C9DBF7">+10 pts</span></div>
+                <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em">Easy + strides · 40 min</div>
+                <div style="font-size:14px;color:#E4EDFC">35 min at 5:48/km, then 6 × 20 s strides</div>
+                <div style="display:flex;gap:8px"><span style="flex:1;height:48px;border-radius:24px;background:#fff;color:#1F2329;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Start</span><span style="flex:1;height:48px;border-radius:24px;background:rgba(255,255,255,0.18);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Gym version</span></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div data-float="1" style="aspect-ratio:1;border-radius:28px;background:#1F2329;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-size:13px;color:#FFB89C;font-weight:600">Streak</span><span style="font-size:56px;font-weight:700;letter-spacing:-0.05em;line-height:1">12</span><span style="font-size:12px;color:#C9CDD4">1,840 pts · Racer</span></div>
+                <div data-float="1" style="aspect-ratio:1;border-radius:28px;background:#FBEFEA;padding:16px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-size:13px;color:#8E3A1C;font-weight:600">Tokyo now</span><span style="font-size:52px;font-weight:700;letter-spacing:-0.05em;line-height:1">11°</span><span style="font-size:12px;color:#5B4038">Race day typical 6–13°C</span></div>
+              </div>
+              <div style="display:flex;justify-content:space-around;margin-top:6px">
+                <div style="display:grid;justify-items:center;gap:6px"><div style="position:relative"><svg width="60" height="60" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#2A63C1"></circle><rect x="6" y="15" width="6" height="2.2" rx="1.1" fill="#fff"></rect><rect x="5" y="19.4" width="5" height="2.2" rx="1.1" fill="#fff" opacity="0.7"></rect><g transform="translate(6.5 1.5) skewX(-14) scale(.85)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon></g></svg><span data-pop="1" style="position:absolute;top:0;right:0;width:14px;height:14px;border-radius:50%;background:#E9603A;border:2px solid #F0E6E4"></span></div><span style="font-size:12px">Riged</span></div>
+              </div>
+            </div>
+            <div style="position:absolute;left:20px;right:20px;bottom:46px;height:56px;border-radius:28px;background:rgba(255,255,255,0.75)"></div>
+            <div style="position:absolute;left:50%;bottom:12px;width:110px;height:4px;margin-left:-55px;border-radius:2px;background:#1F2329;opacity:0.5"></div>
+          </div>
+        </div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:600">Android widgets</div><div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5B606B">At-a-glance line · 4×2 session with actions · 2×2 streak and weather</div></div>
+      </div>
+
+      <div style="display:grid;gap:16px;justify-items:center">
+        <div style="padding:12px;border-radius:66px;background:#111318;box-shadow:0 40px 80px rgba(20,30,60,0.25)">
+          <div style="position:relative;width:402px;height:874px;border-radius:54px;overflow:hidden;background:linear-gradient(180deg,#173C86 0%,#2A63C1 60%,#E9603A 140%);color:#fff">
+            <div ref="{{ islandRef }}" style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 12px;overflow:hidden;z-index:5"><svg width="18" height="18" viewBox="0 0 36 36"><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon></g></svg><span style="font-size:13px;font-weight:600;color:#FFB89C;font-variant-numeric:tabular-nums">42:18</span></div>
+            <div style="padding-top:92px;text-align:center"><div style="font-size:18px;font-weight:500">Saturday 21 November</div><div style="font-size:92px;font-weight:600;letter-spacing:-0.03em;line-height:1">6:30</div></div>
+            <div style="position:absolute;left:14px;right:14px;bottom:110px;display:grid;gap:8px">
+              <div data-notif="1" style="padding:12px 14px;border-radius:22px;background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);color:#1F2329;display:flex;gap:12px;align-items:center"><svg width="38" height="38" viewBox="0 0 36 36" style="flex:0 0 38px"><rect width="36" height="36" rx="9" fill="#2A63C1"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#fff"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon></g></svg><div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between"><span style="font-size:14px;font-weight:700">Morning session</span><span style="font-size:12px;color:#5B606B">now</span></div><div style="font-size:13px;line-height:1.35">Easy + strides, 40 min. Tokyo is 11°C and dry right now. Go get day 13.</div></div></div>
+              <div data-notif="1" style="padding:12px 14px;border-radius:22px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px);color:#1F2329;display:flex;gap:12px;align-items:center"><svg width="38" height="38" viewBox="0 0 36 36" style="flex:0 0 38px"><rect width="36" height="36" rx="9" fill="#2A63C1"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#fff"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon></g></svg><div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between"><span style="font-size:14px;font-weight:700">Results are live</span><span style="font-size:12px;color:#5B606B">1d</span></div><div style="font-size:13px;line-height:1.35">Sunday Club 10K: 47:12, 4th overall. New PB by 38 s.</div></div></div>
+              <div data-notif="1" style="padding:14px 16px;border-radius:26px;background:rgba(17,19,24,0.82);backdrop-filter:blur(20px);display:grid;gap:10px">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600"><svg width="20" height="20" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#2A63C1"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon></g></svg>Long run · Live</span><span style="font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;color:#FFB89C">42:18</span></div>
+                <div style="height:8px;border-radius:4px;background:rgba(255,255,255,0.15)"><div style="width:47%;height:100%;border-radius:4px;background:#E9603A"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;color:#C9CDD4"><span>8.4 km</span><span>5:02 /km</span><span>146 bpm</span><span>Step 2 of 3</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:600">iOS lock screen</div><div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5B606B">Notification stack · workout Live Activity · Dynamic Island timer</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Notifications" style="display:grid;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:18px"><span style="font-family:'Geist Mono',monospace;font-size:14px;color:#8E3A1C">04</span><h2 style="margin:0;font-size:44px;font-weight:600;letter-spacing:-0.03em">Notifications and in-app popups</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(3,420px);gap:28px;align-items:start">
+      <div style="display:grid;gap:12px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Push · iOS</div>
+        <sc-for list="{{ iosPush }}" as="n" hint-placeholder-count="4">
+          <div data-notif="1" style="padding:14px 16px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(20,30,60,0.12);display:flex;gap:12px;align-items:center"><svg width="40" height="40" viewBox="0 0 36 36" style="flex:0 0 40px"><rect width="36" height="36" rx="9" fill="#2A63C1"></rect><rect x="4" y="14" width="7" height="2.4" rx="1.2" fill="#fff"></rect><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#E9603A"></polygon></g></svg><div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:15px;font-weight:700">{{ n.t }}</span><span style="font-size:12px;color:#8A8F99">{{ n.time }}</span></div><div style="font-size:14px;line-height:1.4;color:#3A3F48">{{ n.b }}</div></div></div>
+        </sc-for>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Push · Android</div>
+        <div data-notif="1" style="padding:16px;border-radius:24px;background:#EEF3FC;display:grid;gap:10px">
+          <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#3A3F48"><span style="width:20px;height:20px;border-radius:50%;background:#2A63C1;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 36 36"><g transform="translate(6 0) skewX(-14)"><polygon points="9,27 17,11 21,18 25,8 33,27" fill="#fff"></polygon></g></svg></span>Riged · Coach · now</div>
+          <div style="font-size:16px;font-weight:600">Tempo day: 20 min at 5:05/km</div>
+          <div style="font-size:14px;line-height:1.4;color:#3A3F48">Rain from 18:00 in your area. Go before work or take the treadmill version.</div>
+          <div style="display:flex;gap:8px"><span style="padding:9px 16px;border-radius:20px;background:#2A63C1;color:#fff;font-size:14px;font-weight:600">Start now</span><span style="padding:9px 16px;border-radius:20px;background:#D6E2F7;color:#1F4F9F;font-size:14px;font-weight:600">Gym version</span><span style="padding:9px 16px;border-radius:20px;color:#1F4F9F;font-size:14px;font-weight:600">Snooze 1 h</span></div>
+        </div>
+        <div data-notif="1" style="padding:16px;border-radius:24px;background:#1F2329;color:#fff;display:grid;gap:10px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#C9CDD4"><span>Riged · Workout · ongoing</span><span style="font-variant-numeric:tabular-nums;color:#FFB89C;font-weight:600">42:18</span></div>
+          <div style="font-size:16px;font-weight:600">Long run · 8.4 km · 5:02 /km</div>
+          <div style="height:6px;border-radius:3px;background:rgba(255,255,255,0.15)"><div style="width:47%;height:100%;border-radius:3px;background:#E9603A"></div></div>
+          <div style="display:flex;gap:8px"><span style="padding:8px 14px;border-radius:18px;background:rgba(255,255,255,0.14);font-size:13px;font-weight:600">Pause</span><span style="padding:8px 14px;border-radius:18px;background:#fff;color:#1F2329;font-size:13px;font-weight:600">Finish</span></div>
+        </div>
+        <div data-notif="1" style="padding:16px;border-radius:24px;background:#FBEFEA;display:grid;gap:8px">
+          <div style="font-size:12px;color:#8E3A1C">Riged · Streak · 19:30</div>
+          <div style="font-size:16px;font-weight:600">2 hours left to keep 12 days</div>
+          <div style="font-size:14px;line-height:1.4;color:#5B4038">A 20-minute shakeout counts. Day 14 unlocks +100 pts.</div>
+        </div>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">In-app</div>
+        <div data-float="1" style="border-radius:30px;background:#fff;padding:26px 22px 20px;text-align:center;display:grid;gap:8px;justify-items:center;box-shadow:0 20px 50px rgba(20,30,60,0.18)">
+          <div style="width:84px;height:84px;border-radius:26px;transform:rotate(45deg);background:linear-gradient(160deg,#F07A50 0%,#D4532F 100%);display:flex;align-items:center;justify-content:center"><span style="transform:rotate(-45deg);color:#fff;font-size:28px;font-weight:700">14</span></div>
+          <div style="margin-top:12px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#8E3A1C">14-day milestone</div>
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.02em">Two weeks without a miss</div>
+          <div style="padding:7px 14px;border-radius:999px;background:#FBEFEA;color:#B23F24;font-size:15px;font-weight:700">+128 pts</div>
+        </div>
+        <div style="border-radius:24px;background:linear-gradient(160deg,#3470CF 0%,#173C86 100%);color:#fff;padding:20px;display:grid;gap:8px">
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#FFD3C2">Race week</div>
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.02em">Tokyo in 7 days. Taper is on.</div>
+          <div style="font-size:14px;line-height:1.45;color:#E4EDFC">Volume drops 40%, intensity stays. Your kit list is 15 of 18 packed.</div>
+        </div>
+        <sc-for list="{{ toasts }}" as="t" hint-placeholder-count="3">
+          <div data-notif="1" style="display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font-size:14px;font-weight:500"><span style="width:22px;height:22px;border-radius:50%;background:{{ t.dot }};color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ t.i }}</span>{{ t.text }}</div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <div style="display:flex;gap:16px;font-size:15px"><a href="Race Atlas.dc.html">← Riged website</a><a href="Connect.dc.html">Connections</a><a href="Account.dc.html?mode=signup">Sign up</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  rootRef = React.createRef(); islandRef = React.createRef();
+  componentDidMount() {
+    const go = n => {
+      const r = this.rootRef.current; if (!r) { if (n < 60) requestAnimationFrame(() => go(n + 1)); return; }
+      r.querySelectorAll('[data-float]').forEach((el, i) => el.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-8px)' }], { duration: 2600 + i * 300, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: i * 200 }));
+      r.querySelectorAll('[data-pop]').forEach((el, i) => el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1)', offset: .8 }, { transform: 'scale(1.3)', offset: .9 }, { transform: 'scale(1)' }], { duration: 3200, iterations: Infinity, delay: i * 400 }));
+      const ns = [...r.querySelectorAll('[data-notif]')];
+      this.loop = () => ns.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(-16px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: (i % 4) * 160, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+      this.loop(); this.t = setInterval(this.loop, 7000);
+      const isl = this.islandRef.current;
+      if (isl) isl.animate([{ width: '124px', height: '36px', borderRadius: '20px' }, { width: '124px', height: '36px', borderRadius: '20px', offset: .55 }, { width: '370px', height: '84px', borderRadius: '42px', offset: .65 }, { width: '370px', height: '84px', borderRadius: '42px', offset: .9 }, { width: '124px', height: '36px', borderRadius: '20px' }], { duration: 6000, iterations: Infinity, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+    go(0);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    return {
+      rootRef: this.rootRef, islandRef: this.islandRef,
+      iosPush: [
+        { t: 'Morning session', time: '06:30', b: 'Easy + strides, 40 min. Tokyo is 11°C and dry. Go get day 13.' },
+        { t: 'New personal best', time: 'Sun', b: '10K in 47:12, 38 s faster. Your marathon projection dropped to 3:42.' },
+        { t: 'Race-day forecast', time: '25 Feb', b: 'Tokyo on 7 Mar: 9°C at the start, light wind, 10% rain. Ideal.' },
+        { t: 'Photos ready', time: '1d', b: '3 new photos of you from Sunday Club 10K. Tap to save.' }
+      ],
+      toasts: [
+        { i: '✓', text: 'Garmin connected. Syncing 214 activities.', bg: '#E7F5EC', fg: '#145C3B', dot: '#1C7F52' },
+        { i: '+', text: '+25 pts · intervals done', bg: '#1F2329', fg: '#fff', dot: '#E9603A' },
+        { i: '!', text: 'Offline. Your session will sync later.', bg: '#FDF1E3', fg: '#7A4A10', dot: '#9A5B12' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

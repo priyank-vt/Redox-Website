@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1F2329;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F;text-decoration:underline}
+*{box-sizing:border-box}
+input,select,textarea{min-width:0;max-width:100%;text-overflow:ellipsis}
+label{min-width:0}
+input::placeholder,textarea::placeholder{color:#9A9EA6}
+input,button{font-family:inherit}
+</style>
+</helmet>
+<div data-screen-label="Account" style="position:relative;min-height:100vh;background:#2A63C1;overflow:hidden">
+  <canvas ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.85) 70%,#fff 100%);pointer-events:none"></div>
+  <dc-import name="Site Header" active="account" hint-size="100%,84px"></dc-import>
+
+  <main style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:48px 20px 80px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center">
+    <div style="flex:1 1 380px;max-width:520px;color:#fff">
+      <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">{{ eyebrow }}</div>
+      <h1 style="margin:14px 0 0;font-size:clamp(40px,6vw,64px);line-height:1.02;font-weight:600;letter-spacing:-0.04em;text-wrap:balance">{{ headline }}</h1>
+      <p style="margin:18px 0 0;font-size:19px;line-height:1.5;max-width:460px">From your first parkrun to hour 30 of a backyard. One coach, every start line, built on the runs you've already logged.</p>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px">
+        <span style="padding:9px 14px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(10px);font-size:14px">139 races</span>
+        <span style="padding:9px 14px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(10px);font-size:14px">5K to 140.6 and HYROX</span>
+        <span style="padding:9px 14px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(10px);font-size:14px">Plans written for you</span>
+      </div>
+    </div>
+
+    <section style="flex:1 1 380px;max-width:460px;background:#fff;border-radius:28px;padding:32px;box-shadow:0 30px 80px rgba(15,30,70,0.28);display:grid;gap:18px">
+      <div style="display:flex;gap:4px;background:#F4EFEC;padding:5px;border-radius:999px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+          <button onClick="{{ t.onClick }}" style="flex:1;height:44px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-weight:600;background:{{ t.bg }};color:{{ t.fg }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:grid;gap:8px">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+          <button onClick="{{ s.onClick }}" style="height:50px;border-radius:14px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px;font-weight:500;color:#1F2329;display:flex;align-items:center;justify-content:center;gap:10px"><span style="width:26px;height:26px;border-radius:50%;background:{{ s.color }};color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ s.initial }}</span>{{ s.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:#5B606B"><span style="flex:1;height:1px;background:#E9E4E1"></span>or with email<span style="flex:1;height:1px;background:#E9E4E1"></span></div>
+      <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+        <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">Full name<input value="{{ name }}" onChange="{{ onName }}" autocomplete="name" style="height:50px;padding:0 16px;border-radius:14px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+      </sc-if>
+      <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">Email<input type="email" value="{{ email }}" onChange="{{ onEmail }}" autocomplete="email" style="height:50px;padding:0 16px;border-radius:14px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+      <label style="display:grid;gap:6px;font-size:13px;color:#5B606B"><span style="display:flex;justify-content:space-between">Password<a href="#" onClick="{{ forgot }}" style="font-size:13px;display:{{ forgotDisp }}">Forgot password?</a></span><input type="password" value="{{ pw }}" onChange="{{ onPw }}" onKeyDown="{{ onKey }}" autocomplete="{{ pwAuto }}" style="height:50px;padding:0 16px;border-radius:14px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+      <div style="font-size:14px;color:{{ msgFg }};display:{{ msgDisp }}">{{ msg }}</div>
+      <button onClick="{{ submit }}" style="height:54px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%);box-shadow:0 8px 24px rgba(15,102,233,0.28)">{{ cta }}</button>
+      <div style="font-size:13px;line-height:1.5;color:#5B606B;text-align:center">{{ fine }}</div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  heroRef = React.createRef();
+  state = { mode: 'signup', name: '', email: '', pw: '', msg: '', ok: false };
+  componentDidMount() {
+    const m = new URLSearchParams(location.search).get('mode'); if (m === 'signin' || m === 'signup') this.setState({ mode: m });
+    import(new URL('./scenes.js', document.baseURI).href).then(sc => { if (this.heroRef.current) this.stop = sc.mountHero(this.heroRef.current); });
+  }
+  componentWillUnmount() { this.stop && this.stop(); }
+  finish(user, dest) { try { localStorage.setItem('ridged.user', JSON.stringify(user)); } catch (e) {} this.setState({ msg: 'You\u2019re in. Taking you there…', ok: true }); setTimeout(() => { location.href = dest; }, 700); }
+  submit() {
+    const S = this.state, email = S.email.trim();
+    if (S.mode === 'signup' && S.name.trim().length < 2) return this.setState({ msg: 'Add your name.', ok: false });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return this.setState({ msg: 'Enter a valid email.', ok: false });
+    if (S.pw.length < 8) return this.setState({ msg: 'Use at least 8 characters for your password.', ok: false });
+    let prev = null; try { prev = JSON.parse(localStorage.getItem('ridged.user') || 'null'); } catch (e) {}
+    const name = S.mode === 'signup' ? S.name.trim() : (prev && prev.email === email ? prev.name : email.split('@')[0]);
+    this.finish({ name, email, at: new Date().toISOString() }, S.mode === 'signup' ? 'Connect.dc.html?welcome=1' : 'Coach.dc.html');
+  }
+  renderVals() {
+    const S = this.state, up = S.mode === 'signup';
+    const tabs = [['signup', 'Create account'], ['signin', 'Sign in']].map(([k, l]) => ({ label: l, bg: S.mode === k ? '#fff' : 'transparent', fg: S.mode === k ? '#1F2329' : '#5B606B', onClick: () => this.setState({ mode: k, msg: '' }) }));
+    const socials = [['Apple', 'A', '#1F2329'], ['Google', 'G', '#1F5FC9'], ['Garmin', 'G', '#2A63C1']].map(([l, i, c]) => ({ label: 'Continue with ' + l, initial: i, color: c, onClick: () => this.finish({ name: S.name.trim() || l + ' runner', email: '', via: l, at: new Date().toISOString() }, up ? 'Connect.dc.html?welcome=1' : 'Coach.dc.html') }));
+    return { heroRef: this.heroRef, tabs, socials, isSignup: up, name: S.name, email: S.email, pw: S.pw,
+      eyebrow: up ? 'Join Riged' : 'Welcome back', headline: up ? 'Your next finish line starts here.' : 'Pick up where you left off.',
+      onName: e => this.setState({ name: e.target.value }), onEmail: e => this.setState({ email: e.target.value }), onPw: e => this.setState({ pw: e.target.value }), onKey: e => { if (e.key === 'Enter') this.submit(); },
+      pwAuto: up ? 'new-password' : 'current-password', forgotDisp: up ? 'none' : 'inline',
+      forgot: e => { e.preventDefault(); this.setState({ msg: S.email ? 'If ' + S.email + ' has an account, a reset link is on its way.' : 'Enter your email first, then tap Forgot password.', ok: !!S.email }); },
+      msg: S.msg, msgDisp: S.msg ? 'block' : 'none', msgFg: S.ok ? '#1C7F52' : '#B23F24',
+      cta: up ? 'Create my account' : 'Sign in', submit: () => this.submit(),
+      fine: up ? 'By creating an account you agree to the Terms and Privacy Policy. Prototype: your account is stored in this browser only.' : 'Prototype: sign-in is stored in this browser only.' };
+  }
+}
+</script>
+</body>
+</html>

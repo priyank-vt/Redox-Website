@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1F2329;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1F5FC9;text-decoration:none}
+a:hover{color:#123F8F;text-decoration:underline}
+*{box-sizing:border-box}
+input,select,textarea{min-width:0;max-width:100%;text-overflow:ellipsis}
+label{min-width:0}
+input::placeholder,textarea::placeholder{color:#9A9EA6}
+input,select,button,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#fff">
+  <header data-screen-label="Hub header" style="position:relative;height:380px;background:#2A63C1;overflow:hidden">
+    <canvas ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:240px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.8) 60%,#fff 100%);pointer-events:none"></div>
+    <div style="position:relative;z-index:30"><dc-import name="Site Header" active="hub" hint-size="100%,84px"></dc-import></div>
+  </header>
+
+  <section style="position:relative;z-index:2;margin-top:-170px;text-align:center;padding:0 24px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#8E3A1C">{{ board.eyebrow }}</div>
+    <h1 style="margin:14px auto 0;max-width:960px;font-size:clamp(40px,6vw,68px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;text-wrap:balance">{{ board.title }}</h1>
+    <p style="margin:14px auto 0;max-width:640px;font-size:19px;line-height:1.5;color:#3A3F48">{{ board.sub }}</p>
+    <div style="margin-top:20px;display:inline-flex;align-items:baseline;gap:10px;padding:14px 26px;border-radius:999px;background:#1F2329;color:#fff"><span style="font-size:32px;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:#FFB89C">{{ board.clock }}</span><span style="font-size:14px;color:#C9CDD4">{{ board.clockLbl }}</span></div>
+  </section>
+
+  <main style="max-width:1280px;margin:0 auto;padding:40px 32px 96px;display:grid;gap:20px">
+    <div style="display:{{ bannerDisp }};padding:14px 18px;border-radius:14px;background:#FDF1E3;color:#7A4A10;font-size:15px">{{ banner }}</div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <aside data-screen-label="My races" style="flex:1 1 320px;max-width:100%;border:1px solid #E9E4E1;border-radius:22px;overflow:hidden">
+        <div style="padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E9E4E1;background:#FBF8F6"><span style="font-size:20px;font-weight:600">My races</span><button onClick="{{ openAdd }}" style="height:40px;padding:0 18px;border-radius:999px;border:none;cursor:pointer;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">+ Add race</button></div>
+        <sc-for list="{{ list }}" as="r" hint-placeholder-count="2">
+          <button onClick="{{ r.onClick }}" style="width:100%;text-align:left;padding:16px 20px;border:none;border-top:1px solid #F1ECE9;border-left:3px solid {{ r.bar }};background:{{ r.bg }};cursor:pointer;display:grid;gap:4px">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:16px;font-weight:600;color:#1F2329">{{ r.name }}</span><span style="font-size:11px;font-family:'Geist Mono',monospace;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:{{ r.pillBg }};color:{{ r.pillFg }};white-space:nowrap">{{ r.status }}</span></div>
+            <div style="font-size:13px;color:#5B606B">{{ r.meta }}</div>
+            <div style="font-size:13px;color:#1F2329;font-weight:600;display:{{ r.resDisp }}">{{ r.res }}</div>
+          </button>
+        </sc-for>
+        <sc-if value="{{ noRaces }}" hint-placeholder-val="{{ false }}"><div style="padding:24px 20px;font-size:15px;color:#5B606B">No races yet. Add one, or pick from the upcoming races below.</div></sc-if>
+        <div style="padding:18px 20px;border-top:1px solid #E9E4E1">
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5B606B">Quick add · upcoming</div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ quick }}" as="q" hint-placeholder-count="6">
+              <button onClick="{{ q.onClick }}" style="padding:7px 12px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:13px;color:#1F2329">{{ q.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </aside>
+
+      <section data-screen-label="Race detail" style="flex:3 1 600px;max-width:100%;border:1px solid #E9E4E1;border-radius:22px;overflow:hidden">
+        <sc-if value="{{ noSel }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:64px 32px;text-align:center">
+            <div style="font-size:30px;font-weight:600;letter-spacing:-0.02em">Your race, your results, your photos.</div>
+            <div style="margin:10px auto 0;max-width:520px;font-size:16px;color:#5B606B;line-height:1.5">Each race gets a runner list before race day, a leaderboard after it, your result with splits, and a photo wall.</div>
+            <button onClick="{{ openAdd }}" style="margin-top:24px;height:52px;padding:0 32px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">+ Add your first race</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:26px 28px;background:linear-gradient(160deg,#3470CF 0%,#1B428F 100%);color:#fff;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+              <div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD3C2">{{ det.eyebrow }}</div><div style="margin-top:6px;font-size:32px;font-weight:600;letter-spacing:-0.02em">{{ det.name }}</div></div>
+              <span style="font-size:12px;font-family:'Geist Mono',monospace;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#fff;color:#1F2329">{{ det.status }}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#E4EDFC">
+              <sc-for list="{{ det.facts }}" as="f" hint-placeholder-count="5"><span>{{ f.k }} <b style="color:#fff;font-weight:600">{{ f.v }}</b></span></sc-for>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button onClick="{{ openEdit }}" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.45);background:transparent;color:#fff;cursor:pointer;font-size:13px">Edit race</button>
+              <button onClick="{{ removeRace }}" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.45);background:transparent;color:#fff;cursor:pointer;font-size:13px">{{ removeLabel }}</button>
+              <a href="{{ det.coachUrl }}" style="height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#fff;color:#1F2329;font-size:13px;font-weight:600;text-decoration:none">Train for it →</a>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;padding:0 18px;border-bottom:1px solid #E9E4E1;flex-wrap:wrap">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+              <button onClick="{{ t.onClick }}" style="padding:14px 14px;border:none;border-bottom:3px solid {{ t.bd }};background:none;cursor:pointer;font-size:15px;font-weight:600;color:{{ t.fg }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ tabBoard }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:22px 24px;display:grid;gap:14px">
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+                <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">Category<select value="{{ filt.sex }}" onChange="{{ onFiltSex }}" style="height:40px;padding:0 10px;border-radius:10px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:14px"><option value="all">Everyone</option><option value="F">Women</option><option value="M">Men</option><option value="X">Open</option></select></label>
+                <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">Age group<select value="{{ filt.age }}" onChange="{{ onFiltAge }}" style="height:40px;padding:0 10px;border-radius:10px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:14px"><sc-for list="{{ ageOpts }}" as="a" hint-placeholder-count="1"><option value="{{ a.v }}">{{ a.l }}</option></sc-for></select></label>
+                <span style="font-size:14px;color:#5B606B">{{ boardNote }}</span>
+              </div>
+              <sc-if value="{{ podiumShow }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+                  <sc-for list="{{ podium }}" as="p" hint-placeholder-count="3">
+                    <div style="border-radius:18px;padding:18px;background:{{ p.bg }};color:{{ p.fg }}"><div style="font-size:40px;font-weight:700;letter-spacing:-0.04em;line-height:1">{{ p.pos }}</div><div style="margin-top:8px;font-size:16px;font-weight:600">{{ p.name }}</div><div style="margin-top:2px;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums">{{ p.val }}</div></div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <div style="overflow-x:auto">
+                <div style="min-width:560px">
+                  <div style="display:grid;grid-template-columns:{{ cols }};gap:10px;padding:10px 12px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5B606B;border-bottom:1px solid #E9E4E1">
+                    <sc-for list="{{ heads }}" as="h" hint-placeholder-count="5"><span>{{ h }}</span></sc-for>
+                  </div>
+                  <sc-for list="{{ rows }}" as="row" hint-placeholder-count="3">
+                    <div style="display:grid;grid-template-columns:{{ cols }};gap:10px;padding:12px;border-bottom:1px solid #F1ECE9;align-items:center;font-size:15px;background:{{ row.bg }}">
+                      <sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="5"><span onClick="{{ c.onClick }}" style="cursor:{{ c.cur }};font-weight:{{ c.w }};font-variant-numeric:tabular-nums;color:{{ c.fg }}">{{ c.v }}</span></sc-for>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-if value="{{ boardEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:28px;text-align:center;font-size:15px;color:#5B606B">{{ boardEmptyMsg }}</div></sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabResult }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:22px 24px;display:grid;gap:16px">
+              <sc-if value="{{ resLocked }}" hint-placeholder-val="{{ false }}"><div style="padding:28px;text-align:center;font-size:16px;color:#5B606B;line-height:1.5">{{ resLockedMsg }}</div></sc-if>
+              <sc-if value="{{ resOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+                  <sc-for list="{{ resFields }}" as="f" hint-placeholder-count="2">
+                    <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">{{ f.label }}<input value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.ph }}" style="height:46px;padding:0 12px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:16px;color:#1F2329"></label>
+                  </sc-for>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+                  <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">Official results link<input value="{{ res.official }}" onChange="{{ onRes.official }}" placeholder="https://results…" style="height:46px;padding:0 12px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329"></label>
+                  <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">Official race-photo gallery link<input value="{{ res.photoLink }}" onChange="{{ onRes.photoLink }}" placeholder="https://photos…" style="height:46px;padding:0 12px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329"></label>
+                </div>
+                <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">How did it go? (only you see this)<textarea value="{{ res.feel }}" onChange="{{ onRes.feel }}" rows="3" style="padding:12px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329;resize:vertical"></textarea></label>
+                <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button onClick="{{ saveResult }}" style="height:50px;padding:0 28px;border-radius:999px;border:none;cursor:pointer;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(180deg,#F07A50 0%,#D4532F 100%)">Save result</button><span style="font-size:15px;color:{{ goalFg }};font-weight:500">{{ goalMsg }}</span></div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabPhotos }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:22px 24px;display:grid;gap:16px">
+              <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div style="font-size:18px;font-weight:600">My photos · {{ myPhotoCount }}</div><a href="{{ officialPhotos }}" target="_blank" style="display:{{ officialDisp }};height:40px;align-items:center;padding:0 16px;border-radius:999px;border:1px solid #E2DCD8;font-size:14px;color:#1F2329;text-decoration:none">Official race photos ↗</a></div>
+              <sc-if value="{{ canUpload }}" hint-placeholder-val="{{ false }}">
+                <label onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="display:block;padding:28px;border:2px dashed {{ dropBd }};border-radius:18px;text-align:center;cursor:pointer;background:#FBF8F6;color:#3A3F48;font-size:15px"><input type="file" accept="image/*" multiple onChange="{{ onFiles }}" style="display:none"><b>Drop race photos here</b> or click to choose · JPG/PNG up to 20 MB</label>
+              </sc-if>
+              <sc-if value="{{ noUpload }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 18px;border-radius:14px;background:#FDF1E3;color:#7A4A10;font-size:14px">{{ noUploadMsg }}</div></sc-if>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px">
+                <sc-for list="{{ myPhotos }}" as="ph" hint-placeholder-count="0">
+                  <figure style="margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#F4EFEC">
+                    <img src="{{ ph.src }}" alt="Your race photo" style="width:100%;height:100%;object-fit:cover;display:block">
+                    <figcaption style="position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,0.7));color:#fff;font-size:12px;display:flex;justify-content:space-between;gap:6px;align-items:flex-end"><span>{{ ph.state }}</span><span style="display:flex;gap:4px"><button onClick="{{ ph.onShare }}" style="background:rgba(255,255,255,0.22);color:#fff;border:none;border-radius:6px;padding:3px 7px;font-size:11px;cursor:pointer">{{ ph.shareLbl }}</button><button onClick="{{ ph.onDel }}" style="background:rgba(255,255,255,0.22);color:#fff;border:none;border-radius:6px;padding:3px 7px;font-size:11px;cursor:pointer">{{ ph.delLbl }}</button></span></figcaption>
+                  </figure>
+                </sc-for>
+              </div>
+              <div style="font-size:18px;font-weight:600;margin-top:10px">Race wall · {{ wallCount }}</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px">
+                <sc-for list="{{ wall }}" as="ph" hint-placeholder-count="0">
+                  <figure style="margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#F4EFEC"><img src="{{ ph.src }}" alt="Race photo" style="width:100%;height:100%;object-fit:cover;display:block"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,0.7));color:#fff;font-size:12px">{{ ph.owner }}</figcaption></figure>
+                </sc-for>
+              </div>
+              <sc-if value="{{ wallEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:20px;text-align:center;font-size:15px;color:#5B606B">No shared photos from other runners yet.</div></sc-if>
+            </div>
+          </sc-if>
+        </sc-if>
+      </section>
+    </div>
+
+    <div style="font-size:14px;line-height:1.6;color:#5B606B;max-width:90ch">Leaderboards show times that runners on this hub report themselves. A Verified badge means the organiser checked the time against official results. Your category and age group show next to your time; your birth date is never stored. Photos you mark Shared appear on the race wall for everyone who can open this page.</div>
+  </main>
+
+  <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:50;background:rgba(15,25,45,0.55);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto">
+      <div style="width:100%;max-width:680px;background:#fff;border-radius:24px;padding:28px;display:grid;gap:14px">
+        <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ formTitle }}</div>
+        <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">Find a race in the Race Atlas
+          <select value="{{ form.catId }}" onChange="{{ onPickCat }}" style="height:46px;padding:0 12px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329"><option value="">Type my own below</option><sc-for list="{{ catalogOpts }}" as="o" hint-placeholder-count="1"><option value="{{ o.id }}">{{ o.label }}</option></sc-for></select>
+        </label>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+          <sc-for list="{{ formFields }}" as="f" hint-placeholder-count="8">
+            <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">{{ f.label }}<input type="{{ f.type }}" value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.ph }}" style="height:44px;padding:0 12px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329"></label>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+          <sc-for list="{{ formSelects }}" as="f" hint-placeholder-count="4">
+            <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">{{ f.label }}<select value="{{ f.value }}" onChange="{{ f.onChange }}" style="height:44px;padding:0 12px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="1"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+          </sc-for>
+        </div>
+        <label style="display:grid;gap:6px;font-size:13px;color:#5B606B">Notes (only you see these)<textarea value="{{ form.notes }}" onChange="{{ onFormNotes }}" rows="2" style="padding:10px 12px;border-radius:12px;border:1px solid #E2DCD8;background:#FBF8F6;font-size:15px;color:#1F2329"></textarea></label>
+        <button onClick="{{ togglePublic }}" style="display:flex;align-items:center;gap:10px;border:none;background:none;padding:0;cursor:pointer;font-size:15px;color:#1F2329;text-align:left"><span style="width:22px;height:22px;border-radius:6px;border:1.5px solid {{ pubBd }};background:{{ pubBg }};color:#fff;font-size:14px;line-height:19px;text-align:center">{{ pubMark }}</span>Show me on this race's runner list and leaderboard</button>
+        <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:14px;color:#B23F24">{{ formErr }}</span><button onClick="{{ closeForm }}" style="height:46px;padding:0 20px;border-radius:999px;border:1px solid #E2DCD8;background:#fff;cursor:pointer;font-size:15px">Cancel</button><button onClick="{{ saveForm }}" style="height:46px;padding:0 24px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(180deg,#3B93FF 0%,#0F66E9 100%)">Save race</button></div>
+      </div>
+    </div>
+  </sc-if>
+  <div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;padding:12px 20px;border-radius:999px;background:#1F2329;color:#fff;font-size:14px;opacity:{{ toastOp }};transition:opacity .2s;pointer-events:none">{{ toast }}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  heroRef = React.createRef();
+  LOCALKEY = 'raceHub.local.v1';
+  AGES = ['U20', '20–24', '25–29', '30–34', '35–39', '40–44', '45–49', '50–54', '55–59', '60–64', '65–69', '70–74', '75–79', '80+'];
+  EVENTS = ['5K', '10K', 'Half Marathon', 'Marathon', 'Ultra', 'Backyard Ultra', 'IRONMAN 70.3', 'IRONMAN 140.6', 'HYROX', 'Other'];
+  DEF_KM = { '5K': 5, '10K': 10, 'Half Marathon': 21.0975, 'Marathon': 42.195, 'IRONMAN 70.3': 113, 'IRONMAN 140.6': 226, 'HYROX': 8, 'Backyard Ultra': 6.706 };
+  SEX = { F: 'Women', M: 'Men', X: 'Open' };
+  state = { d: null, mine: { races: {} }, everyone: {}, verif: {}, names: {}, sel: null, tab: 'board', filt: { sex: 'all', age: 'all' }, mode: 'loading', banner: '', uid: null, isOwner: false, canWrite: null, form: null, editing: null, formErr: '', res: null, toast: '', drag: false, confirmRm: false, confirmPh: null };
+  db = null; user = null; assets = null; chain = Promise.resolve();
+
+  componentDidMount() {
+    let mine = { races: {} }; try { const s = JSON.parse(localStorage.getItem(this.LOCALKEY) || 'null'); if (s && s.races) mine = s; } catch (e) {}
+    this.setState({ mine, everyone: { me: mine }, sel: this.sorted(mine)[0] ? this.sorted(mine)[0].key : null });
+    const base = document.baseURI;
+    Promise.all([import(new URL('./race-data.js', base).href), import(new URL('./scenes.js', base).href)]).then(([d, sc]) => { this.setState({ d }); if (this.heroRef.current) this.stop = sc.mountHero(this.heroRef.current); });
+    this.boot();
+  }
+  componentWillUnmount() { this.stop && this.stop(); this.unsubs && this.unsubs.forEach(u => typeof u === 'function' && u()); }
+
+  parseT(s) { if (!s) return null; const p = String(s).trim().split(':').map(Number); if (p.some(isNaN)) return null; return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : p.length === 1 ? p[0] * 60 : null; }
+  fmtT(s) { if (s == null) return '—'; s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); }
+  today() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  dOf(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+  daysTo(iso) { return Math.round((this.dOf(iso) - this.today()) / 864e5); }
+  fmtDate(iso) { return this.dOf(iso).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
+  status(r) { const n = this.daysTo(r.date); if (n > 7) return { k: 'up', t: 'In ' + n + ' days' }; if (n > 0) return { k: 'week', t: n === 1 ? 'Tomorrow' : 'Race week · ' + n + 'd' }; if (n === 0) return { k: 'day', t: 'Race day' }; return { k: 'done', t: 'Finished' }; }
+  slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'race'; }
+  raceKey(r) { return (r.catId ? r.catId : 'c-' + this.slug(r.name)) + '-' + r.date; }
+  sorted(m) { return Object.entries((m || this.state.mine).races || {}).map(([k, r]) => ({ ...r, key: k })).sort((a, b) => a.date.localeCompare(b.date)); }
+  me() { return this.state.uid || 'me'; }
+  flash(t) { this.setState({ toast: t }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2200); }
+
+  persist(mine) {
+    const S = this.state; const everyone = { ...S.everyone, [this.me()]: mine };
+    this.setState({ mine, everyone });
+    if (S.mode !== 'live') { try { localStorage.setItem(this.LOCALKEY, JSON.stringify(mine)); } catch (e) {} return; }
+    const body = JSON.parse(JSON.stringify(mine)); body.updatedAt = new Date().toISOString();
+    this.chain = this.chain.then(() => this.db.doc('entries/' + S.uid).set(body)).catch(e => {
+      if (e && e.code === 'invalid_argument') this.setState({ canWrite: false, banner: 'You can view this hub, but your access level doesn\u2019t allow saving. Ask the owner for Contributor access.' });
+      else if (e && e.code === 'quota_exceeded') this.flash('Storage is full. Remove old photos or races.');
+      else this.flash('Couldn\u2019t save. Check your connection and try again.');
+    });
+  }
+
+  async boot() {
+    const api = window.claude;
+    if (!api || !api.use) { this.setState({ mode: 'local', banner: 'Preview mode: races save in this browser only. Open the published page signed in to Claude to share results and photos.' }); return; }
+    try {
+      [this.db, this.user, this.assets] = await Promise.all([api.use('db'), api.use('user'), api.use('assets')]);
+      let uid = null, isOwner = false, canWrite = null;
+      if (this.user) { try { uid = await this.user.id(); isOwner = (await this.user.isOwner()) ?? false; canWrite = await this.user.can('data.write'); } catch (e) {} }
+      if (!this.db || !uid) { this.setState({ mode: 'local', banner: 'Sign in to Claude to save races, see the shared leaderboard and upload photos. For now, changes stay in this browser.' }); return; }
+      const readOnly = canWrite === false ? 'You can view leaderboards and photos. To add your own races, ask the owner for Contributor access.' : '';
+      this.setState({ mode: 'live', uid, isOwner, canWrite, banner: readOnly });
+      const timer = setTimeout(() => this.setState({ banner: 'Can\u2019t reach the shared leaderboard yet. Your view may be out of date.' }), 10000);
+      let first = true;
+      this.unsubs = [this.db.collection('entries').onSnapshot(snap => {
+        if (!snap.metadata.fromCache) { clearTimeout(timer); if (this.state.banner.startsWith('Can\u2019t reach')) this.setState({ banner: readOnly }); }
+        const next = {}; snap.docs.forEach(d => { if (d.exists) next[d.id] = d.data(); });
+        let mine = this.state.mine;
+        if (first) { first = false; const local = mine; mine = next[uid] ? JSON.parse(JSON.stringify(next[uid])) : { races: {} };
+          if (!next[uid] && local && Object.keys(local.races || {}).length && canWrite !== false) { mine = local; setTimeout(() => this.persist(mine), 0); }
+          if (!mine.races) mine.races = {};
+          const sel = this.state.sel && mine.races[this.state.sel] ? this.state.sel : (this.sorted(mine)[0] ? this.sorted(mine)[0].key : null);
+          this.setState({ sel });
+        } else if (next[uid] && !snap.metadata.hasPendingWrites) { mine = JSON.parse(JSON.stringify(next[uid])); if (!mine.races) mine.races = {}; }
+        next[uid] = mine; this.setState({ everyone: next, mine }); this.resolveNames(Object.keys(next));
+      }, () => { clearTimeout(timer); this.setState({ banner: 'The shared leaderboard is unavailable right now. Your races below may be out of date.' }); }),
+      this.db.collection('verified').onSnapshot(snap => { const v = {}; snap.docs.forEach(d => { if (d.exists) v[d.id] = d.data(); }); this.setState({ verif: v }); }, () => {})];
+    } catch (e) { this.setState({ mode: 'local', banner: 'Preview mode: races save in this browser only.' }); }
+  }
+  async resolveNames(ids) {
+    if (!this.user || !this.user.profiles) return; const need = ids.filter(id => id !== this.state.uid && !this.state.names[id]); if (!need.length) return;
+    try { const ps = await this.user.profiles(need); const names = { ...this.state.names }; need.forEach(id => { names[id] = (ps && ps[id] && ps[id].name) || 'Runner'; }); this.setState({ names }); } catch (e) {}
+  }
+  dn(id) { return id === this.me() ? 'You' : (this.state.names[id] || 'Runner'); }
+  runners(key) { const out = []; Object.entries(this.state.everyone).forEach(([id, doc]) => { const r = doc && doc.races && doc.races[key]; if (r && (r.public || id === this.me())) out.push({ uid: id, r }); }); return out; }
+
+  openForm(key, cat) {
+    const r = key ? this.state.mine.races[key] : null;
+    const f = r ? { ...r, catId: r.catId || '' } : { name: '', event: 'Marathon', date: '', start: '', km: '', city: '', country: '', bib: '', wave: '', goal: '', sex: 'M', age: '30–34', div: 'Open', notes: '', public: true, catId: '' };
+    this.setState({ form: f, editing: key || null, formErr: '' }, () => { if (cat) this.applyCat(cat); });
+  }
+  applyCat(c) {
+    const m = String(c.start || '').match(/(\d{1,2}):(\d{2})/);
+    const ev = this.EVENTS.includes(c.cat) ? c.cat : 'Other';
+    this.setState(s => ({ form: { ...s.form, catId: c.id, name: c.name, event: ev, km: c.km || '', city: c.city, country: c.country, date: c.date || s.form.date, start: m ? m[1].padStart(2, '0') + ':' + m[2] : s.form.start } }));
+  }
+  saveForm() {
+    const S = this.state, f = S.form;
+    if (!f.name.trim() || !f.date) { this.setState({ formErr: 'Add a race name and date.' }); return; }
+    const r = { name: f.name.trim(), event: f.event, date: f.date, start: f.start, km: parseFloat(f.km) || this.DEF_KM[f.event] || null, city: (f.city || '').trim(), country: (f.country || '').trim(), bib: (f.bib || '').trim(), wave: (f.wave || '').trim(), goal: (f.goal || '').trim(), sex: f.sex, age: f.age, div: f.div, notes: (f.notes || '').trim(), public: f.public !== false, catId: f.catId || null };
+    const old = S.editing ? S.mine.races[S.editing] : null;
+    if (old) { r.result = old.result || null; r.photos = old.photos || []; }
+    const key = this.raceKey(r), races = { ...S.mine.races };
+    if (S.editing && S.editing !== key) delete races[S.editing];
+    races[key] = JSON.parse(JSON.stringify(r));
+    this.setState({ form: null, sel: key, tab: 'board', res: null }); this.persist({ ...S.mine, races }); this.flash(old ? 'Race updated' : 'Race added');
+  }
+  resInit(r) { const res = r.result || {}, sp = res.splits || {}; const f = x => x != null ? this.fmtT(x) : ''; return { time: res.time ? this.fmtT(res.time) : '', half: f(sp.half), laps: res.laps != null ? String(res.laps) : '', swim: f(sp.swim), t1: f(sp.t1), bike: f(sp.bike), t2: f(sp.t2), run: f(sp.run), official: res.official || '', photoLink: res.photoLink || '', feel: res.feel || '' }; }
+  saveResult() {
+    const S = this.state, r = { ...S.mine.races[S.sel] }, R = S.res, res = { ...(r.result || {}) };
+    if (r.event === 'Backyard Ultra') { res.laps = parseInt(R.laps) || 0; res.time = null; }
+    else { res.time = this.parseT(R.time); if (res.time == null) { this.flash('Enter your finish time as h:mm:ss.'); return; } }
+    res.splits = {}; ['swim', 't1', 'bike', 't2', 'run', 'half'].forEach(k => { const v = this.parseT(R[k]); if (v != null) res.splits[k] = v; });
+    const ok = u => /^https:\/\//i.test(u) ? u : '';
+    res.official = ok(R.official.trim()); res.photoLink = ok(R.photoLink.trim()); res.feel = R.feel.trim(); res.at = new Date().toISOString();
+    r.result = res; this.setState({ tab: 'board' }); this.persist({ ...S.mine, races: { ...S.mine.races, [S.sel]: r } }); this.flash('Result saved. You\u2019re on the leaderboard.');
+  }
+  async upload(files) {
+    const S = this.state; if (!this.assets || !S.sel) return;
+    const imgs = [...files].filter(f => f.type.startsWith('image/')); if (!imgs.length) { this.flash('Choose image files (JPG or PNG).'); return; }
+    const photos = [...(S.mine.races[S.sel].photos || [])]; let done = 0;
+    for (const f of imgs) { if (f.size > 20 * 1024 * 1024) { this.flash(f.name + ' is over 20 MB'); continue; } this.flash('Uploading ' + (done + 1) + ' of ' + imgs.length + '…');
+      try { const a = await this.assets.upload(f); photos.push({ id: a.id, url: a.url, shared: false, at: new Date().toISOString() }); done++; } catch (e) { this.flash('Upload failed for ' + f.name + '.'); } }
+    if (done) { const m = this.state.mine; this.persist({ ...m, races: { ...m.races, [S.sel]: { ...m.races[S.sel], photos } } }); this.flash(done + ' photo' + (done > 1 ? 's' : '') + ' added. Tap Share to post to the race wall.'); }
+  }
+  async toggleVerify(id, hide) {
+    const S = this.state, cur = JSON.parse(JSON.stringify(S.verif[S.sel] || { v: {}, h: {} })); cur.v = cur.v || {}; cur.h = cur.h || {};
+    if (hide) cur.h[id] = true; else if (cur.v[id]) delete cur.v[id]; else cur.v[id] = true;
+    this.setState({ verif: { ...S.verif, [S.sel]: cur } });
+    try { await this.db.doc('verified/' + S.sel).set(cur); } catch (e) { this.flash('Couldn\u2019t update that result.'); }
+  }
+
+  renderVals() {
+    const S = this.state, list = this.sorted(), d = S.d;
+    const up = list.filter(r => this.daysTo(r.date) >= 0), next = up[0];
+    const board = next ? { eyebrow: 'Next up · ' + next.event + (next.city ? ' · ' + next.city : ''), title: next.name, sub: this.fmtDate(next.date) + (next.start ? ' · start ' + next.start : '') + (next.bib ? ' · bib ' + next.bib : '') + (next.goal ? ' · goal ' + next.goal : ''), clock: this.daysTo(next.date) === 0 ? 'RACE DAY' : String(this.daysTo(next.date)).padStart(2, '0') + ' days', clockLbl: this.daysTo(next.date) === 0 ? 'Go get it' : 'until the start line' }
+      : { eyebrow: 'Race Hub', title: list.length ? 'All races done. Log your results.' : 'Your races, results and photos.', sub: 'Add the races you\u2019re entered in. After race day, log your result to appear on the leaderboard and upload your photos.', clock: list.length ? String(list.length).padStart(2, '0') : '--', clockLbl: list.length ? 'races on your list' : 'add a race to start the countdown' };
+    const PILL = { up: ['#F4EFEC', '#3A3F48'], week: ['#FDF1E3', '#9A5B12'], day: ['#E9603A', '#fff'], done: ['#1C7F52', '#fff'] };
+    const rows0 = list.map(r => { const s = this.status(r), on = S.sel === r.key; return { name: r.name, status: s.t, pillBg: PILL[s.k][0], pillFg: PILL[s.k][1], meta: r.event + ' · ' + this.fmtDate(r.date) + (r.city ? ' · ' + r.city : ''), res: r.result ? 'Result ' + (r.event === 'Backyard Ultra' ? r.result.laps + ' laps' : this.fmtT(r.result.time)) : '', resDisp: r.result ? 'block' : 'none', bg: on ? '#F3F7FE' : '#fff', bar: on ? '#2A63C1' : 'transparent', onClick: () => this.setState({ sel: r.key, tab: 'board', res: null, confirmRm: false }) }; });
+    const have = new Set(list.map(r => r.catId)), t = this.today();
+    const quick = d ? d.RACES.filter(c => c.date && this.dOf(c.date) >= t && !have.has(c.id)).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8).map(c => ({ label: c.name + ' · ' + this.dOf(c.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), onClick: () => this.openForm(null, c) })) : [];
+    const out = { heroRef: this.heroRef, board, banner: S.banner, bannerDisp: S.banner ? 'block' : 'none', list: rows0, noRaces: !list.length, quick, openAdd: () => this.openForm(), toast: S.toast, toastOp: S.toast ? 1 : 0, formOpen: !!S.form };
+
+    if (S.form) {
+      const f = S.form, setF = k => e => this.setState({ form: { ...this.state.form, [k]: e.target.value } });
+      Object.assign(out, { form: f, formTitle: S.editing ? 'Edit race' : 'Add a race', formErr: S.formErr,
+        catalogOpts: d ? d.RACES.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => ({ id: c.id, label: c.name + ' · ' + (c.date || c.window) })) : [],
+        onPickCat: e => { const c = d && d.RACES.find(x => x.id === e.target.value); if (c) this.applyCat(c); else this.setState({ form: { ...f, catId: '' } }); },
+        formFields: [['name', 'Race name', 'text', ''], ['date', 'Race date', 'date', ''], ['start', 'Start time', 'time', ''], ['km', 'Distance (km)', 'number', ''], ['city', 'City', 'text', ''], ['country', 'Country', 'text', ''], ['bib', 'Bib number', 'text', ''], ['wave', 'Wave / corral', 'text', ''], ['goal', 'Goal time', 'text', 'h:mm:ss']].map(([k, label, type, ph]) => ({ label, type, ph, value: f[k] || '', onChange: setF(k) })),
+        formSelects: [['event', 'Event', this.EVENTS.map(v => ({ v, l: v }))], ['sex', 'Category', [{ v: 'F', l: 'Women' }, { v: 'M', l: 'Men' }, { v: 'X', l: 'Non-binary / open' }]], ['age', 'Age group on race day', this.AGES.map(v => ({ v, l: v }))], ['div', 'Division', ['Open', 'Pro / Elite', 'Doubles', 'Relay', 'Adaptive'].map(v => ({ v, l: v }))]].map(([k, label, opts]) => ({ label, opts, value: f[k], onChange: setF(k) })),
+        onFormNotes: setF('notes'), pubMark: f.public !== false ? '✓' : '', pubBg: f.public !== false ? '#2A63C1' : '#fff', pubBd: f.public !== false ? '#2A63C1' : '#CFC8C3', togglePublic: () => this.setState({ form: { ...f, public: f.public === false } }),
+        closeForm: () => this.setState({ form: null }), saveForm: () => this.saveForm() });
+    }
+
+    const r = S.sel && S.mine.races[S.sel] ? { ...S.mine.races[S.sel], key: S.sel } : null;
+    out.noSel = !r; out.hasSel = !!r;
+    if (!r) return out;
+    const s = this.status(r), runners = this.runners(r.key), done = s.k === 'done', bya = r.event === 'Backyard Ultra', tri = r.event.startsWith('IRONMAN'), me = this.me();
+    out.det = { eyebrow: r.event + (r.city ? ' · ' + r.city : '') + (r.country ? ', ' + r.country : ''), name: r.name, status: s.t, coachUrl: r.catId ? 'Coach.dc.html?race=' + r.catId : 'Coach.dc.html',
+      facts: [['Date', this.fmtDate(r.date)], ['Start', r.start], ['Distance', r.km ? (+r.km).toLocaleString() + ' km' : ''], ['Bib', r.bib], ['Wave', r.wave], ['Goal', r.goal], ['Division', r.div], ['Category', this.SEX[r.sex] + ' · ' + r.age], ['Runners on hub', String(runners.length)]].filter(x => x[1]).map(([k, v]) => ({ k, v })) };
+    out.openEdit = () => this.openForm(S.sel);
+    out.removeLabel = S.confirmRm ? 'Click again to remove' : 'Remove';
+    out.removeRace = () => { if (!S.confirmRm) { this.setState({ confirmRm: true }); return; } const races = { ...S.mine.races }; delete races[S.sel]; const nx = this.sorted({ races })[0]; this.setState({ sel: nx ? nx.key : null, confirmRm: false }); this.persist({ ...S.mine, races }); this.flash('Race removed'); };
+    out.tabs = [['board', done ? 'Leaderboard' : 'Who\u2019s racing'], ['result', 'My result'], ['photos', 'Photos']].map(([k, l]) => ({ label: l, bd: S.tab === k ? '#E9603A' : 'transparent', fg: S.tab === k ? '#1F2329' : '#5B606B', onClick: () => this.setState({ tab: k, res: k === 'result' ? this.resInit(r) : this.state.res }) }));
+    out.tabBoard = S.tab === 'board'; out.tabResult = S.tab === 'result'; out.tabPhotos = S.tab === 'photos';
+
+    out.filt = S.filt; out.onFiltSex = e => this.setState({ filt: { ...S.filt, sex: e.target.value } }); out.onFiltAge = e => this.setState({ filt: { ...S.filt, age: e.target.value } });
+    out.ageOpts = [{ v: 'all', l: 'All ages' }].concat(this.AGES.map(a => ({ v: a, l: a })));
+    const V = S.verif[r.key] || {};
+    let rows = runners.filter(x => (S.filt.sex === 'all' || x.r.sex === S.filt.sex) && (S.filt.age === 'all' || x.r.age === S.filt.age) && !(V.h && V.h[x.uid]));
+    out.boardNote = runners.length + ' on this hub';
+    const cell = (v, w, fg) => ({ v, w: w || 400, fg: fg || '#1F2329', cur: 'default', onClick: undefined });
+    if (!done) {
+      rows.sort((a, b) => (this.parseT(a.r.goal) ?? 1e9) - (this.parseT(b.r.goal) ?? 1e9));
+      out.heads = ['Runner', 'Category', 'Wave', 'Goal']; out.cols = '2fr 1.2fr 1fr 1fr';
+      out.rows = rows.map(x => ({ bg: x.uid === me ? '#FFF4E8' : '#fff', cells: [cell(this.dn(x.uid), 600), cell((this.SEX[x.r.sex] || '') + ' ' + (x.r.age || '')), cell(x.r.wave || '—'), cell(x.r.goal || '—', 600)] }));
+      out.podiumShow = false; out.podium = [];
+      out.boardEmpty = rows.length <= 1; out.boardEmptyMsg = 'The leaderboard opens after race day, ' + this.fmtDate(r.date) + '. Share this hub with your running club so they show up here.';
+    } else {
+      const fin = rows.filter(x => x.r.result && (bya ? x.r.result.laps > 0 : x.r.result.time > 0)).sort((a, b) => bya ? b.r.result.laps - a.r.result.laps : a.r.result.time - b.r.result.time);
+      const lead = fin[0];
+      out.heads = ['#', 'Runner', 'Category'].concat(tri ? ['Swim', 'Bike', 'Run'] : []).concat([bya ? 'Laps' : 'Finish', bya ? 'Distance' : (r.km && !tri ? 'Pace /km' : 'Gap'), 'Status']).concat(S.isOwner ? ['Organiser'] : []);
+      out.cols = '48px 1.6fr 1.2fr ' + (tri ? '1fr 1fr 1fr ' : '') + '1fr 1fr 1fr' + (S.isOwner ? ' 1.2fr' : '');
+      out.rows = fin.map((x, i) => { const res = x.r.result, sp = res.splits || {}, ver = V.v && V.v[x.uid];
+        const c = [cell(String(i + 1), 700, ['#C99A06', '#8C97A8', '#A8642A'][i] || '#1F2329'), cell(this.dn(x.uid) + (x.uid === me ? ' · you' : ''), 600), cell((this.SEX[x.r.sex] || '') + ' ' + (x.r.age || ''))];
+        if (tri) c.push(cell(this.fmtT(sp.swim)), cell(this.fmtT(sp.bike)), cell(this.fmtT(sp.run)));
+        c.push(cell(bya ? String(res.laps) : this.fmtT(res.time), 700), cell(bya ? (res.laps * 6.706).toFixed(1) + ' km' : (r.km && !tri ? this.fmtT(res.time / r.km) : (i ? '+' + this.fmtT(res.time - lead.r.result.time) : '—'))), cell(ver ? 'Verified' : 'Self-reported', 500, ver ? '#1C7F52' : '#5B606B'));
+        if (S.isOwner) c.push({ v: ver ? 'Unverify' : 'Verify', w: 600, fg: '#1F5FC9', cur: 'pointer', onClick: () => this.toggleVerify(x.uid, false) });
+        return { bg: x.uid === me ? '#FFF4E8' : '#fff', cells: c };
+      });
+      out.podiumShow = fin.length >= 1;
+      const PB = [['#E9603A', '#fff'], ['#2A63C1', '#fff'], ['#1F2329', '#fff']];
+      out.podium = fin.slice(0, 3).map((x, i) => ({ pos: ['1st', '2nd', '3rd'][i], name: this.dn(x.uid), val: bya ? x.r.result.laps + ' laps' : this.fmtT(x.r.result.time), bg: PB[i][0], fg: PB[i][1] }));
+      out.boardEmpty = !fin.length; out.boardEmptyMsg = 'No results logged yet. Log yours under My result to open the leaderboard.';
+      const yet = rows.length - fin.length; if (yet > 0 && fin.length) out.boardNote += ' · ' + yet + ' yet to log';
+    }
+
+    const R = S.res || this.resInit(r); const setR = k => e => this.setState({ res: { ...(this.state.res || this.resInit(r)), [k]: e.target.value } });
+    out.resLocked = s.k !== 'done' && s.k !== 'day'; out.resOpen = !out.resLocked;
+    out.resLockedMsg = 'You can log your result from race day, ' + this.fmtDate(r.date) + '. Until then, keep training. Your goal is ' + (r.goal || 'not set') + '.';
+    out.res = R; out.onRes = { official: setR('official'), photoLink: setR('photoLink'), feel: setR('feel') };
+    out.resFields = (bya ? [['laps', 'Laps (yards) completed', '']] : tri ? [['swim', 'Swim', 'h:mm:ss'], ['t1', 'T1', 'm:ss'], ['bike', 'Bike', 'h:mm:ss'], ['t2', 'T2', 'm:ss'], ['run', 'Run', 'h:mm:ss'], ['time', 'Finish', 'h:mm:ss']] : [['time', 'Chip / net finish time', 'h:mm:ss'], ['half', r.event === 'HYROX' ? 'Roxzone total (optional)' : 'Halfway split (optional)', 'h:mm:ss']]).map(([k, label, ph]) => ({ label, ph, value: R[k] || '', onChange: e => { const nr = { ...(this.state.res || this.resInit(r)), [k]: e.target.value }; if (tri && k !== 'time') { const parts = ['swim', 't1', 'bike', 't2', 'run'].map(x => this.parseT(nr[x])); if (parts.every(v => v != null)) nr.time = this.fmtT(parts.reduce((a, b) => a + b, 0)); } this.setState({ res: nr }); } }));
+    const gT = this.parseT(r.goal), rT = this.parseT(R.time);
+    out.goalMsg = gT && rT ? (rT <= gT ? 'Goal beaten by ' + this.fmtT(gT - rT) + '. Legend.' : 'Goal missed by ' + this.fmtT(rT - gT) + '. You still crossed the line.') : 'Linking the official result lets the organiser verify you.';
+    out.goalFg = gT && rT && rT <= gT ? '#1C7F52' : '#5B606B';
+    out.saveResult = () => this.saveResult();
+
+    const mineP = r.photos || [];
+    out.myPhotoCount = mineP.length;
+    out.myPhotos = mineP.map((p, i) => ({ src: p.url || ('/_blob/' + p.id), state: p.shared ? 'Shared' : 'Private', shareLbl: p.shared ? 'Make private' : 'Share', delLbl: S.confirmPh === i ? 'Sure?' : 'Remove',
+      onShare: () => { const photos = mineP.map((x, j) => j === i ? { ...x, shared: !x.shared } : x); this.persist({ ...S.mine, races: { ...S.mine.races, [S.sel]: { ...r, photos } } }); },
+      onDel: async () => { if (S.confirmPh !== i) { this.setState({ confirmPh: i }); return; } const photos = mineP.filter((x, j) => j !== i); this.setState({ confirmPh: null }); this.persist({ ...S.mine, races: { ...S.mine.races, [S.sel]: { ...r, photos } } }); if (this.assets && p.id) { try { await this.assets.delete(p.id); } catch (e) {} } } }));
+    const wall = []; runners.forEach(x => (x.r.photos || []).forEach(p => { if (p.shared && x.uid !== me) wall.push({ src: p.url || ('/_blob/' + p.id), owner: this.dn(x.uid) }); }));
+    out.wall = wall; out.wallCount = wall.length; out.wallEmpty = !wall.length;
+    const off = r.result && r.result.photoLink; out.officialPhotos = off || '#'; out.officialDisp = off ? 'inline-flex' : 'none';
+    out.canUpload = !!this.assets && S.mode === 'live' && S.canWrite !== false; out.noUpload = !out.canUpload;
+    out.noUploadMsg = S.mode !== 'live' ? 'Photo upload works when you open this page signed in to Claude.' : 'Uploading needs Contributor access to this page. Ask the owner.';
+    out.dropBd = S.drag ? '#E9603A' : '#E2DCD8';
+    out.onDragOver = e => { e.preventDefault(); if (!S.drag) this.setState({ drag: true }); }; out.onDragLeave = () => this.setState({ drag: false });
+    out.onDrop = e => { e.preventDefault(); this.setState({ drag: false }); this.upload(e.dataTransfer.files); }; out.onFiles = e => this.upload(e.target.files);
+    return out;
+  }
+}
+</script>
+</body>
+</html>
