@@ -1,0 +1,14 @@
+Woop SEO
+Copyright 2026 Woop AI. MIT License.
+
+The skills and code were written for this plugin. Methods and thresholds were
+informed by these projects:
+
+  OpenSEO (MIT, Copyright 2026 Ben Senescu)            https://github.com/every-app/open-seo
+  Open SEO MCP Skills (MIT, Copyright 2026 Ryze AI)    https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills
+  SEO Skills (MIT, Copyright 2026 Ilias Ism)           https://github.com/Illyism/seo-skills
+  new-term-radar (MIT, Copyright 2026 Yansen Zhu)      https://github.com/zhuyansen/new-term-radar
+  EveryInfra SEO Skills (Apache-2.0, Copyright 2026 EveryInfra)  https://github.com/everyinfra/seo-skills
+
+Geist and Geist Mono fonts: SIL Open Font License 1.1, see ui/GEIST-OFL.txt.
+Product names are used for identification only and do not imply endorsement.

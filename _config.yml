@@ -1,1 +1,4 @@
 theme: jekyll-theme-minimal
+# Keep the Woop SEO plugin source out of the published site.
+exclude:
+  - woop-seo
