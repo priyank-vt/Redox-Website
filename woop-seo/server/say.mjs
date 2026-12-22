@@ -1,0 +1,5 @@
+// Plain-language line for the live feed.
+export function say(name, a = {}) {
+  const w = { page_check: 'Checked ' + a.url, link_map: 'Mapped links between pages', sitemap_changes: 'Read the sitemap of ' + a.domain, search_data: 'Read Search Console', visibility_results: 'Read saved AI answers', visibility_record: 'Saved an answer from ' + a.engine, new_terms: 'Looked for new terms: ' + (a.topics || []).join(', '), suggestions: `Checked wording for “${a.phrase}”`, search_volume: `Priced ${(a.phrases || []).length} phrases`, google_results: `Read Google results for ${(a.phrases || []).length} searches`, finding_add: 'Logged: ' + a.title, fix_propose: 'Proposed a change to ' + a.file, fix_apply: 'Applied an approved change', fix_verify: 'Checked shipped fixes on the live site', project_set: 'Updated the site profile', ads_overlap: 'Compared paid and organic searches', code_read: 'Read ' + a.file, code_list: 'Listed site files' }
+  return (w[name] || name.replace(/_/g, ' ')).slice(0, 240)
+}

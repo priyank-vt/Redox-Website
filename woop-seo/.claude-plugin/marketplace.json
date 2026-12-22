@@ -1,0 +1,6 @@
+{
+  "name": "woop",
+  "owner": { "name": "Woop AI", "url": "https://woop1.com" },
+  "description": "Woop AI plugins",
+  "plugins": [{ "name": "woop-seo", "source": "./", "description": "SEO and AI visibility skills with a live dashboard.", "category": "marketing" }]
+}

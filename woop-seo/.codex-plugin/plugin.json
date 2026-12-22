@@ -1,0 +1,24 @@
+{
+  "name": "woop-seo",
+  "version": "1.0.0",
+  "description": "13 SEO and AI visibility skills that find what holds a site back, change it with your approval, and prove the fix on the live site. Includes a live dashboard.",
+  "author": { "name": "Woop AI", "url": "https://woop1.com" },
+  "homepage": "https://woop1.com",
+  "license": "MIT",
+  "keywords": ["seo", "ai-visibility", "geo", "aeo", "search-console"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.codex.json",
+  "interface": {
+    "displayName": "Woop SEO",
+    "shortDescription": "Find, fix and prove SEO and AI visibility problems.",
+    "longDescription": "Thirteen skills that audit a site, measure who AI assistants name, choose pages worth building, change the code with your approval and check the live site to prove it worked.",
+    "developerName": "Woop AI",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://woop1.com",
+    "defaultPrompt": ["Set up Woop SEO for my site.", "Audit my site and fix the worst problem.", "Which buyer questions leave us out of ChatGPT?"],
+    "brandColor": "#E85621",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

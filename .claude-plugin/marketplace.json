@@ -1,0 +1,6 @@
+{
+  "name": "woop",
+  "owner": { "name": "Woop AI", "url": "https://woop1.com" },
+  "description": "Woop AI plugins for research, hosted in the Redox Website repository",
+  "plugins": [{ "name": "woop-seo", "source": "./woop-seo", "description": "SEO and AI visibility skills with a live dashboard.", "category": "marketing" }]
+}
