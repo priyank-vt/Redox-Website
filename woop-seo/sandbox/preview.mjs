@@ -37,7 +37,12 @@ const target = await new Promise((ok, no) => {
 
 const local = `127.0.0.1:${target.port}`
 const cookie = `woop${target.port}=${target.token}`
+// The dashboard serves only these paths. Any other page address (for example one kept
+// from another preview) goes back to the dashboard home instead of a 404.
+const KNOWN = new Set(['/', '/app.js', '/app.css', '/geist.woff2', '/geist-mono.woff2'])
 http.createServer((req, res) => {
+  const pathname = new URL(req.url, 'http://x').pathname
+  if (req.method === 'GET' && !KNOWN.has(pathname) && !pathname.startsWith('/api/')) { res.writeHead(302, { location: '/' }); return res.end() }
   const headers = { ...req.headers, host: local, cookie: req.headers.cookie ? `${req.headers.cookie}; ${cookie}` : cookie }
   if (headers.origin) headers.origin = `http://${local}`
   delete headers.referer
