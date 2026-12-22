@@ -43,11 +43,13 @@ export async function get(url, { max = 3e6, timeout = 20000, headers = {}, hops 
     let n = 0
     if (res.body) for await (const c of res.body) { parts.push(c); n += c.length; if (n > max) break }
     let buf = Buffer.concat(parts)
+    let cs = (res.headers.get('content-type') || '').match(/charset="?([\w-]+)/i)?.[1] || buf.subarray(0, 2048).toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i)?.[1] || 'utf-8'
     if (/\.gz$/i.test(u.pathname) && buf[0] === 0x1f && buf[1] === 0x8b) buf = zlib.gunzipSync(buf, { maxOutputLength: 6e7 })
-    return { url: u.href, status: res.status, headers: res.headers, text: buf.toString('utf8'), bytes: n, ms: Date.now() - t0, chain }
+    return { url: u.href, status: res.status, headers: res.headers, text: toText(buf, cs), bytes: n, ms: Date.now() - t0, chain }
   }
 }
 
+const toText = (buf, cs) => { try { return new TextDecoder(cs).decode(buf) } catch { return buf.toString('utf8') } }
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" }
 export const decode = (s) => String(s || '').replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => {
   if (ENT[e]) return ENT[e]
@@ -108,7 +110,8 @@ export function check(r, p) {
   const out = {
     status: [r.status === 200, 'Status ' + r.status],
     indexable: [!/noindex|\bnone\b/.test(p.robots + ' ' + xr), p.robots || xr ? 'robots: ' + (p.robots || xr) : 'No noindex found'],
-    server_text: [p.words >= 120, p.words + ' words in the server HTML'],
+    // A short page is fine if it has a heading and some text. An empty shell is not.
+    server_text: [p.words >= 120 || (p.words >= 40 && p.h1.length > 0), p.words + ' words in the server HTML'],
     canonical: [!!c && c === norm(r.url, r.url), c ? 'Canonical: ' + c : 'No canonical tag'],
     redirects: [(r.chain?.length || 0) <= 1, (r.chain?.length || 0) + ' redirects'],
     title: [p.title.length >= 15 && p.title.length <= 65, p.title ? `${p.title.length} characters: ${p.title}` : 'No title'],
@@ -186,6 +189,18 @@ export async function sitemap(origin, hints = [], cap = 5000) {
   return { urls: [...urls].map(([url, lastmod]) => ({ url, lastmod })), files: [...seen], errors }
 }
 
+// "Prove you are human" pages come back with status 200 and almost no text.
+export const challenged = (p) => p.words < 120 && /^(client challenge|just a moment|attention required|access denied|verif(y|ying) you are|are you a robot|security check|pardon our interruption|robot check)|^please wait\W*$/i.test(p.title)
+
+// Large sites: take pages from every section, not the first ones in the alphabet.
+function spread(urls, n) {
+  if (urls.length <= n) return urls
+  const by = new Map()
+  for (const u of urls) { const k = new URL(u).pathname.split('/')[1]; (by.get(k) || by.set(k, []).get(k)).push(u) }
+  const out = []
+  for (let i = 0; out.length < n; i++) for (const l of by.values()) { if (out.length >= n) break; const step = Math.max(1, Math.floor(l.length / Math.ceil(n / by.size))); if (l[i * step]) out.push(l[i * step]); else if (step === 1 && l[i]) out.push(l[i]) ; if (i > n * 2) return out }
+  return out
+}
 export async function crawl(site, { limit = 60, first = [], onPage } = {}) {
   let origin = new URL(site).origin
   const home = await get(origin + '/')
@@ -196,11 +211,17 @@ export async function crawl(site, { limit = 60, first = [], onPage } = {}) {
   const ghost = await get(origin + '/woop-check-' + Math.random().toString(36).slice(2, 10)).catch(() => null)
   const mine = (u) => u && bare(new URL(u).host) === host && !/\.(png|jpe?g|webp|avif|gif|svg|ico|pdf|zip|css|js|mjs|json|xml|txt|mp4|webm|woff2?)$/i.test(new URL(u).pathname)
   const canonHost = (u) => { const x = new URL(u); const o = new URL(origin); x.host = o.host; x.protocol = o.protocol; return norm(x.href, origin) }
-  const queue = [origin + '/', ...first.map((f) => norm(f, origin)), ...sm.urls.map((u) => norm(u.url, origin))].filter(mine).map(canonHost)
-  const seen = new Set(), pages = [], blocked = []
+  const listed = [...new Set(sm.urls.map((u) => norm(u.url, origin)).filter(mine).map(canonHost))]
+  const queue = [origin + '/', ...first.map((f) => norm(f, origin))].filter(mine).map(canonHost)
+  const fromMap = spread(listed, limit)
+  let turn = 0
+  const seen = new Set(), pages = [], blocked = [], refused = []
   const visit = async (u) => {
     try {
-      const r = await pageCheck(u)
+      let r = await pageCheck(u)
+      if (r.status === 429 || r.status === 503) { await new Promise((f) => setTimeout(f, 4000)); r = await pageCheck(u) }
+      // A site turning this reader away says nothing about how it treats Google.
+      if ([401, 403, 429, 503].includes(r.status) || challenged(r.page)) return refused.push({ url: u, status: r.status })
       const { text: _t, links, mainLinks, ...page } = r.page
       const uniq = (xs) => [...new Map(xs.filter((l) => mine(l.href)).map((l) => [canonHost(l.href), { href: canonHost(l.href), t: l.t }])).values()]
       const L = uniq(links)
@@ -213,15 +234,16 @@ export async function crawl(site, { limit = 60, first = [], onPage } = {}) {
   }
   const going = new Set()
   for (;;) {
-    while (going.size < 4 && queue.length && seen.size < limit) {
-      const u = queue.shift()
+    // Take turns: pages the site links to, then pages from its sitemap. The home page always goes first.
+    while (going.size < (pages.length ? 4 : 1) && (queue.length || (pages.length && fromMap.length)) && seen.size < limit) {
+      const u = !queue.length || (pages.length && fromMap.length && turn++ % 2) ? fromMap.shift() : queue.shift()
       if (seen.has(u)) continue
       if (!robotsAllows(rb.text, 'WoopSEO', new URL(u).pathname)) { if (!blocked.includes(u)) blocked.push(u); continue }
       seen.add(u)
       const t = visit(u).finally(() => going.delete(t))
       going.add(t)
     }
-    if (!going.size) break
+    if (!going.size) { if (!pages.length && fromMap.length && seen.size < limit) { queue.push(fromMap.shift()); continue } break }
     await Promise.race(going)
   }
   const ok = pages.filter((p) => p.status === 200)
@@ -232,7 +254,7 @@ export async function crawl(site, { limit = 60, first = [], onPage } = {}) {
   const titles = {}
   for (const p of ok) if (p.page.title) (titles[p.page.title.toLowerCase()] ??= []).push(p.url)
   const smSet = new Set(sm.urls.map((u) => norm(u.url, origin)).filter(mine).map(canonHost))
-  const complete = !queue.some((u) => !seen.has(u) && !blocked.includes(u))
+  const complete = ![...queue, ...listed].some((u) => !seen.has(u) && !blocked.includes(u))
   const site_checks = [
     { rule: 'robots', severity: 'medium', label: 'robots.txt exists', pass: rb.found, detail: rb.found ? 'Found' : 'Not found. Crawlers may read everything.' },
     { rule: 'ai_search_bots', severity: 'critical', label: 'Search and AI answer crawlers are allowed', pass: rb.bots.filter((b) => b.kind !== 'training').every((b) => b.allowed), detail: rb.bots.filter((b) => b.kind !== 'training' && !b.allowed).map((b) => b.bot).join(', ') || 'All allowed' },
@@ -240,10 +262,31 @@ export async function crawl(site, { limit = 60, first = [], onPage } = {}) {
     ...(ghost ? [{ rule: 'missing_pages', severity: 'high', label: 'Addresses that do not exist return 404', pass: ghost.status === 404 || ghost.status === 410, detail: 'A made-up address returned status ' + ghost.status }] : []),
   ]
   return {
-    at: new Date().toISOString(), origin, complete, limit, robots: { found: rb.found, bots: rb.bots }, sitemap: { count: sm.urls.length, errors: sm.errors.slice(0, 5) }, site_checks, blocked: blocked.slice(0, 50), pages, inbound, bodyIn,
+    at: new Date().toISOString(), origin, complete, limit, robots: { found: rb.found, bots: rb.bots }, sitemap: { count: sm.urls.length, errors: sm.errors.slice(0, 5) }, site_checks, blocked: blocked.slice(0, 50), refused: refused.slice(0, 50), pages, inbound, bodyIn,
     duplicates: Object.entries(titles).filter(([, u]) => u.length > 1).map(([title, urls]) => ({ title, urls })),
     broken: pages.filter((p) => p.status >= 400 || p.status === 0).map((p) => ({ url: p.asked, status: p.status, from: (inbound[p.asked] || []).slice(0, 5) })),
     orphans: ok.filter((p) => !inbound[p.url] && !inbound[p.asked] && p.url !== norm(origin + '/', origin)).map((p) => p.url),
     notInSitemap: sm.urls.length ? ok.map((p) => p.url).filter((u) => !smSet.has(u)) : [],
   }
+}
+
+// Any address a person types: follow it home, or say plainly why it cannot be read.
+export async function resolveSite(input) {
+  const raw = String(input || '').trim()
+  if (!raw) throw new Error('Type a website address first.')
+  let u
+  try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw) } catch { throw new Error('That is not a website address: ' + raw) }
+  if (!u.hostname.includes('.') && !allowLocal()) throw new Error('That is not a website address: ' + raw)
+  const tries = [u.origin + '/', ...(/^https:/.test(raw) || u.protocol === 'http:' ? [] : ['http://' + u.host + '/'])]
+  let last
+  for (const t of tries) {
+    try {
+      const r = await get(t)
+      const origin = new URL(r.url).origin
+      if ([401, 403, 429, 503].includes(r.status)) throw new Error(`${u.host} turned Woop's reader away (status ${r.status}). Allow the user agent "WoopSEO" on the site, or try another one.`)
+      if (r.status >= 400) throw new Error(`${u.host} answered with status ${r.status}.`)
+      return { site: origin, moved: bare(new URL(origin).host) !== bare(u.host) ? new URL(origin).host : null }
+    } catch (e) { last = e; if (/turned Woop|answered with|blocked/.test(e.message)) break }
+  }
+  throw /fetch failed|ENOTFOUND|timeout|aborted/i.test(last.message) ? new Error(`Could not reach ${u.host}. Check the spelling, or that the site is up.`) : last
 }

@@ -26,6 +26,7 @@ export const slugOf = (site) => {
 }
 export const listProjects = () => { try { return fs.readdirSync(P('projects')).filter((d) => fs.existsSync(P('projects', d, 'events.jsonl'))) } catch { return [] } }
 export const active = () => {
+  if (process.env.WOOP_PROJECT) return process.env.WOOP_PROJECT
   const a = readJson(P('active.json'), {}).slug
   const all = listProjects()
   return all.includes(a) ? a : all[0] || null

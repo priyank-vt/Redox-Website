@@ -140,7 +140,7 @@ const tool = (name, description, schema, run, opts = {}) => { T[name] = { name, 
 tool('project_get', 'Read the current site profile, connected data, open findings and which jobs are due. Call this first.', obj({}), () => {
   const st = S.state()
   if (!st) return { project: null, next: 'Run the start skill, or call project_set with the site address.' }
-  return { project: st.project, connected: { claude: S.secretInfo('anthropic').connected, chatgpt: S.secretInfo('openai').connected, search_console: !!S.loadFile(st.slug, 'gsc.json') || S.secretInfo('gsc').connected, dataforseo: S.secretInfo('dataforseo').connected, paid_terms: !!S.loadFile(st.slug, 'ads.json'), code_folder: !!st.project.repo }, last_crawl: S.loadFile(st.slug, 'crawl.json')?.at || null, open_findings: st.findings.filter((f) => f.status === 'open' || f.status === 'shipped').map(slim), jobs: dueJobs(st) }
+  return { project: st.project, connected: { claude: S.settings().provider === 'plan' || S.secretInfo('anthropic').connected, chatgpt: S.secretInfo('openai').connected, search_console: !!S.loadFile(st.slug, 'gsc.json') || S.secretInfo('gsc').connected, dataforseo: S.secretInfo('dataforseo').connected, paid_terms: !!S.loadFile(st.slug, 'ads.json'), code_folder: !!st.project.repo }, last_crawl: S.loadFile(st.slug, 'crawl.json')?.at || null, open_findings: st.findings.filter((f) => f.status === 'open' || f.status === 'shipped').map(slim), jobs: dueJobs(st) }
 })
 tool('project_set', 'Create a site or update its profile. Only save facts the person confirmed or the site states.', obj({ site: { ...str, description: 'Site address. Needed the first time or to switch site.' }, brand: { ...str, description: 'The name people use for the product' }, sells: { ...str, description: 'One sentence: what it does' }, buyer: { ...str, description: 'Who pays for it' }, conversion: { ...str, description: 'The action that counts, such as trial started' }, market: { ...str, description: 'Country and language' }, competitors: { type: 'array', items: obj({ name: str, domain: str }, ['name']) }, money_pages: { ...strs, description: 'Addresses of pages that sell' }, prompts: { ...strs, description: 'Questions a buyer would ask an AI assistant. Never include the brand name.' }, repo: { ...str, description: 'Full path of the site code folder on this computer' }, facts: { ...strs, description: 'Confirmed product facts with their source address' } }), (a) => {
   const { mode: _m, ...patch } = a
@@ -176,7 +176,7 @@ tool('site_crawl', 'Crawl the project site: page checks, robots.txt, AI crawler 
   const by = {}
   for (const p of c.pages) for (const k of p.checks) if (!k.pass) (by[k.rule] ??= { rule: k.rule, severity: k.severity, label: k.label, pages: [] }).pages.push({ url: p.url, detail: k.detail })
   const order = ['critical', 'high', 'medium', 'low']
-  return { pages: c.pages.length, whole_site: c.complete, checks: `${all.filter((x) => x.pass).length} of ${all.length} passed`, site: c.site_checks, ai_crawlers_blocked: c.robots.bots.filter((b) => !b.allowed), failures: Object.values(by).sort((x, y) => order.indexOf(x.severity) - order.indexOf(y.severity) || y.pages.length - x.pages.length).map((f) => ({ ...f, count: f.pages.length, pages: cut(f.pages, 8) })), broken_links: cut(c.broken, 20), no_links_in: cut(c.orphans, 20), duplicate_titles: cut(c.duplicates, 10), not_in_sitemap: cut(c.notInSitemap, 20) }
+  return { pages: c.pages.length, whole_site: c.complete, checks: `${all.filter((x) => x.pass).length} of ${all.length} passed`, site: c.site_checks, ai_crawlers_blocked: c.robots.bots.filter((b) => !b.allowed), failures: Object.values(by).sort((x, y) => order.indexOf(x.severity) - order.indexOf(y.severity) || y.pages.length - x.pages.length).map((f) => ({ ...f, count: f.pages.length, pages: cut(f.pages, 8) })), broken_links: cut(c.broken, 20), turned_us_away: cut(c.refused, 20), no_links_in: cut(c.orphans, 20), duplicate_titles: cut(c.duplicates, 10), not_in_sitemap: cut(c.notInSitemap, 20) }
 })
 tool('link_map', 'From the last crawl: how many body links each money page gets, and the best pages to link from.', obj({}), () => {
   const slug = S.need(), c = S.loadFile(slug, 'crawl.json')
@@ -185,7 +185,7 @@ tool('link_map', 'From the last crawl: how many body links each money page gets,
   const clicks = {}
   for (const r of g?.rows || []) if (r.page) { const k = W.norm(r.page, c.origin); clicks[k] = (clicks[k] || 0) + r.clicks }
   const money = (st.project.money_pages?.length ? st.project.money_pages.map((u) => W.norm(u, c.origin)) : c.pages.map((p) => p.url).filter((u) => /\/(pricing|features?|use-cases?|vs|compare|alternatives?|tools?|integrations?|product|solutions?)(\/|$)|-alternative/i.test(new URL(u).pathname)))
-  return { crawled: c.at, money_pages: money.map((u) => ({ url: u, body_links: (c.bodyIn[u] || []).length, any_links: (c.inbound[u] || []).length, from: cut(c.bodyIn[u], 8) })).sort((a, b) => a.body_links - b.body_links), sources: c.pages.filter((p) => p.status === 200 && !money.includes(p.url) && p.page.words > 300).map((p) => ({ url: p.url, title: p.page.title, h2: cut(p.page.h2, 8), google_clicks: g ? clicks[p.url] || 0 : null, links_to_money: p.mainLinks.filter((l) => money.includes(l.href)).map((l) => l.href) })).sort((a, b) => (b.google_clicks || 0) - (a.google_clicks || 0)).slice(0, 25) }
+  return { crawled: c.at, money_pages: money.map((u) => ({ url: u, body_links: (c.bodyIn[u] || []).length, any_links: (c.inbound[u] || []).length, from: cut(c.bodyIn[u], 8) })).sort((a, b) => a.body_links - b.body_links), sources: c.pages.filter((p) => p.status === 200 && !money.includes(p.url) && p.page.words > 100).map((p) => ({ url: p.url, title: p.page.title, h2: cut(p.page.h2, 8), google_clicks: g ? clicks[p.url] || 0 : null, links_to_money: p.mainLinks.filter((l) => money.includes(l.href)).map((l) => l.href) })).sort((a, b) => (b.google_clicks || 0) - (a.google_clicks || 0)).slice(0, 25) }
 })
 tool('sitemap_changes', "Read any site's sitemap, compare it with the last snapshot and list pages added since. The first call saves the baseline and returns the most recently updated pages.", obj({ domain: str }, ['domain']), async (a) => {
   const slug = S.need(), host = S.slugOf(a.domain), origin = new URL(/^https?:/.test(a.domain) ? a.domain : 'https://' + a.domain).origin
@@ -219,9 +219,9 @@ tool('ads_overlap', 'Join paid search terms with organic positions and total the
   return { organic_data: !!g, spend: sum(rows), already_top_three: { spend: sum(both), terms: cut(both, 25) }, converts_with_no_ranking: g ? cut(paidOnly.filter((r) => r.conversions > 0), 25) : null, spent_with_no_conversion: { spend: sum(waste), terms: cut(waste, 25) } }
 })
 
-tool('visibility_check', "Ask the project's buyer questions to Claude or ChatGPT with web search on, using the person's own API key, and record who is named and cited. The brand is never mentioned to the model.", obj({ engine: { ...str, enum: ['anthropic', 'openai'] }, prompts: { ...strs, description: 'Default: all saved buyer questions' }, run: str }), async (a) => {
+tool('visibility_check', "Ask the project's buyer questions to Claude or ChatGPT with web search on, using the person's own Claude plan or API key, and record who is named and cited. The brand is never mentioned to the model.", obj({ engine: { ...str, enum: ['plan', 'anthropic', 'openai'] }, prompts: { ...strs, description: 'Default: all saved buyer questions' }, run: str }), async (a) => {
   const slug = S.need(), st = S.state(slug)
-  const engines = (a.engine ? [a.engine] : ['anthropic', 'openai']).filter((e) => S.secretInfo(e).connected && S.settings().models[e])
+  const engines = (a.engine ? [a.engine] : ['plan', 'anthropic', 'openai']).filter((e) => (e === 'plan' ? S.settings().provider === 'plan' : !(e === 'anthropic' && !a.engine && S.settings().provider === 'plan') && S.secretInfo(e).connected && S.settings().models[e]))
   if (!engines.length) return { connected: false, how: 'Add a Claude or OpenAI key in the dashboard, Connect tab. Or collect answers another way and save them with visibility_record.' }
   const prompts = cut(a.prompts?.length ? a.prompts : st.project.prompts, 25)
   if (!prompts.length) throw new Error('No buyer questions saved. Add 10 with project_set.')
@@ -231,7 +231,7 @@ tool('visibility_check', "Ask the project's buyer questions to Claude or ChatGPT
       const [e, prompt] = j
       try {
         const r = await E.ask(e, prompt)
-        const s = { engine: E.NAME[e] + ' API', model: r.model, prompt, ...E.score(r, st.project) }
+        const s = { engine: E.LABEL[e], model: r.model, prompt, ...E.score(r, st.project) }
         S.append(slug, 'answer', { answer: s })
         if (a.run) { S.append(slug, 'run.step', { run: a.run, kind: 'tool', text: `${E.NAME[e]}: ${s.mentioned ? 'names you' : s.competitors.length ? 'names ' + s.competitors[0] : 'names neither'} for “${prompt}”` }); S.append(slug, 'run.usage', { run: a.run, tokens: r.tokens }) }
         out.push(s)
@@ -239,8 +239,9 @@ tool('visibility_check', "Ask the project's buyer questions to Claude or ChatGPT
     }
   }
   await Promise.all([work(), work(), work()])
+  if (!out.length) throw new Error('No question was answered. ' + (failed[0]?.error || ''))
   if (out.length) { metric(slug, 'ai_named', out.filter((o) => o.mentioned).length, out.length); metric(slug, 'ai_cited', out.filter((o) => o.cited).length, out.length) }
-  return { ...visSummary(out), failed, note: 'One API answer per question. Answers vary, and the consumer apps can differ.' }
+  return { ...visSummary(out), failed, note: 'One answer per question. Answers vary, and the consumer apps can differ.' }
 })
 const visSummary = (out) => {
   const src = {}

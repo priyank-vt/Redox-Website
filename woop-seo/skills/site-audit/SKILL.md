@@ -26,7 +26,7 @@ Tools in `code style` come from the Woop server. `run_start` returns the rules t
 ## Decide
 | If | Then |
 | --- | --- |
-| Server HTML has under 120 words but the browser shows a full page | Critical. The site renders only in JavaScript, and most AI crawlers do not run it. Fix: server rendering or prerendering for public pages |
+| The server HTML is nearly empty but the browser shows a full page | Critical. The site renders only in JavaScript, and most AI crawlers do not run it. Fix: server rendering or prerendering for public pages |
 | Many pages share the home page's title and canonical | Critical. The server sends the home page for every address, so Google sees copies, not pages. Fix: prerender each public page |
 | A made-up address returns status 200 | High. The server never says a page is missing. Return a real 404 |
 | Only training crawlers are blocked (GPTBot, ClaudeBot, Google-Extended, CCBot) | Not a fault. It is a choice, and search is unaffected |

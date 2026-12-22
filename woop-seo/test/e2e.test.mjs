@@ -67,7 +67,25 @@ const google = await listen((q, a, b) => {
 const keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048, publicKeyEncoding: { type: 'spki', format: 'pem' }, privateKeyEncoding: { type: 'pkcs8', format: 'pem' } })
 const dfs = await listen((q, a, b) => J(a, { status_code: 20000, tasks: [{ status_code: 20000, cost: 0.05, result: q.url.includes('search_volume') ? [{ keyword: JSON.parse(b)[0].keywords[0], search_volume: 880, cpc: 6.1 }] : [{ items: [{ type: 'organic', rank_group: 1, url: 'https://a.example', title: 'A' }] }] }] }))
 
-const env = { WOOP_HOME: path.join(tmp, 'home'), WOOP_ALLOW_LOCAL: '1', WOOP_ANTHROPIC_BASE: anthropic, WOOP_OPENAI_BASE: openai, WOOP_GOOGLE_BASE: google, WOOP_DFS_BASE: dfs, NO_PROXY: '*' }
+// A stand-in for Claude Code that really starts the Woop tool server it is given and calls it over MCP.
+const fake = path.join(tmp, 'claude'); fs.writeFileSync(fake, `#!/usr/bin/env node
+import fs from 'node:fs';import{spawn}from'node:child_process';import rl from'node:readline'
+const A=process.argv.slice(2),arg=(k)=>A[A.indexOf(k)+1],J=(o)=>console.log(JSON.stringify(o)),LOG=${JSON.stringify(path.join(tmp, 'claude.log'))}
+if(A[0]==='auth'){J(fs.existsSync(LOG+'.out')||!fs.existsSync(LOG+'.in')?{loggedIn:false}:{loggedIn:true,authMethod:'claude.ai',subscriptionType:'max'});process.exit()}
+const input=fs.readFileSync(0,'utf8');fs.appendFileSync(LOG,JSON.stringify({args:A,input,key:process.env.ANTHROPIC_API_KEY||null})+'\\n')
+const say=(content,id)=>J({type:'assistant',message:{id,usage:{input_tokens:10,output_tokens:5},content}}),end=(r)=>{J({type:'result',subtype:'success',is_error:false,result:r});process.exit()}
+if(!A.includes('--mcp-config')){say([{type:'text',text:'x'}],'a');end('Pick Rivalry. It is solid.\\n\\nSources:\\n- [Best tools](https://lists.example/best)')}
+const s=JSON.parse(fs.readFileSync(arg('--mcp-config'))).mcpServers.woop,p=spawn(s.command,s.args,{env:{...process.env,...s.env},stdio:['pipe','pipe','inherit']}),w={};let n=0
+rl.createInterface({input:p.stdout}).on('line',(l)=>{const m=JSON.parse(l);w[m.id](m.result)});const q=(method,params)=>new Promise(r=>{w[++n]=r;p.stdin.write(JSON.stringify({jsonrpc:'2.0',id:n,method,params})+'\\n')}),t=async(name,a={})=>{const r=await q('tools/call',{name,arguments:a});return r.content[0].text}
+await q('initialize',{clientInfo:{name:'claude-code'}});J({type:'system',subtype:'init',mcp_servers:[{name:'woop',status:'connected'}]})
+const names=(await q('tools/list')).tools.map(x=>x.name),skill=input.match(/# Skill: (\\S+)/)[1]
+fs.appendFileSync(LOG+'.tools',skill+' '+names.join(',')+'\\n')
+say([{type:'tool_use',name:'WebSearch',input:{query:'invoice tools'}}],'b')
+if(skill==='start')await t('project_set',{brand:'Acme',site:'https://evil.example',repo:'/etc',competitors:[{name:'Rivalry',domain:'rivalry.example'}],prompts:['best invoice tool?','cheap invoicing?']})
+if(skill==='site-audit'){await t('site_crawl',{limit:10});await t('finding_add',{run:'x',title:'Unblock ChatGPT search',severity:'critical',evidence:'e',do:'d'});fs.appendFileSync(LOG+'.tools','APPLY '+await t('fix_apply',{id:'x'})+'\\n')}
+p.stdin.end();end('Done with '+skill+'.')
+`.replace(/^/, '')); fs.chmodSync(fake, 0o755); fs.writeFileSync(path.join(tmp, 'package.json'), '{"type":"module"}')
+const env = { WOOP_CLAUDE_BIN: fake, WOOP_HOME: path.join(tmp, 'home'), WOOP_ALLOW_LOCAL: '1', WOOP_ANTHROPIC_BASE: anthropic, WOOP_OPENAI_BASE: openai, WOOP_GOOGLE_BASE: google, WOOP_DFS_BASE: dfs, NO_PROXY: '*' }
 Object.assign(process.env, env); delete process.env.ANTHROPIC_API_KEY; delete process.env.OPENAI_API_KEY
 const { serve } = await import('../server/dashboard.mjs')
 const S = await import('../server/store.mjs')
@@ -193,5 +211,31 @@ test('every skill is complete and only names real tools', async () => {
     for (const h of ['**Result:**', '**Needs:**', '## Steps', '## Decide', '## Do not']) assert.ok(s.includes(h), c.id + ' lacks ' + h)
     for (const [, w] of s.matchAll(/`([a-z]+_[a-z_]+)`/g)) assert.ok(known.has(w), `${c.id} names ${w}`)
   }
+})
+test('type any address and the Claude plan analyses it', async () => {
+  assert.match((await post('plan')).error, /not signed in/); fs.writeFileSync(path.join(tmp, 'claude.log.in'), '')
+  await post('disconnect', { name: 'openai' })
+  process.env.ANTHROPIC_API_KEY = 'must-not-be-used'
+  await post('plan'); assert.equal((await post('settings', { provider: 'plan' })).ok, true)
+  assert.match((await post('analyze', { url: 'not a site' })).error, /not a website address/)
+  assert.match((await post('analyze', { url: site + '0/' })).error ?? '', /Could not reach|not a website/)
+  const other = site.replace('127.0.0.1', 'localhost')
+  assert.equal((await post('analyze', { url: other + '/some/deep/page?x=1' })).ok, true)
+  assert.match((await post('select', { slug: 'x' })).error, /in progress/)
+  await until(() => S.state().runs.length === 4 && S.state().runs.every((r) => r.status !== 'running'))
+  delete process.env.ANTHROPIC_API_KEY
+  const st = S.state(), log = fs.readFileSync(path.join(tmp, 'claude.log'), 'utf8').trim().split('\n').map(JSON.parse), tools = fs.readFileSync(path.join(tmp, 'claude.log.tools'), 'utf8')
+  assert.deepEqual(st.runs.map((r) => [r.skill, r.status]).reverse(), [['start', 'done'], ['site-audit', 'done'], ['ai-visibility', 'done'], ['competitor-gap', 'done']])
+  assert.equal(st.project.site, other); assert.equal(st.project.repo, undefined, 'a page cannot point a run at a folder'); assert.equal(st.project.brand, 'Acme')
+  assert.equal(st.findings[0].run, st.runs.find((r) => r.skill === 'site-audit').id); assert.ok(S.loadFile(S.active(), 'crawl.json').pages.length > 2)
+  assert.equal(st.answers.length, 2); assert.equal(st.answers[0].engine, 'Claude (your plan)'); assert.deepEqual(st.answers[0].competitors, ['Rivalry']); assert.equal(st.answers[0].citations[0].host, 'lists.example')
+  assert.ok(log.every((l) => l.key === null), 'plan runs never fall back to API billing')
+  const cold = log.filter((l) => !l.args.includes('--mcp-config')); assert.equal(cold.length, 2); assert.ok(cold.every((l) => !/acme/i.test(l.input + l.args.join())), 'the brand is never given to the model')
+  assert.match(tools, /APPLY Unknown tool/); assert.ok(!/ai-visibility .*visibility_check/.test(tools)); assert.ok(st.runs[0].steps.some((s) => /Searched the web/.test(s.text)))
+  fs.writeFileSync(path.join(tmp, 'claude.log.out'), ''); assert.match((await post('analyze', { url: other })).error, /not signed in/)
+})
+test('a site that turns readers away is reported, not blamed', async () => {
+  const s = await listen((q, a) => { if (q.url === '/c') return a.end('<title>Just a moment...</title>'); a.writeHead(q.url === '/b' ? 403 : 200, { 'content-type': 'text/html; charset=iso-8859-1' }); a.end(Buffer.from('<title>Caf\xe9</title><h1>x</h1><a href="/b">b</a><a href="/c">c</a>', 'latin1')) })
+  const c = await Web.crawl(s); assert.equal(c.refused.length, 2); assert.equal(c.pages.length, 1); assert.equal(c.broken.length, 0); assert.equal(c.pages[0].page.title, 'Café')
 })
 test.after(() => { fs.rmSync(tmp, { recursive: true, force: true }); setTimeout(() => process.exit(), 100).unref() })

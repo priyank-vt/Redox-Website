@@ -10,15 +10,17 @@ import * as E from './engines.mjs'
 import { applyFix, call, dueJobs, gscView, importCsv, saveGsc } from './tools.mjs'
 import * as G from './gsc.mjs'
 import * as R from './runner.mjs'
+import * as Plan from './plan.mjs'
 import { CATALOG, ROOT, skillBody } from './catalog.mjs'
 
 const UI = path.join(ROOT, 'ui')
 const FILES = { '/app.js': 'text/javascript', '/app.css': 'text/css', '/geist.woff2': 'font/woff2', '/geist-mono.woff2': 'font/woff2' }
 let auto = false
+const free = () => { if (auto || R.running().length) throw new Error('A run is in progress. Wait for it or stop it first.') }
 
 function payload() {
   const st = S.state(), set = S.settings()
-  const base = { projects: S.listProjects(), settings: set, connections: Object.fromEntries(['anthropic', 'openai', 'gsc', 'dataforseo'].map((k) => [k, S.secretInfo(k)])), catalog: CATALOG, running: R.running(), autopilot: auto, sample: process.env.WOOP_SAMPLE === '1' }
+  const base = { projects: S.listProjects(), settings: set, connections: Object.fromEntries(['anthropic', 'openai', 'gsc', 'dataforseo'].map((k) => [k, S.secretInfo(k)]).concat([['plan', Plan.statusNow()]])), planModels: Plan.PLAN_MODELS, catalog: CATALOG, running: R.running(), autopilot: auto, sample: process.env.WOOP_SAMPLE === '1' }
   if (!st) return base
   const c = S.loadFile(st.slug, 'crawl.json')
   const all = c ? [...c.site_checks, ...c.pages.flatMap((p) => p.checks)] : []
@@ -52,16 +54,22 @@ const POST = {
   async models({ name }) { const l = await E.models(name); const s = S.settings(); if (!s.models[name]) S.saveSettings({ provider: s.provider || name, models: { ...s.models, [name]: E.defaultModel(name, l) } }); return { models: l } },
   settings(b) {
     const p = {}
-    if (['anthropic', 'openai'].includes(b.provider)) p.provider = b.provider
+    if (['plan', 'anthropic', 'openai'].includes(b.provider)) p.provider = b.provider
     if (b.models) p.models = { ...S.settings().models, ...b.models }
     if (['off', 'daily'].includes(b.autorun)) p.autorun = b.autorun
     if (b.tokenCap) p.tokenCap = Math.max(20000, Math.min(5e6, +b.tokenCap || 0))
     S.saveSettings(p)
     return {}
   },
-  project: (b) => call('project_set', b),
+  async plan() { const p = await Plan.status(true); if (p.connected && !S.settings().provider) S.saveSettings({ provider: 'plan' }); if (!p.connected) throw new Error(p.why); return {} },
+  async analyze({ url }) {
+    free()
+    auto = true
+    try { const r = await R.analyze(url); r.done.catch((e) => console.error('Analysis: ' + e.message)).finally(() => { auto = false }); return { slug: r.slug, moved: r.moved } } catch (e) { auto = false; throw e }
+  },
+  project: (b) => { if (b.site) free(); return call('project_set', b) },
   mode({ mode }) { if (!['review', 'auto'].includes(mode)) throw new Error('Unknown mode'); if (mode === 'auto' && !S.state().project.repo) throw new Error('Add the code folder first.'); S.append(project(), 'project', { patch: { mode } }); return {} },
-  select({ slug }) { S.setActive(slug); return {} },
+  select({ slug }) { free(); S.setActive(slug); return {} },
   async run({ skill, note, provider }) {
     if (skill === 'autopilot') { if (auto || R.running().length) throw new Error('Something is already running.'); runAuto(); return {} }
     const r = await R.start(project(), skill, { note, ...(provider && { provider }) })
@@ -88,6 +96,8 @@ function runAuto() {
 }
 
 export function serve({ port = +process.env.WOOP_PORT || 4747 } = {}) {
+  // Use the person's Claude plan by default when Claude Code is signed in to one.
+  Plan.status().then((p) => { if (p.connected && !S.settings().provider) S.saveSettings({ provider: 'plan' }); push(true) }).catch(() => {})
   const token = crypto.randomBytes(18).toString('base64url')
   let actual = port
   const streams = new Set()

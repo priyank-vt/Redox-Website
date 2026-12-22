@@ -1,9 +1,11 @@
 // The two places a user's own key is used: running skills and asking buyer questions.
 import { secret, settings } from './store.mjs'
 import { bare } from './web.mjs'
+import * as Plan from './plan.mjs'
 
 const BASE = { anthropic: () => process.env.WOOP_ANTHROPIC_BASE || 'https://api.anthropic.com', openai: () => process.env.WOOP_OPENAI_BASE || 'https://api.openai.com' }
-export const NAME = { anthropic: 'Claude', openai: 'ChatGPT' }
+export const NAME = { anthropic: 'Claude', openai: 'ChatGPT', plan: 'Claude' }
+export const LABEL = { anthropic: 'Claude API', openai: 'ChatGPT API', plan: 'Claude (your plan)' }
 const headers = (p, key) => (p === 'anthropic' ? { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' } : { authorization: 'Bearer ' + key, 'content-type': 'application/json' })
 
 export async function api(p, path, body, key = secret(p), tries = 4) {
@@ -28,7 +30,8 @@ export const defaultModel = (p, l) => (p === 'anthropic' ? l.find((m) => /sonnet
 export const modelFor = (p) => { const m = settings().models[p]; if (!m) throw new Error('Pick a model for ' + NAME[p] + ' in Connect.'); return m }
 
 // One buyer question, asked cold: the model is never told which brand is being measured.
-export async function ask(p, prompt, model = modelFor(p)) {
+export async function ask(p, prompt, model = p === 'plan' ? settings().models.plan : modelFor(p)) {
+  if (p === 'plan') return Plan.ask(prompt, model)
   if (p === 'anthropic') {
     const messages = [{ role: 'user', content: prompt }]
     const all = []
