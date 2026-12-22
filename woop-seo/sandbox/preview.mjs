@@ -38,15 +38,16 @@ const target = await new Promise((ok, no) => {
 const local = `127.0.0.1:${target.port}`
 const cookie = `woop${target.port}=${target.token}`
 // The dashboard serves only these paths. Any other page address (for example one kept
-// from another preview) goes back to the dashboard home instead of a 404.
+// from another preview) shows the dashboard home instead of a 404. No redirect is used,
+// because a redirect can break the sign-in step of a hosted preview.
 const KNOWN = new Set(['/', '/app.js', '/app.css', '/geist.woff2', '/geist-mono.woff2'])
 http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://x').pathname
-  if (req.method === 'GET' && !KNOWN.has(pathname) && !pathname.startsWith('/api/')) { res.writeHead(302, { location: '/' }); return res.end() }
+  const upPath = req.method === 'GET' && !KNOWN.has(pathname) && !pathname.startsWith('/api/') ? '/' : req.url
   const headers = { ...req.headers, host: local, cookie: req.headers.cookie ? `${req.headers.cookie}; ${cookie}` : cookie }
   if (headers.origin) headers.origin = `http://${local}`
   delete headers.referer
-  const up = http.request({ host: '127.0.0.1', port: target.port, method: req.method, path: req.url, headers }, (r) => {
+  const up = http.request({ host: '127.0.0.1', port: target.port, method: req.method, path: upPath, headers }, (r) => {
     const h = { ...r.headers }
     delete h['set-cookie']
     res.writeHead(r.statusCode, h)
